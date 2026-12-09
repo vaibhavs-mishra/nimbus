@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # pyproject.toml and the hash-pinned requirements/*.txt used by the Dockerfile and action.yml.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: /tui
+    schedule:
+      interval: weekly
+  # Workflow and action.yml pins (full commit SHAs with a version comment).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # The digest-pinned base image of the Dockerfile.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

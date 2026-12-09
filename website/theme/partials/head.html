@@ -1,0 +1,25 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; worker-src 'self' blob:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+{%- set _title = (page.title ~ ' · Nimbus') if (page and page.title and not page.is_homepage) else 'Nimbus: security findings, forecast into fixes' %}
+{%- set _desc = (page.meta.description if (page and page.meta and page.meta.description) else config.site_description) %}
+{%- set _og = config.site_url ~ 'assets/img/og-card.png' %}
+<title>{{ _title }}</title>
+<meta name="description" content="{{ _desc }}">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nimbus">
+<meta property="og:title" content="{{ _title }}">
+<meta property="og:description" content="{{ _desc }}">
+<meta property="og:image" content="{{ _og }}">
+{%- if page and page.canonical_url %}
+<meta property="og:url" content="{{ page.canonical_url }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _title }}">
+<meta name="twitter:description" content="{{ _desc }}">
+<meta name="twitter:image" content="{{ _og }}">
+<link rel="icon" type="image/svg+xml" href="{{ 'assets/img/favicon.svg'|url }}">
+<link rel="stylesheet" href="{{ 'assets/css/tokens.css'|url }}">
+<link rel="stylesheet" href="{{ 'assets/css/broadcast.css'|url }}">
+<link rel="stylesheet" href="{{ 'assets/css/site.css'|url }}">

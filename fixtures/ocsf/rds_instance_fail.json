@@ -1,0 +1,182 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Instance orders-db deletion protection is not enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_deletion_protection-123456789012-eu-west-1-orders-db",
+      "title": "Check if RDS instances have deletion protection enabled.",
+      "analytic": {
+        "uid": "rds_instance_deletion_protection",
+        "name": "Check if RDS instances have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS Instance orders-db deletion protection is not enabled."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Instance orders-db does not have backups enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_backup_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_backup_enabled-123456789012-eu-west-1-orders-db",
+      "title": "Check if RDS instances have backup enabled.",
+      "analytic": {
+        "uid": "rds_instance_backup_enabled",
+        "name": "Check if RDS instances have backup enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS Instance orders-db does not have backups enabled."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Instance orders-db is not encrypted.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_storage_encrypted",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_storage_encrypted-123456789012-eu-west-1-orders-db",
+      "title": "Check if RDS instances storage is encrypted.",
+      "analytic": {
+        "uid": "rds_instance_storage_encrypted",
+        "name": "Check if RDS instances storage is encrypted."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS Instance orders-db is not encrypted."
+  }
+]

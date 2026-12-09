@@ -1,0 +1,182 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Table orders does not have deletion protection enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "dynamodb_table_deletion_protection_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-dynamodb_table_deletion_protection_enabled-123456789012-us-east-1-orders",
+      "title": "Check if DynamoDB tables have deletion protection enabled.",
+      "analytic": {
+        "uid": "dynamodb_table_deletion_protection_enabled",
+        "name": "Check if DynamoDB tables have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "dynamodb"
+        },
+        "type": "AwsDynamoDbTable",
+        "name": "orders",
+        "uid": "arn:aws:dynamodb:us-east-1:123456789012:table/orders"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding: Check if DynamoDB tables have deletion protection enabled.."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "No CloudTrail trails enabled and logging were found.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "cloudtrail_multi_region_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-cloudtrail_multi_region_enabled-123456789012-us-east-1-123456789012",
+      "title": "Ensure CloudTrail is enabled in all regions.",
+      "analytic": {
+        "uid": "cloudtrail_multi_region_enabled",
+        "name": "Ensure CloudTrail is enabled in all regions."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "cloudtrail"
+        },
+        "type": "AwsCloudTrailTrail",
+        "name": "123456789012",
+        "uid": "arn:aws:cloudtrail:us-east-1:123456789012:trail"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding: Ensure CloudTrail is enabled in all regions.."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Log Group /cfx/app has less than 365 days retention period (7 days).",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "cloudwatch_log_group_retention_policy_specific_days_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-123456789012-us-east-1-cfx-app",
+      "title": "Check if CloudWatch Log Groups have a retention policy of specific days.",
+      "analytic": {
+        "uid": "cloudwatch_log_group_retention_policy_specific_days_enabled",
+        "name": "Check if CloudWatch Log Groups have a retention policy of specific days."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "cloudwatch"
+        },
+        "type": "AwsLogsLogGroup",
+        "name": "/cfx/app",
+        "uid": "arn:aws:logs:us-east-1:123456789012:log-group:/cfx/app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding: Check if CloudWatch Log Groups have a retention policy of specific days.."
+  }
+]

@@ -1,0 +1,22 @@
+<nav class="docs__nav" aria-label="Documentation">
+  <details class="docs__navbox">
+    <summary>Documentation</summary>
+    {%- for item in nav %}
+    {%- if item.is_section %}
+    <p class="docs__group">{{ item.title }}</p>
+    <ul>
+      {%- for child in item.children %}
+      <li><a href="{{ child.url|url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- elif item.is_page and item.file.src_uri == 'docs/index.md' %}
+    <ul><li><a href="{{ item.url|url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a></li></ul>
+    {%- endif %}
+    {%- endfor %}
+  </details>
+</nav>
+<script>
+  if (window.matchMedia('(min-width: 900px)').matches) {
+    document.querySelector('.docs__navbox').open = true;
+  }
+</script>

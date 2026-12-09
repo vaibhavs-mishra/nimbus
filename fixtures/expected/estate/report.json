@@ -1,0 +1,934 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PROPOSED",
+  "reason_code": "PARTIALLY_REFUSED",
+  "message": "Generated proposals for some findings; others were refused (see results).",
+  "summary": {
+    "findings_total": 29,
+    "eligible": 22,
+    "proposed": 18,
+    "migration": 3,
+    "no_change": 0,
+    "refused": 1,
+    "skipped_unsupported": 1
+  },
+  "results": [
+    {
+      "finding": {
+        "check_id": "s3_bucket_level_public_access_block",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-assets",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-assets",
+        "finding_uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-assets",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-PAB",
+      "status": "PROPOSED",
+      "reason_code": "S3_PUBLIC_ACCESS_BLOCK_MISSING",
+      "message": "Adds a bucket-level public access block as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.assets",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutPublicAccessBlock replaces any bucket-level block configured outside Terraform.",
+          "Public bucket policies and ACLs stop granting access immediately; check intentionally public content."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_public_access_block.nimbus_assets",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_public_access.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_kms_encryption",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-assets",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-assets",
+        "finding_uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-eu-west-1-nimbus-estate-assets",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-KMS",
+      "status": "PROPOSED",
+      "reason_code": "S3_KMS_ENCRYPTION_MISSING",
+      "message": "Adds SSE-KMS default encryption as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.assets",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketEncryption replaces any default encryption configured outside Terraform; if one exists, import it first (import ID = bucket name).",
+          "Without `kms_master_key_id` S3 uses the AWS managed key `aws/s3`, which cannot be shared across accounts; cross-account readers need a customer managed key whose key policy grants them access.",
+          "Writers need `kms:GenerateDataKey` and readers `kms:Decrypt` on the key; review IAM and key policies first.",
+          "Default encryption applies to new objects only; existing objects keep their encryption until rewritten.",
+          "A server access logging destination bucket must stay on SSE-S3 (AES256); do not apply this to a log bucket.",
+          "`bucket_key_enabled = true` reduces KMS request volume and cost."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_assets",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_kms_encryption",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-reports",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-reports",
+        "finding_uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-eu-west-1-nimbus-estate-reports",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-KMS",
+      "status": "PROPOSED",
+      "reason_code": "S3_KMS_ENCRYPTION_MISSING",
+      "message": "Switches aws_s3_bucket_server_side_encryption_configuration.reports from AES256 to SSE-KMS in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.reports",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Without `kms_master_key_id` S3 uses the AWS managed key `aws/s3`, which cannot be shared across accounts; cross-account readers need a customer managed key whose key policy grants them access.",
+          "Writers need `kms:GenerateDataKey` and readers `kms:Decrypt` on the key; review IAM and key policies first.",
+          "Default encryption applies to new objects only; existing objects keep their encryption until rewritten.",
+          "A server access logging destination bucket must stay on SSE-S3 (AES256); do not apply this to a log bucket.",
+          "`bucket_key_enabled = true` reduces KMS request volume and cost."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.reports",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_object_versioning",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-assets",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-assets",
+        "finding_uid": "prowler-aws-s3_bucket_object_versioning-123456789012-eu-west-1-nimbus-estate-assets",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-VER",
+      "status": "PROPOSED",
+      "reason_code": "S3_VERSIONING_DISABLED",
+      "message": "Enables versioning with a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.assets",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketVersioning replaces the versioning state configured outside Terraform (including MFA delete); if one exists, import it first (import ID = bucket name).",
+          "Enabling versioning is irreversible: the bucket can afterwards only be Suspended, never unversioned again.",
+          "Noncurrent object versions add storage cost; add noncurrent-version expiration to lifecycle rules.",
+          "After versioning is first enabled, AWS recommends waiting about 15 minutes before writing objects."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_versioning.nimbus_assets",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_versioning.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_object_versioning",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-reports",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-reports",
+        "finding_uid": "prowler-aws-s3_bucket_object_versioning-123456789012-eu-west-1-nimbus-estate-reports",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-VER",
+      "status": "PROPOSED",
+      "reason_code": "S3_VERSIONING_DISABLED",
+      "message": "Sets aws_s3_bucket_versioning.reports to Enabled in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.reports",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Enabling versioning is irreversible: the bucket can afterwards only be Suspended, never unversioned again.",
+          "Noncurrent object versions add storage cost; add noncurrent-version expiration to lifecycle rules.",
+          "After versioning is first enabled, AWS recommends waiting about 15 minutes before writing objects."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_versioning.reports",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_secure_transport_policy",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-assets",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-assets",
+        "finding_uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-eu-west-1-nimbus-estate-assets",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-TLS",
+      "status": "PROPOSED",
+      "reason_code": "S3_SECURE_TRANSPORT_POLICY_MISSING",
+      "message": "Adds a bucket policy that denies non-TLS requests; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.assets",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketPolicy replaces the whole bucket policy, including one set outside Terraform. If the bucket already has a policy, do not apply this file: import it (import ID = bucket name) and merge the statement.",
+          "Clients that call S3 over plain HTTP (`aws:SecureTransport = false`) get AccessDenied."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_policy.nimbus_assets",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_tls.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_secure_transport_policy",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-reports",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-reports",
+        "finding_uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-eu-west-1-nimbus-estate-reports",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-TLS",
+      "status": "PROPOSED",
+      "reason_code": "S3_BUCKET_POLICY_MERGE_REQUIRED",
+      "message": "A bucket policy already manages this bucket; merge the TLS statement as the guide shows (no patch).",
+      "target": {
+        "terraform_address": "aws_s3_bucket.reports",
+        "source_file": "s3.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Clients that call S3 over plain HTTP (`aws:SecureTransport = false`) get AccessDenied.",
+          "`source_policy_documents` statements need unique `Sid`s; keep the existing statements unchanged."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/s3-tls-aws_s3_bucket_policy.reports.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_deletion_protection",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-app",
+        "resource_uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app",
+        "finding_uid": "prowler-aws-rds_instance_deletion_protection-123456789012-eu-west-1-nimbus-estate-app",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "RDS-DEL",
+      "status": "PROPOSED",
+      "reason_code": "RDS_DELETION_PROTECTION_DISABLED",
+      "message": "Sets deletion_protection = true on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "rds.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "The change takes effect immediately without downtime (AWS ignores apply_immediately for it).",
+          "Any later Terraform destroy or replacement of this database fails until deletion_protection is set back to false."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_backup_enabled",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-app",
+        "resource_uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app",
+        "finding_uid": "prowler-aws-rds_instance_backup_enabled-123456789012-eu-west-1-nimbus-estate-app",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "RDS-BAK",
+      "status": "PROPOSED",
+      "reason_code": "RDS_BACKUP_DISABLED",
+      "message": "Sets backup_retention_period = 7 on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "rds.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "Changing backup_retention_period from 0 to a nonzero value causes downtime (Single-AZ and Multi-AZ).",
+          "Nimbus never sets apply_immediately, so the change waits for the next maintenance window; until then terraform plan may keep reporting the difference.",
+          "Consider a backup_window in a quiet period."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_storage_encrypted",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-app",
+        "resource_uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app",
+        "finding_uid": "prowler-aws-rds_instance_storage_encrypted-123456789012-eu-west-1-nimbus-estate-app",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "RDS-ENC",
+      "status": "PROPOSED",
+      "reason_code": "RDS_STORAGE_UNENCRYPTED",
+      "message": "Storage encryption forces replacement; follow the migration guide (no patch).",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "rds.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "No drop-in fix exists: storage_encrypted and kms_key_id force a new database."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/rds-enc-aws_db_instance.app.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_deletion_protection",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-analytics-1",
+        "resource_uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-analytics-1",
+        "finding_uid": "prowler-aws-rds_instance_deletion_protection-123456789012-eu-west-1-nimbus-estate-analytics-1",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "RDS-DEL",
+      "status": "PROPOSED",
+      "reason_code": "RDS_DELETION_PROTECTION_DISABLED",
+      "message": "Sets deletion_protection = true on aws_rds_cluster.analytics in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_rds_cluster.analytics",
+        "source_file": "rds.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Aurora member aws_rds_cluster_instance.analytics_1 resolves to aws_rds_cluster.analytics; the setting is managed on the cluster.",
+          "The change takes effect immediately without downtime (AWS ignores apply_immediately for it).",
+          "Any later Terraform destroy or replacement of this database fails until deletion_protection is set back to false."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_rds_cluster.analytics",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "cloudtrail_log_file_validation_enabled",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-trail",
+        "resource_uid": "arn:aws:cloudtrail:eu-west-1:123456789012:trail/nimbus-estate-trail",
+        "finding_uid": "prowler-aws-cloudtrail_log_file_validation_enabled-123456789012-eu-west-1-nimbus-estate-trail",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "CT-VAL",
+      "status": "PROPOSED",
+      "reason_code": "CLOUDTRAIL_LOG_VALIDATION_DISABLED",
+      "message": "Sets enable_log_file_validation = true on module.trail.aws_cloudtrail.this in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "module.trail.aws_cloudtrail.this",
+        "source_file": "modules/trail/main.tf",
+        "module_path": "module.trail",
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "CloudTrail writes hourly signed digest files to the same S3 bucket under a separate prefix; bucket policies, lifecycle rules and consumers must tolerate them.",
+          "Validation is not retroactive: log files delivered before the change have no digest."
+        ],
+        "expected_plan": [
+          {
+            "address": "module.trail.aws_cloudtrail.this",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "dynamodb_tables_pitr_enabled",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-orders",
+        "resource_uid": "arn:aws:dynamodb:eu-west-1:123456789012:table/nimbus-estate-orders",
+        "finding_uid": "prowler-aws-dynamodb_tables_pitr_enabled-123456789012-eu-west-1-nimbus-estate-orders",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "DDB-PITR",
+      "status": "PROPOSED",
+      "reason_code": "DYNAMODB_PITR_DISABLED",
+      "message": "Enables point_in_time_recovery on aws_dynamodb_table.orders in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_dynamodb_table.orders",
+        "source_file": "data.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Point-in-time recovery does not affect table performance or API latency.",
+          "PITR is billed on the size of the table plus its local secondary indexes."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_dynamodb_table.orders",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_minimum_length_14",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:eu-west-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_minimum_length_14-123456789012-eu-west-1-123456789012",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_WEAK",
+      "message": "Tightens the failing attributes of the existing password policy in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.main",
+        "source_file": "iam.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_symbol",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:eu-west-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_symbol-123456789012-eu-west-1-123456789012",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_WEAK",
+      "message": "Tightens the failing attributes of the existing password policy in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.main",
+        "source_file": "iam.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_reuse_24",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:eu-west-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_reuse_24-123456789012-eu-west-1-123456789012",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_WEAK",
+      "message": "Tightens the failing attributes of the existing password policy in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.main",
+        "source_file": "iam.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_expires_passwords_within_90_days_or_less",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:eu-west-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_expires_passwords_within_90_days_or_less-123456789012-eu-west-1-123456789012",
+        "severity": "Medium",
+        "region": "eu-west-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_WEAK",
+      "message": "Tightens the failing attributes of the existing password policy in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.main",
+        "source_file": "iam.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_ebs_default_encryption",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:ec2:eu-west-1:123456789012:volume",
+        "finding_uid": "prowler-aws-ec2_ebs_default_encryption-123456789012-eu-west-1-123456789012",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "EBS-DEF",
+      "status": "PROPOSED",
+      "reason_code": "EBS_DEFAULT_ENCRYPTION_MISSING",
+      "message": "Adds EBS encryption by default for eu-west-1 as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ebs_encryption_by_default.nimbus",
+        "source_file": "nimbus_ebs_default_encryption.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "Only new EBS volumes and snapshot copies are encrypted; existing volumes stay unencrypted (see EBS-ENC).",
+          "Destroying this resource later disables encryption by default for the region."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ebs_encryption_by_default.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_ebs_default_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "kms_cmk_rotation_enabled",
+        "check_result": "FAIL",
+        "resource_name": "1234abcd-12ab-34cd-56ef-1234567890ab",
+        "resource_uid": "arn:aws:kms:eu-west-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+        "finding_uid": "prowler-aws-kms_cmk_rotation_enabled-123456789012-eu-west-1-1234abcd-12ab-34cd-56ef-1234567890ab",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "KMS-ROT",
+      "status": "PROPOSED",
+      "reason_code": "KMS_KEY_ROTATION_DISABLED",
+      "message": "Enables automatic key rotation in place (EnableKeyRotation); no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_kms_key.data",
+        "source_file": "data.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Previous key material is retained, so existing ciphertext still decrypts.",
+          "Existing data is not re-encrypted; only new encryption operations use the new material.",
+          "Rotation happens every 365 days unless `rotation_period_in_days` (90-2560) is set.",
+          "Cost: the first and the second rotation each add the monthly key storage price again (USD 1 per month at the AWS KMS list price); later rotations are not billed."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_kms_key.data",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_instance_imdsv2_enabled",
+        "check_result": "FAIL",
+        "resource_name": "i-0abc1234def567890",
+        "resource_uid": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc1234def567890",
+        "finding_uid": "prowler-aws-ec2_instance_imdsv2_enabled-123456789012-eu-west-1-i-0abc1234def567890",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "EC2-IMDS",
+      "status": "PROPOSED",
+      "reason_code": "IMDSV2_NOT_REQUIRED",
+      "message": "Requires IMDSv2 session tokens in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_instance.web",
+        "source_file": "compute.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Applied with ModifyInstanceMetadataOptions: no stop or reboot.",
+          "Software that still calls IMDSv1 (no session token) breaks; check the `MetadataNoToken` CloudWatch metric of the instance before applying."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_instance.web",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_ebs_volume_encryption",
+        "check_result": "FAIL",
+        "resource_name": "vol-0abc1234def567890",
+        "resource_uid": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0abc1234def567890",
+        "finding_uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-eu-west-1-vol-0abc1234def567890",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "EBS-ENC",
+      "status": "PROPOSED",
+      "reason_code": "EBS_VOLUME_UNENCRYPTED",
+      "message": "Encryption forces volume replacement; follow the migration guide (no patch).",
+      "target": {
+        "terraform_address": "aws_ebs_volume.data",
+        "source_file": "compute.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "`encrypted` and `kms_key_id` force replacement of aws_ebs_volume; no drop-in patch exists.",
+          "Repointing an aws_volume_attachment replaces the attachment (association only)."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/ebs-enc-aws_ebs_volume.data.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_level_public_access_block",
+        "check_result": "FAIL",
+        "resource_name": "nimbus-estate-clickops",
+        "resource_uid": "arn:aws:s3:::nimbus-estate-clickops",
+        "finding_uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-clickops",
+        "severity": "High",
+        "region": "eu-west-1"
+      },
+      "rule_id": "S3-PAB",
+      "status": "REFUSED",
+      "reason_code": "NO_MATCHING_RESOURCE",
+      "message": "No aws_s3_bucket has the exact literal name from the finding.",
+      "target": null,
+      "remediation": null,
+      "artifacts": []
+    }
+  ],
+  "artifacts": [
+    "nimbus.patch",
+    "migrations/ebs-enc-aws_ebs_volume.data.md",
+    "migrations/rds-enc-aws_db_instance.app.md",
+    "migrations/s3-tls-aws_s3_bucket_policy.reports.md",
+    "nimbus_ebs_default_encryption.tf",
+    "nimbus_public_access.tf",
+    "nimbus_s3_encryption.tf",
+    "nimbus_s3_tls.tf",
+    "nimbus_s3_versioning.tf",
+    "summary.md"
+  ],
+  "validation": {
+    "syntax": "NOT_RUN",
+    "details": "Terraform CLI not invoked; patched sources were re-parsed and compared structurally."
+  },
+  "caveats": [
+    "Patch not applied to AWS.",
+    "Real-world resource-state and configuration drift are not checked."
+  ]
+}

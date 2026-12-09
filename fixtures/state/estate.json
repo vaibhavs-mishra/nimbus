@@ -1,0 +1,177 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.15.9",
+  "nimbus_fixture_note": "Synthetic `terraform show -json` state for the Nimbus demo estate; ids are fake.",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "nimbus-estate-assets",
+            "arn": "arn:aws:s3:::nimbus-estate-assets"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket.reports",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "nimbus-estate-reports",
+            "arn": "arn:aws:s3:::nimbus-estate-reports"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "db-ABCDEFGHIJKLMNOPQRSTUVWXY1",
+            "arn": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app",
+            "identifier": "nimbus-estate-app",
+            "password": "SYNTHETIC-SECRET-MUST-NEVER-BE-ECHOED",
+            "storage_encrypted": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_rds_cluster.analytics",
+          "mode": "managed",
+          "type": "aws_rds_cluster",
+          "name": "analytics",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "nimbus-estate-analytics",
+            "arn": "arn:aws:rds:eu-west-1:123456789012:cluster:nimbus-estate-analytics"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_rds_cluster_instance.analytics_1",
+          "mode": "managed",
+          "type": "aws_rds_cluster_instance",
+          "name": "analytics_1",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "nimbus-estate-analytics-1",
+            "arn": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-analytics-1"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_dynamodb_table.orders",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "orders",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "nimbus-estate-orders",
+            "arn": "arn:aws:dynamodb:eu-west-1:123456789012:table/nimbus-estate-orders"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_kms_key.data",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "1234abcd-12ab-34cd-56ef-1234567890ab",
+            "arn": "arn:aws:kms:eu-west-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+            "customer_master_key_spec": "SYMMETRIC_DEFAULT"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_instance.web",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "i-0abc1234def567890",
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc1234def567890"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "vol-0abc1234def567890",
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0abc1234def567890",
+            "encrypted": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_volume_attachment.data",
+          "mode": "managed",
+          "type": "aws_volume_attachment",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "vai-1234567890"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_account_password_policy.main",
+          "mode": "managed",
+          "type": "aws_iam_account_password_policy",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "iam-account-password-policy"
+          },
+          "sensitive_values": {}
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.trail",
+          "resources": [
+            {
+              "address": "module.trail.aws_cloudtrail.this",
+              "mode": "managed",
+              "type": "aws_cloudtrail",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "arn:aws:cloudtrail:eu-west-1:123456789012:trail/nimbus-estate-trail",
+                "arn": "arn:aws:cloudtrail:eu-west-1:123456789012:trail/nimbus-estate-trail"
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

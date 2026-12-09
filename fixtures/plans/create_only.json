@@ -1,0 +1,43 @@
+{
+  "nimbus_fixture_note": "SYNTHETIC plan JSON shaped from the HashiCorp JSON output format docs and internal/command/jsonplan/plan.go; not produced by Terraform. Only the public access block is created: PASS for an S3-PAB-only report, FAIL (expected update missing) for a report that also expects aws_db_instance.main.",
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["no-op"],
+        "before": {"bucket": "demo-nimbus-insecure-bucket"},
+        "after": {"bucket": "demo-nimbus-insecure-bucket"},
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "nimbus_demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true},
+        "after_unknown": {"bucket": true, "id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

@@ -1,0 +1,1633 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PROPOSED",
+  "reason_code": "PARTIALLY_REFUSED",
+  "message": "Generated proposals for some findings; others were refused (see results).",
+  "summary": {
+    "findings_total": 44,
+    "eligible": 38,
+    "proposed": 34,
+    "migration": 3,
+    "no_change": 0,
+    "refused": 1,
+    "skipped_unsupported": 0
+  },
+  "results": [
+    {
+      "finding": {
+        "check_id": "cloudtrail_log_file_validation_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3",
+        "resource_uid": "arn:aws:cloudtrail:us-east-1:123456789012:trail/cfxv3",
+        "finding_uid": "prowler-aws-cloudtrail_log_file_validation_enabled-123456789012-us-east-1-cfxv3",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "CT-VAL",
+      "status": "PROPOSED",
+      "reason_code": "CLOUDTRAIL_LOG_VALIDATION_DISABLED",
+      "message": "Sets enable_log_file_validation = true on aws_cloudtrail.main in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_cloudtrail.main",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "CloudTrail writes hourly signed digest files to the same S3 bucket under a separate prefix; bucket policies, lifecycle rules and consumers must tolerate them.",
+          "Validation is not retroactive: log files delivered before the change have no digest."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_cloudtrail.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "cloudtrail_multi_region_enabled",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:cloudtrail:us-east-1:123456789012:trail",
+        "finding_uid": "prowler-aws-cloudtrail_multi_region_enabled-123456789012-us-east-1-123456789012",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "CT-MULTI",
+      "status": "PROPOSED",
+      "reason_code": "CLOUDTRAIL_NOT_MULTI_REGION",
+      "message": "Sets is_multi_region_trail = true on aws_cloudtrail.main in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_cloudtrail.main",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "A multi-Region trail records management events from every Region into the same S3 bucket, which increases log volume.",
+          "Several FAIL findings (one per Region) produce the same edit; it appears once in the patch."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_cloudtrail.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "cloudwatch_log_group_retention_policy_specific_days_enabled",
+        "check_result": "FAIL",
+        "resource_name": "/cfxv3/app",
+        "resource_uid": "arn:aws:logs:us-east-1:123456789012:log-group:/cfxv3/app:*",
+        "finding_uid": "prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-123456789012-us-east-1-/cfxv3/app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "CWL-RET",
+      "status": "PROPOSED",
+      "reason_code": "CLOUDWATCH_RETENTION_TOO_SHORT",
+      "message": "Sets retention_in_days = 365 on aws_cloudwatch_log_group.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_cloudwatch_log_group.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Retention is only lengthened, to the default threshold of 365 days; events that have already expired are not recovered.",
+          "Storage cost rises with the longer retention."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_cloudwatch_log_group.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "dynamodb_table_deletion_protection_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-orders",
+        "resource_uid": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv3-orders",
+        "finding_uid": "prowler-aws-dynamodb_table_deletion_protection_enabled-123456789012-us-east-1-cfxv3-orders",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "DDB-DEL",
+      "status": "PROPOSED",
+      "reason_code": "DYNAMODB_DELETION_PROTECTION_DISABLED",
+      "message": "Sets deletion_protection_enabled = true on aws_dynamodb_table.orders in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_dynamodb_table.orders",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "DeleteTable, and therefore `terraform destroy`, is refused until the flag is set back to false."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_dynamodb_table.orders",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "dynamodb_tables_pitr_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-orders",
+        "resource_uid": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv3-orders",
+        "finding_uid": "prowler-aws-dynamodb_tables_pitr_enabled-123456789012-us-east-1-cfxv3-orders",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "DDB-PITR",
+      "status": "PROPOSED",
+      "reason_code": "DYNAMODB_PITR_DISABLED",
+      "message": "Enables point_in_time_recovery on aws_dynamodb_table.orders in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_dynamodb_table.orders",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Point-in-time recovery does not affect table performance or API latency.",
+          "PITR is billed on the size of the table plus its local secondary indexes."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_dynamodb_table.orders",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_ebs_default_encryption",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:volume",
+        "finding_uid": "prowler-aws-ec2_ebs_default_encryption-123456789012-us-east-1-123456789012",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EBS-DEF",
+      "status": "PROPOSED",
+      "reason_code": "EBS_DEFAULT_ENCRYPTION_MISSING",
+      "message": "Adds EBS encryption by default for us-east-1 as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ebs_encryption_by_default.nimbus",
+        "source_file": "nimbus_ebs_default_encryption.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "Only new EBS volumes and snapshot copies are encrypted; existing volumes stay unencrypted (see EBS-ENC).",
+          "Destroying this resource later disables encryption by default for the region."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ebs_encryption_by_default.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_ebs_default_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_ebs_volume_encryption",
+        "check_result": "FAIL",
+        "resource_name": "vol-0fb5364af0a3ff7d2",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:volume/vol-0fb5364af0a3ff7d2",
+        "finding_uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-us-east-1-vol-0fb5364af0a3ff7d2",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EBS-ENC",
+      "status": "REFUSED",
+      "reason_code": "INLINE_BLOCK_DEVICE",
+      "message": "No aws_ebs_volume in state carries this volume id: it is an instance root or inline block device (not a separate state resource) or is not managed here. Use the EC2 Replace Root Volume task with an encrypted snapshot (root volume) or the snapshot, encrypted copy and swap procedure, then align the block device settings and confirm `terraform plan` shows no replacement.",
+      "target": null,
+      "remediation": null,
+      "artifacts": []
+    },
+    {
+      "finding": {
+        "check_id": "ec2_ebs_volume_encryption",
+        "check_result": "FAIL",
+        "resource_name": "vol-0e2c399b5d40877c0",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:volume/vol-0e2c399b5d40877c0",
+        "finding_uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-us-east-1-vol-0e2c399b5d40877c0",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EBS-ENC",
+      "status": "PROPOSED",
+      "reason_code": "EBS_VOLUME_UNENCRYPTED",
+      "message": "Encryption forces volume replacement; follow the migration guide (no patch).",
+      "target": {
+        "terraform_address": "aws_ebs_volume.data",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "`encrypted` and `kms_key_id` force replacement of aws_ebs_volume; no drop-in patch exists.",
+          "Repointing an aws_volume_attachment replaces the attachment (association only)."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/ebs-enc-aws_ebs_volume.data.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_instance_imdsv2_enabled",
+        "check_result": "FAIL",
+        "resource_name": "i-0e071ecc65cf3343a",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:instance/i-0e071ecc65cf3343a",
+        "finding_uid": "prowler-aws-ec2_instance_imdsv2_enabled-123456789012-us-east-1-i-0e071ecc65cf3343a",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EC2-IMDS",
+      "status": "PROPOSED",
+      "reason_code": "IMDSV2_NOT_REQUIRED",
+      "message": "Requires IMDSv2 session tokens in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_instance.web",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Applied with ModifyInstanceMetadataOptions: no stop or reboot.",
+          "Software that still calls IMDSv1 (no session token) breaks; check the `MetadataNoToken` CloudWatch metric of the instance before applying."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_instance.web",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ecr_repositories_scan_images_on_push_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv3-app",
+        "finding_uid": "prowler-aws-ecr_repositories_scan_images_on_push_enabled-123456789012-us-east-1-cfxv3-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ECR-SCAN",
+      "status": "PROPOSED",
+      "reason_code": "ECR_SCAN_ON_PUSH_DISABLED",
+      "message": "Enables image_scanning_configuration.scan_on_push on aws_ecr_repository.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ecr_repository.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Prowler marks this check deprecated in favour of registry-level scanning."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ecr_repository.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ecr_repositories_tag_immutability",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv3-app",
+        "finding_uid": "prowler-aws-ecr_repositories_tag_immutability-123456789012-us-east-1-cfxv3-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ECR-IMM",
+      "status": "PROPOSED",
+      "reason_code": "ECR_TAGS_MUTABLE",
+      "message": "Sets image_tag_mutability of aws_ecr_repository.app to IMMUTABLE in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ecr_repository.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Re-pushing an existing tag (including `latest`) fails with ImageTagAlreadyExistsException; pipelines that retag break."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ecr_repository.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elbv2_alb_drop_invalid_header_fields_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-alb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv3-alb/1a1349454b8adfa5",
+        "finding_uid": "prowler-aws-elbv2_alb_drop_invalid_header_fields_enabled-123456789012-us-east-1-cfxv3-alb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELB-HDR",
+      "status": "PROPOSED",
+      "reason_code": "ELBV2_DROP_INVALID_HEADERS_DISABLED",
+      "message": "Enables drop_invalid_header_fields on aws_lb.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_lb.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Requests with non-RFC-compliant header fields are dropped; backends relying on them break."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_lb.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elbv2_deletion_protection",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-alb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv3-alb/1a1349454b8adfa5",
+        "finding_uid": "prowler-aws-elbv2_deletion_protection-123456789012-us-east-1-cfxv3-alb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELB-DEL",
+      "status": "PROPOSED",
+      "reason_code": "ELBV2_DELETION_PROTECTION_DISABLED",
+      "message": "Enables enable_deletion_protection on aws_lb.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_lb.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Deletion protection blocks `terraform destroy` and console deletion until it is set back to false."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_lb.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_expires_passwords_within_90_days_or_less",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_expires_passwords_within_90_days_or_less-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_lowercase",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_lowercase-123456789012-us-east-1-123456789012",
+        "severity": "Low",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_minimum_length_14",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_minimum_length_14-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_number",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_number-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_reuse_24",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_reuse_24-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_symbol",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_symbol-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "iam_password_policy_uppercase",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+        "finding_uid": "prowler-aws-iam_password_policy_uppercase-123456789012-us-east-1-123456789012",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "IAM-PWD",
+      "status": "PROPOSED",
+      "reason_code": "PASSWORD_POLICY_MISSING",
+      "message": "Adds a compliant account password policy as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_iam_account_password_policy.nimbus",
+        "source_file": "nimbus_iam_password_policy.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "UpdateAccountPasswordPolicy replaces the whole account password policy; every field Terraform does not declare resets to its AWS default.",
+          "If the account already has a password policy set outside Terraform, first add `import { to = aws_iam_account_password_policy.nimbus id = \"iam-account-password-policy\" }` (one argument per line) and keep any stricter current values in the generated resource.",
+          "With `max_password_age = 90`, IAM users whose console password is older than 90 days must choose a new one at their next sign-in."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_iam_account_password_policy.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_iam_password_policy.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_backup_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_backup_enabled-123456789012-us-east-1-cfxv3-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-BAK",
+      "status": "PROPOSED",
+      "reason_code": "RDS_BACKUP_DISABLED",
+      "message": "Sets backup_retention_period = 7 on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "Changing backup_retention_period from 0 to a nonzero value causes downtime (Single-AZ and Multi-AZ).",
+          "Nimbus never sets apply_immediately, so the change waits for the next maintenance window; until then terraform plan may keep reporting the difference.",
+          "Consider a backup_window in a quiet period."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_copy_tags_to_snapshots",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_copy_tags_to_snapshots-123456789012-us-east-1-cfxv3-app",
+        "severity": "Low",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-TAGS",
+      "status": "PROPOSED",
+      "reason_code": "RDS_COPY_TAGS_DISABLED",
+      "message": "Sets copy_tags_to_snapshot = true on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Only snapshots created after the change inherit the instance tags.",
+          "Prowler does not evaluate Aurora engines for this check; an Aurora cluster's copy_tags_to_snapshot is configured on the aws_rds_cluster."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_deletion_protection",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_deletion_protection-123456789012-us-east-1-cfxv3-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-DEL",
+      "status": "PROPOSED",
+      "reason_code": "RDS_DELETION_PROTECTION_DISABLED",
+      "message": "Sets deletion_protection = true on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "The change takes effect immediately without downtime (AWS ignores apply_immediately for it).",
+          "Any later Terraform destroy or replacement of this database fails until deletion_protection is set back to false."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_minor_version_upgrade_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_minor_version_upgrade_enabled-123456789012-us-east-1-cfxv3-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-MINOR",
+      "status": "PROPOSED",
+      "reason_code": "RDS_MINOR_UPGRADE_DISABLED",
+      "message": "Sets auto_minor_version_upgrade = true on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "AWS may apply minor engine upgrades during the maintenance window, which can restart the instance."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_storage_encrypted",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_storage_encrypted-123456789012-us-east-1-cfxv3-app",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-ENC",
+      "status": "PROPOSED",
+      "reason_code": "RDS_STORAGE_UNENCRYPTED",
+      "message": "Storage encryption forces replacement; follow the migration guide (no patch).",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "No drop-in fix exists: storage_encrypted and kms_key_id force a new database."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/rds-enc-aws_db_instance.app.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_acl_prohibited",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-data",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-data",
+        "finding_uid": "prowler-aws-s3_bucket_acl_prohibited-123456789012-us-east-1-cfxv3-123456789012-data",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-OWN",
+      "status": "PROPOSED",
+      "reason_code": "S3_ACLS_ENABLED",
+      "message": "Sets object_ownership of aws_s3_bucket_ownership_controls.data to BucketOwnerEnforced in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.data",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Under BucketOwnerEnforced, object ACL grants stop affecting access; access is decided by policies only.",
+          "Re-enabling ACLs later restores the grants that were stored before the change.",
+          "Server access log delivery and other writers that rely on ACL grants fail under this setting; Nimbus does not check for them.",
+          "Destroying `aws_s3_bucket_acl` is a no-op in AWS, so destroying it does not reset ACLs."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_ownership_controls.data",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_kms_encryption",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-data",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-data",
+        "finding_uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-us-east-1-cfxv3-123456789012-data",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-KMS",
+      "status": "PROPOSED",
+      "reason_code": "S3_KMS_ENCRYPTION_MISSING",
+      "message": "Adds SSE-KMS default encryption as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.data",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketEncryption replaces any default encryption configured outside Terraform; if one exists, import it first (import ID = bucket name).",
+          "Without `kms_master_key_id` S3 uses the AWS managed key `aws/s3`, which cannot be shared across accounts; cross-account readers need a customer managed key whose key policy grants them access.",
+          "Writers need `kms:GenerateDataKey` and readers `kms:Decrypt` on the key; review IAM and key policies first.",
+          "Default encryption applies to new objects only; existing objects keep their encryption until rewritten.",
+          "A server access logging destination bucket must stay on SSE-S3 (AES256); do not apply this to a log bucket.",
+          "`bucket_key_enabled = true` reduces KMS request volume and cost."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_data",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_kms_encryption",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-plain",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-plain",
+        "finding_uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-us-east-1-cfxv3-123456789012-plain",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-KMS",
+      "status": "PROPOSED",
+      "reason_code": "S3_KMS_ENCRYPTION_MISSING",
+      "message": "Adds SSE-KMS default encryption as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.plain",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketEncryption replaces any default encryption configured outside Terraform; if one exists, import it first (import ID = bucket name).",
+          "Without `kms_master_key_id` S3 uses the AWS managed key `aws/s3`, which cannot be shared across accounts; cross-account readers need a customer managed key whose key policy grants them access.",
+          "Writers need `kms:GenerateDataKey` and readers `kms:Decrypt` on the key; review IAM and key policies first.",
+          "Default encryption applies to new objects only; existing objects keep their encryption until rewritten.",
+          "A server access logging destination bucket must stay on SSE-S3 (AES256); do not apply this to a log bucket.",
+          "`bucket_key_enabled = true` reduces KMS request volume and cost."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_plain",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_kms_encryption",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-trail",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-trail",
+        "finding_uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-us-east-1-cfxv3-123456789012-trail",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-KMS",
+      "status": "PROPOSED",
+      "reason_code": "S3_KMS_ENCRYPTION_MISSING",
+      "message": "Adds SSE-KMS default encryption as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.trail",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketEncryption replaces any default encryption configured outside Terraform; if one exists, import it first (import ID = bucket name).",
+          "Without `kms_master_key_id` S3 uses the AWS managed key `aws/s3`, which cannot be shared across accounts; cross-account readers need a customer managed key whose key policy grants them access.",
+          "Writers need `kms:GenerateDataKey` and readers `kms:Decrypt` on the key; review IAM and key policies first.",
+          "Default encryption applies to new objects only; existing objects keep their encryption until rewritten.",
+          "A server access logging destination bucket must stay on SSE-S3 (AES256); do not apply this to a log bucket.",
+          "`bucket_key_enabled = true` reduces KMS request volume and cost."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_trail",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_encryption.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_object_versioning",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-data",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-data",
+        "finding_uid": "prowler-aws-s3_bucket_object_versioning-123456789012-us-east-1-cfxv3-123456789012-data",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-VER",
+      "status": "PROPOSED",
+      "reason_code": "S3_VERSIONING_DISABLED",
+      "message": "Enables versioning with a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.data",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketVersioning replaces the versioning state configured outside Terraform (including MFA delete); if one exists, import it first (import ID = bucket name).",
+          "Enabling versioning is irreversible: the bucket can afterwards only be Suspended, never unversioned again.",
+          "Noncurrent object versions add storage cost; add noncurrent-version expiration to lifecycle rules.",
+          "After versioning is first enabled, AWS recommends waiting about 15 minutes before writing objects."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_versioning.nimbus_data",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_versioning.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_object_versioning",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-plain",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-plain",
+        "finding_uid": "prowler-aws-s3_bucket_object_versioning-123456789012-us-east-1-cfxv3-123456789012-plain",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-VER",
+      "status": "PROPOSED",
+      "reason_code": "S3_VERSIONING_DISABLED",
+      "message": "Enables versioning with a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.plain",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketVersioning replaces the versioning state configured outside Terraform (including MFA delete); if one exists, import it first (import ID = bucket name).",
+          "Enabling versioning is irreversible: the bucket can afterwards only be Suspended, never unversioned again.",
+          "Noncurrent object versions add storage cost; add noncurrent-version expiration to lifecycle rules.",
+          "After versioning is first enabled, AWS recommends waiting about 15 minutes before writing objects."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_versioning.nimbus_plain",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_versioning.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_object_versioning",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-trail",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-trail",
+        "finding_uid": "prowler-aws-s3_bucket_object_versioning-123456789012-us-east-1-cfxv3-123456789012-trail",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-VER",
+      "status": "PROPOSED",
+      "reason_code": "S3_VERSIONING_DISABLED",
+      "message": "Enables versioning with a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.trail",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketVersioning replaces the versioning state configured outside Terraform (including MFA delete); if one exists, import it first (import ID = bucket name).",
+          "Enabling versioning is irreversible: the bucket can afterwards only be Suspended, never unversioned again.",
+          "Noncurrent object versions add storage cost; add noncurrent-version expiration to lifecycle rules.",
+          "After versioning is first enabled, AWS recommends waiting about 15 minutes before writing objects."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_versioning.nimbus_trail",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_versioning.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_secure_transport_policy",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-data",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-data",
+        "finding_uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-cfxv3-123456789012-data",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-TLS",
+      "status": "PROPOSED",
+      "reason_code": "S3_SECURE_TRANSPORT_POLICY_MISSING",
+      "message": "Adds a bucket policy that denies non-TLS requests; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.data",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketPolicy replaces the whole bucket policy, including one set outside Terraform. If the bucket already has a policy, do not apply this file: import it (import ID = bucket name) and merge the statement.",
+          "Clients that call S3 over plain HTTP (`aws:SecureTransport = false`) get AccessDenied."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_policy.nimbus_data",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_tls.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_secure_transport_policy",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-plain",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-plain",
+        "finding_uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-cfxv3-123456789012-plain",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-TLS",
+      "status": "PROPOSED",
+      "reason_code": "S3_SECURE_TRANSPORT_POLICY_MISSING",
+      "message": "Adds a bucket policy that denies non-TLS requests; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.plain",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketPolicy replaces the whole bucket policy, including one set outside Terraform. If the bucket already has a policy, do not apply this file: import it (import ID = bucket name) and merge the statement.",
+          "Clients that call S3 over plain HTTP (`aws:SecureTransport = false`) get AccessDenied."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_policy.nimbus_plain",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_tls.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_secure_transport_policy",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-trail",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-trail",
+        "finding_uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-cfxv3-123456789012-trail",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-TLS",
+      "status": "PROPOSED",
+      "reason_code": "S3_BUCKET_POLICY_MERGE_REQUIRED",
+      "message": "A bucket policy already manages this bucket; merge the TLS statement as the guide shows (no patch).",
+      "target": {
+        "terraform_address": "aws_s3_bucket.trail",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "MIGRATION",
+        "redeploy_required": true,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Clients that call S3 over plain HTTP (`aws:SecureTransport = false`) get AccessDenied.",
+          "`source_policy_documents` statements need unique `Sid`s; keep the existing statements unchanged."
+        ],
+        "expected_plan": []
+      },
+      "artifacts": [
+        "migrations/s3-tls-aws_s3_bucket_policy.trail.md"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "sqs_queues_server_side_encryption_enabled",
+        "check_result": "FAIL",
+        "resource_name": "https://sqs.us-east-1.amazonaws.com/123456789012/cfxv3-jobs",
+        "resource_uid": "arn:aws:sqs:us-east-1:123456789012:cfxv3-jobs",
+        "finding_uid": "prowler-aws-sqs_queues_server_side_encryption_enabled-123456789012-us-east-1-https://sqs.us-east-1.amazonaws.com/123456789012/cfxv3-jobs",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "SQS-SSE",
+      "status": "PROPOSED",
+      "reason_code": "SQS_SSE_DISABLED",
+      "message": "Enables sqs_managed_sse_enabled on aws_sqs_queue.jobs in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_sqs_queue.jobs",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Anonymous SendMessage/ReceiveMessage requests are rejected once encryption is enabled.",
+          "Messages sent before the change are not encrypted retroactively.",
+          "`sqs_managed_sse_enabled` conflicts with `kms_master_key_id` (provider ConflictsWith); use a KMS key instead if you need your own key."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_sqs_queue.jobs",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_bucket_acl_prohibited",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-123456789012-plain",
+        "resource_uid": "arn:aws:s3:::cfxv3-123456789012-plain",
+        "finding_uid": "prowler-aws-s3_bucket_acl_prohibited-123456789012-us-east-1-cfxv3-123456789012-plain",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-OWN",
+      "status": "PROPOSED",
+      "reason_code": "S3_ACLS_ENABLED",
+      "message": "Enforces bucket-owner ownership with a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_bucket.plain",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "PutBucketOwnershipControls replaces ownership controls configured outside Terraform; if one exists, import it first (import ID = bucket name).",
+          "Under BucketOwnerEnforced, object ACL grants stop affecting access; access is decided by policies only.",
+          "Re-enabling ACLs later restores the grants that were stored before the change.",
+          "Server access log delivery and other writers that rely on ACL grants fail under this setting; Nimbus does not check for them.",
+          "Destroying `aws_s3_bucket_acl` is a no-op in AWS, so destroying it does not reset ACLs."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_bucket_ownership_controls.nimbus_plain",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_s3_ownership.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_no_public_access",
+        "check_result": "FAIL",
+        "resource_name": "cfxv3-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app",
+        "finding_uid": "prowler-aws-rds_instance_no_public_access-123456789012-us-east-1-cfxv3-app",
+        "severity": "Critical",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-PUB",
+      "status": "PROPOSED",
+      "reason_code": "RDS_PUBLICLY_ACCESSIBLE",
+      "message": "Sets publicly_accessible = false on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "AWS applies the change immediately without downtime.",
+          "Clients outside the VPC lose connectivity to this database.",
+          "Prowler fails this check only when the public flag, an open security group and a public subnet all apply; false makes Prowler pass because it returns before checking them.",
+          "A Multi-AZ aws_rds_cluster is out of scope (the setting forces a new cluster)."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    }
+  ],
+  "artifacts": [
+    "nimbus.patch",
+    "migrations/ebs-enc-aws_ebs_volume.data.md",
+    "migrations/rds-enc-aws_db_instance.app.md",
+    "migrations/s3-tls-aws_s3_bucket_policy.trail.md",
+    "nimbus_ebs_default_encryption.tf",
+    "nimbus_iam_password_policy.tf",
+    "nimbus_s3_encryption.tf",
+    "nimbus_s3_ownership.tf",
+    "nimbus_s3_tls.tf",
+    "nimbus_s3_versioning.tf",
+    "summary.md"
+  ],
+  "validation": {
+    "syntax": "NOT_RUN",
+    "details": "Terraform CLI not invoked; patched sources were re-parsed and compared structurally."
+  },
+  "caveats": [
+    "Patch not applied to AWS.",
+    "Real-world resource-state and configuration drift are not checked."
+  ]
+}

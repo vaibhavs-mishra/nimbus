@@ -1,0 +1,59 @@
+{
+  "nimbus_fixture_note": "SYNTHETIC plan JSON shaped from the HashiCorp JSON output format docs and internal/command/jsonplan/plan.go; not produced by Terraform. A removed { lifecycle { destroy = false } } block yields a forget action: verify-plan FAIL.",
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["update"],
+        "before": {"identifier": "nimbus-db", "deletion_protection": false, "password": "nimbus-fake-secret-7f3a"},
+        "after": {"identifier": "nimbus-db", "deletion_protection": true, "password": "nimbus-fake-secret-7f3a"},
+        "after_unknown": {},
+        "before_sensitive": {"password": true},
+        "after_sensitive": {"password": true}
+      }
+    },
+    {
+      "address": "aws_ebs_volume.legacy",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "legacy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["forget"],
+        "before": {"id": "vol-0123456789abcdef0", "encrypted": false},
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "nimbus_demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true},
+        "after_unknown": {"bucket": true, "id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

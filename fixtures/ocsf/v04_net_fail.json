@@ -1,0 +1,302 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Classic Load Balancer cfx-classic does not have cross-zone load balancing enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elb_cross_zone_load_balancing_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elb_cross_zone_load_balancing_enabled-123456789012-us-east-1-cfx-classic",
+      "title": "Check if Classic Load Balancer has cross-zone load balancing enabled.",
+      "analytic": {
+        "uid": "elb_cross_zone_load_balancing_enabled",
+        "name": "Check if Classic Load Balancer has cross-zone load balancing enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elb"
+        },
+        "type": "AwsElbLoadBalancer",
+        "name": "cfx-classic",
+        "uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfx-classic"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Classic Load Balancer cfx-classic does not have connection draining enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elb_connection_draining_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elb_connection_draining_enabled-123456789012-us-east-1-cfx-classic",
+      "title": "Check if Classic Load Balancer has connection draining enabled.",
+      "analytic": {
+        "uid": "elb_connection_draining_enabled",
+        "name": "Check if Classic Load Balancer has connection draining enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elb"
+        },
+        "type": "AwsElbLoadBalancer",
+        "name": "cfx-classic",
+        "uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfx-classic"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Classic Load Balancer cfx-classic does not have desync mitigation mode set to defensive or strictest.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elb_desync_mitigation_mode",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elb_desync_mitigation_mode-123456789012-us-east-1-cfx-classic",
+      "title": "Check if Classic Load Balancers have desync mitigation mode set to defensive or strictest.",
+      "analytic": {
+        "uid": "elb_desync_mitigation_mode",
+        "name": "Check if Classic Load Balancers have desync mitigation mode set to defensive or strictest."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elb"
+        },
+        "type": "AwsElbLoadBalancer",
+        "name": "cfx-classic",
+        "uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfx-classic"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Application Load Balancer cfx-alb does not have desync mitigation mode set to defensive or strictest and does not drop invalid header fields.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elbv2_desync_mitigation_mode",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elbv2_desync_mitigation_mode-123456789012-us-east-1-cfx-alb",
+      "title": "Check if Application Load Balancer has desync mitigation mode set to defensive or strictest.",
+      "analytic": {
+        "uid": "elbv2_desync_mitigation_mode",
+        "name": "Check if Application Load Balancer has desync mitigation mode set to defensive or strictest."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elbv2"
+        },
+        "type": "AwsElbv2LoadBalancer",
+        "name": "cfx-alb",
+        "uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfx-alb/50dc6c495c0c9188"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Kinesis Stream cfx-orders is not encrypted at rest.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "kinesis_stream_encrypted_at_rest",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-kinesis_stream_encrypted_at_rest-123456789012-us-east-1-cfx-orders",
+      "title": "Check if Kinesis streams are encrypted at rest.",
+      "analytic": {
+        "uid": "kinesis_stream_encrypted_at_rest",
+        "name": "Check if Kinesis streams are encrypted at rest."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "kinesis"
+        },
+        "type": "AwsKinesisStream",
+        "name": "cfx-orders",
+        "uid": "arn:aws:kinesis:us-east-1:123456789012:stream/cfx-orders"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  }
+]

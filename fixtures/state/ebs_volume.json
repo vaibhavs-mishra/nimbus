@@ -1,0 +1,56 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0123456789abcdef0",
+            "id": "vol-0123456789abcdef0",
+            "availability_zone": "eu-west-1a",
+            "encrypted": false,
+            "size": 100,
+            "type": "gp3"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_instance.app",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0fedcba9876543210",
+            "id": "i-0fedcba9876543210",
+            "user_data": "SYNTHETIC-SECRET-USER-DATA"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_volume_attachment.data",
+          "mode": "managed",
+          "type": "aws_volume_attachment",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "vai-1234567890",
+            "device_name": "/dev/sdf",
+            "instance_id": "i-0fedcba9876543210",
+            "volume_id": "vol-0123456789abcdef0"
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

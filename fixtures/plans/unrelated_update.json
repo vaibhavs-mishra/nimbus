@@ -1,0 +1,58 @@
+{
+  "nimbus_fixture_note": "SYNTHETIC plan JSON shaped from the HashiCorp JSON output format docs and internal/command/jsonplan/plan.go; not produced by Terraform. Nimbus changes plus an in-place update Nimbus did not make: verify-plan WARN.",
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["update"],
+        "before": {"identifier": "nimbus-db", "deletion_protection": false, "password": "nimbus-fake-secret-7f3a"},
+        "after": {"identifier": "nimbus-db", "deletion_protection": true, "password": "nimbus-fake-secret-7f3a"},
+        "after_unknown": {},
+        "before_sensitive": {"password": true},
+        "after_sensitive": {"password": true}
+      }
+    },
+    {
+      "address": "aws_instance.web",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["update"],
+        "before": {"instance_type": "t3.micro"},
+        "after": {"instance_type": "t3.small"},
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "nimbus_demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true},
+        "after_unknown": {"bucket": true, "id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

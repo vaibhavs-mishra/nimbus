@@ -1,0 +1,9 @@
+{#- Home layout: the page is a stack of .crt panels written in index.md. -#}
+{% extends "base.html" %}
+{% block bodyclass %}layout-bulletin layout-home{% endblock %}
+{% block body %}
+{% include "partials/ticker.html" %}
+<main id="content" class="bulletin">
+  {{ page.content }}
+</main>
+{% endblock %}

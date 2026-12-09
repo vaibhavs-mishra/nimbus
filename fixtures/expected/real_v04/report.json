@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "status": "PROPOSED",
+  "reason_code": "REMEDIATIONS_PROPOSED",
+  "message": "Generated reviewable Terraform proposals; no cloud change was applied.",
+  "summary": {
+    "findings_total": 10,
+    "eligible": 10,
+    "proposed": 10,
+    "migration": 0,
+    "no_change": 0,
+    "refused": 0,
+    "skipped_unsupported": 0
+  },
+  "results": [
+    {
+      "finding": {
+        "check_id": "ec2_ebs_snapshot_account_block_public_access",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:account",
+        "finding_uid": "prowler-aws-ec2_ebs_snapshot_account_block_public_access-123456789012-us-east-1-123456789012",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EBS-SNAP",
+      "status": "PROPOSED",
+      "reason_code": "EBS_SNAPSHOT_PUBLIC_SHARING_ALLOWED",
+      "message": "Adds EBS snapshot block public access for us-east-1 as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ebs_snapshot_block_public_access.nimbus",
+        "source_file": "nimbus_ebs_snapshot_block.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "Public sharing of EBS snapshots stops working and existing public snapshots become private.",
+          "Destroying this resource later disables the block; Prowler fails block-new-sharing and unblocked, only block-all-sharing passes."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ebs_snapshot_block_public_access.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_ebs_snapshot_block.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "ec2_instance_account_imdsv2_enabled",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:ec2:us-east-1:123456789012:account",
+        "finding_uid": "prowler-aws-ec2_instance_account_imdsv2_enabled-123456789012-us-east-1-123456789012",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EC2-IMDSD",
+      "status": "PROPOSED",
+      "reason_code": "IMDS_ACCOUNT_DEFAULT_NOT_REQUIRED",
+      "message": "Adds the account-level IMDSv2 default for us-east-1 as a new resource; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_ec2_instance_metadata_defaults.nimbus",
+        "source_file": "nimbus_ec2_imds_defaults.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "ADDITIVE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": true,
+        "notes": [
+          "Only instances launched afterwards use the new default; existing instances keep their setting (see EC2-IMDS).",
+          "Clients that use IMDSv1 on newly launched instances stop working.",
+          "Destroying this resource later resets the regional default to no-preference."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_ec2_instance_metadata_defaults.nimbus",
+            "actions": [
+              "create"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch",
+        "nimbus_ec2_imds_defaults.tf"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elasticache_redis_cluster_auto_minor_version_upgrades",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-rg",
+        "resource_uid": "arn:aws:elasticache:us-east-1:123456789012:replicationgroup:cfxv4-rg",
+        "finding_uid": "prowler-aws-elasticache_redis_cluster_auto_minor_version_upgrades-123456789012-us-east-1-cfxv4-rg",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EC-MINOR",
+      "status": "PROPOSED",
+      "reason_code": "ELASTICACHE_MINOR_UPGRADE_DISABLED",
+      "message": "Sets auto_minor_version_upgrade = true on aws_elasticache_replication_group.rg in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_elasticache_replication_group.rg",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "AWS applies minor engine upgrades in the maintenance window."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_elasticache_replication_group.rg",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elasticache_redis_cluster_backup_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-rg",
+        "resource_uid": "arn:aws:elasticache:us-east-1:123456789012:replicationgroup:cfxv4-rg",
+        "finding_uid": "prowler-aws-elasticache_redis_cluster_backup_enabled-123456789012-us-east-1-cfxv4-rg",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "EC-BAK",
+      "status": "PROPOSED",
+      "reason_code": "ELASTICACHE_BACKUP_DISABLED",
+      "message": "Sets snapshot_retention_limit = 7 on aws_elasticache_replication_group.rg in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_elasticache_replication_group.rg",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Snapshot storage beyond the free allowance is billed.",
+          "A standalone aws_elasticache_cluster is not reported by this check."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_elasticache_replication_group.rg",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elb_connection_draining_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-elb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfxv4-elb",
+        "finding_uid": "prowler-aws-elb_connection_draining_enabled-123456789012-us-east-1-cfxv4-elb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELB-DRAIN",
+      "status": "PROPOSED",
+      "reason_code": "ELB_CONNECTION_DRAINING_DISABLED",
+      "message": "Enables connection_draining on aws_elb.classic in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_elb.classic",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Deregistration waits up to `connection_draining_timeout` (default 300 s) for in-flight requests."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_elb.classic",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elb_cross_zone_load_balancing_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-elb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfxv4-elb",
+        "finding_uid": "prowler-aws-elb_cross_zone_load_balancing_enabled-123456789012-us-east-1-cfxv4-elb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELB-CZ",
+      "status": "PROPOSED",
+      "reason_code": "ELB_CROSS_ZONE_DISABLED",
+      "message": "Enables cross_zone_load_balancing on aws_elb.classic in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_elb.classic",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Traffic is distributed across the registered instances of all enabled Availability Zones."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_elb.classic",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elb_desync_mitigation_mode",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-elb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfxv4-elb",
+        "finding_uid": "prowler-aws-elb_desync_mitigation_mode-123456789012-us-east-1-cfxv4-elb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELB-DESYNC",
+      "status": "PROPOSED",
+      "reason_code": "ELB_DESYNC_MODE_MONITOR",
+      "message": "Sets desync_mitigation_mode = \"defensive\" on aws_elb.classic in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_elb.classic",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "`defensive` is AWS's default; non-compliant requests are blocked per the mode."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_elb.classic",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "elbv2_desync_mitigation_mode",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-alb",
+        "resource_uid": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv4-alb/0123456789abcdef",
+        "finding_uid": "prowler-aws-elbv2_desync_mitigation_mode-123456789012-us-east-1-cfxv4-alb",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "ELBV2-DESYNC",
+      "status": "PROPOSED",
+      "reason_code": "ELBV2_DESYNC_MODE_MONITOR",
+      "message": "Sets desync_mitigation_mode = \"defensive\" on aws_lb.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_lb.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "NONE",
+        "remote_overwrite": false,
+        "notes": [
+          "Prowler fails this check only when the mode is not `defensive`/`strictest` and `drop_invalid_header_fields` is false; this fix does not touch `drop_invalid_header_fields`."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_lb.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "rds_instance_iam_authentication_enabled",
+        "check_result": "FAIL",
+        "resource_name": "cfxv4-app",
+        "resource_uid": "arn:aws:rds:us-east-1:123456789012:db:cfxv4-app",
+        "finding_uid": "prowler-aws-rds_instance_iam_authentication_enabled-123456789012-us-east-1-cfxv4-app",
+        "severity": "Medium",
+        "region": "us-east-1"
+      },
+      "rule_id": "RDS-IAM",
+      "status": "PROPOSED",
+      "reason_code": "RDS_IAM_AUTH_DISABLED",
+      "message": "Sets iam_database_authentication_enabled = true on aws_db_instance.app in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_db_instance.app",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "STATE_ID"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "MAINTENANCE_WINDOW",
+        "remote_overwrite": false,
+        "notes": [
+          "IAM tokens are accepted in addition to passwords; existing password logins keep working.",
+          "Nimbus never sets apply_immediately, so the change waits for the next maintenance window; until then terraform plan keeps reporting the difference and the live setting stays disabled."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_db_instance.app",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    },
+    {
+      "finding": {
+        "check_id": "s3_account_level_public_access_blocks",
+        "check_result": "FAIL",
+        "resource_name": "123456789012",
+        "resource_uid": "arn:aws:s3:us-east-1:123456789012:account",
+        "finding_uid": "prowler-aws-s3_account_level_public_access_blocks-123456789012-us-east-1-123456789012",
+        "severity": "High",
+        "region": "us-east-1"
+      },
+      "rule_id": "S3-ACCT",
+      "status": "PROPOSED",
+      "reason_code": "S3_ACCOUNT_PUBLIC_ACCESS_BLOCK_MISSING",
+      "message": "Sets ignore_public_acls and restrict_public_buckets to true on the existing aws_s3_account_public_access_block in place; no cloud change was applied.",
+      "target": {
+        "terraform_address": "aws_s3_account_public_access_block.main",
+        "source_file": "main.tf",
+        "module_path": null,
+        "match_basis": "SINGLETON"
+      },
+      "remediation": {
+        "impact": "IN_PLACE",
+        "redeploy_required": false,
+        "disruption": "CLIENT_IMPACT",
+        "remote_overwrite": false,
+        "notes": [
+          "Account-wide: public ACLs are ignored and buckets with public policies become restricted for every bucket in the account.",
+          "Destroying this resource later removes the account-level block."
+        ],
+        "expected_plan": [
+          {
+            "address": "aws_s3_account_public_access_block.main",
+            "actions": [
+              "update"
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        "nimbus.patch"
+      ]
+    }
+  ],
+  "artifacts": [
+    "nimbus.patch",
+    "nimbus_ebs_snapshot_block.tf",
+    "nimbus_ec2_imds_defaults.tf",
+    "summary.md"
+  ],
+  "validation": {
+    "syntax": "NOT_RUN",
+    "details": "Terraform CLI not invoked; patched sources were re-parsed and compared structurally."
+  },
+  "caveats": [
+    "Patch not applied to AWS.",
+    "Real-world resource-state and configuration drift are not checked."
+  ]
+}

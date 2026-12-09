@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!fixtures/**/*.tfvars
+!fixtures/**/*.tfvars.json
+.terraform.lock.hcl
+crash.log
+
+# Nimbus output
+.nimbus-*/
+build/
+_site/
+.benchmarks/
+presentation/demo/raw/
+presentation/demo/node_modules/
+
+# Local config/secrets
+.env
+.env.*
+!.env.example
+
+# Rust TUI build output
+tui/target/
+.hypothesis/
+site/

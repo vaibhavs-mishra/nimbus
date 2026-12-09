@@ -1,0 +1,21 @@
+name: Question
+description: Ask how to use Nimbus or why it produced a result
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Never paste credentials, real account ids or tfvars secrets.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nimbus version
+      description: Output of `nimbus --version`, if you have it installed.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: The command you ran, the report status and reason code, or the documentation page you read.

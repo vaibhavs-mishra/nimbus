@@ -1,0 +1,1713 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_level_public_access_block",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-assets",
+      "title": "S3 bucket has bucket-level Block Public Access enabled",
+      "analytic": {
+        "uid": "s3_bucket_level_public_access_block",
+        "name": "S3 bucket has bucket-level Block Public Access enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-assets",
+        "uid": "arn:aws:s3:::nimbus-estate-assets"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "PASS",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_level_public_access_block",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-reports",
+      "title": "S3 bucket has bucket-level Block Public Access enabled",
+      "analytic": {
+        "uid": "s3_bucket_level_public_access_block",
+        "name": "S3 bucket has bucket-level Block Public Access enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-reports",
+        "uid": "arn:aws:s3:::nimbus-estate-reports"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_kms_encryption",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-eu-west-1-nimbus-estate-assets",
+      "title": "S3 bucket has server-side encryption with AWS KMS",
+      "analytic": {
+        "uid": "s3_bucket_kms_encryption",
+        "name": "S3 bucket has server-side encryption with AWS KMS"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-assets",
+        "uid": "arn:aws:s3:::nimbus-estate-assets"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_kms_encryption",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_kms_encryption-123456789012-eu-west-1-nimbus-estate-reports",
+      "title": "S3 bucket has server-side encryption with AWS KMS",
+      "analytic": {
+        "uid": "s3_bucket_kms_encryption",
+        "name": "S3 bucket has server-side encryption with AWS KMS"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-reports",
+        "uid": "arn:aws:s3:::nimbus-estate-reports"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_object_versioning",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_object_versioning-123456789012-eu-west-1-nimbus-estate-assets",
+      "title": "S3 bucket has object versioning enabled",
+      "analytic": {
+        "uid": "s3_bucket_object_versioning",
+        "name": "S3 bucket has object versioning enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-assets",
+        "uid": "arn:aws:s3:::nimbus-estate-assets"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_object_versioning",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_object_versioning-123456789012-eu-west-1-nimbus-estate-reports",
+      "title": "S3 bucket has object versioning enabled",
+      "analytic": {
+        "uid": "s3_bucket_object_versioning",
+        "name": "S3 bucket has object versioning enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-reports",
+        "uid": "arn:aws:s3:::nimbus-estate-reports"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_secure_transport_policy",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-eu-west-1-nimbus-estate-assets",
+      "title": "S3 bucket policy denies requests over insecure transport",
+      "analytic": {
+        "uid": "s3_bucket_secure_transport_policy",
+        "name": "S3 bucket policy denies requests over insecure transport"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-assets",
+        "uid": "arn:aws:s3:::nimbus-estate-assets"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_secure_transport_policy",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-eu-west-1-nimbus-estate-reports",
+      "title": "S3 bucket policy denies requests over insecure transport",
+      "analytic": {
+        "uid": "s3_bucket_secure_transport_policy",
+        "name": "S3 bucket policy denies requests over insecure transport"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-reports",
+        "uid": "arn:aws:s3:::nimbus-estate-reports"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_deletion_protection-123456789012-eu-west-1-nimbus-estate-app",
+      "title": "RDS instance has deletion protection enabled",
+      "analytic": {
+        "uid": "rds_instance_deletion_protection",
+        "name": "RDS instance has deletion protection enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "nimbus-estate-app",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_backup_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_backup_enabled-123456789012-eu-west-1-nimbus-estate-app",
+      "title": "RDS instance has automated backups enabled",
+      "analytic": {
+        "uid": "rds_instance_backup_enabled",
+        "name": "RDS instance has automated backups enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "nimbus-estate-app",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_storage_encrypted",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_storage_encrypted-123456789012-eu-west-1-nimbus-estate-app",
+      "title": "RDS instance storage is encrypted at rest",
+      "analytic": {
+        "uid": "rds_instance_storage_encrypted",
+        "name": "RDS instance storage is encrypted at rest"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "nimbus-estate-app",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_deletion_protection-123456789012-eu-west-1-nimbus-estate-analytics-1",
+      "title": "RDS instance has deletion protection enabled",
+      "analytic": {
+        "uid": "rds_instance_deletion_protection",
+        "name": "RDS instance has deletion protection enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "nimbus-estate-analytics-1",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:nimbus-estate-analytics-1"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "cloudtrail_log_file_validation_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-cloudtrail_log_file_validation_enabled-123456789012-eu-west-1-nimbus-estate-trail",
+      "title": "CloudTrail trail has log file validation enabled",
+      "analytic": {
+        "uid": "cloudtrail_log_file_validation_enabled",
+        "name": "CloudTrail trail has log file validation enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "cloudtrail"
+        },
+        "type": "AwsCloudTrailTrail",
+        "name": "nimbus-estate-trail",
+        "uid": "arn:aws:cloudtrail:eu-west-1:123456789012:trail/nimbus-estate-trail"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "dynamodb_tables_pitr_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-dynamodb_tables_pitr_enabled-123456789012-eu-west-1-nimbus-estate-orders",
+      "title": "DynamoDB table has point-in-time recovery enabled",
+      "analytic": {
+        "uid": "dynamodb_tables_pitr_enabled",
+        "name": "DynamoDB table has point-in-time recovery enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "dynamodb"
+        },
+        "type": "AwsDynamoDbTable",
+        "name": "nimbus-estate-orders",
+        "uid": "arn:aws:dynamodb:eu-west-1:123456789012:table/nimbus-estate-orders"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_minimum_length_14",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_minimum_length_14-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy requires a minimum length of 14 characters",
+      "analytic": {
+        "uid": "iam_password_policy_minimum_length_14",
+        "name": "IAM password policy requires a minimum length of 14 characters"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 2,
+    "severity": "Low",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "PASS",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_lowercase",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_lowercase-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy requires at least one lowercase letter",
+      "analytic": {
+        "uid": "iam_password_policy_lowercase",
+        "name": "IAM password policy requires at least one lowercase letter"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "PASS",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_uppercase",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_uppercase-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy requires at least one uppercase letter",
+      "analytic": {
+        "uid": "iam_password_policy_uppercase",
+        "name": "IAM password policy requires at least one uppercase letter"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "PASS",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_number",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_number-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy requires at least one number",
+      "analytic": {
+        "uid": "iam_password_policy_number",
+        "name": "IAM password policy requires at least one number"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_symbol",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_symbol-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy requires at least one symbol",
+      "analytic": {
+        "uid": "iam_password_policy_symbol",
+        "name": "IAM password policy requires at least one symbol"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_reuse_24",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_reuse_24-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy prevents reuse of the last 24 passwords",
+      "analytic": {
+        "uid": "iam_password_policy_reuse_24",
+        "name": "IAM password policy prevents reuse of the last 24 passwords"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "iam_password_policy_expires_passwords_within_90_days_or_less",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-iam_password_policy_expires_passwords_within_90_days_or_less-123456789012-eu-west-1-123456789012",
+      "title": "IAM password policy expires passwords within 90 days or less",
+      "analytic": {
+        "uid": "iam_password_policy_expires_passwords_within_90_days_or_less",
+        "name": "IAM password policy expires passwords within 90 days or less"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "iam"
+        },
+        "type": "AwsIamPolicy",
+        "name": "123456789012",
+        "uid": "arn:aws:iam:eu-west-1:123456789012:password-policy"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ec2_ebs_default_encryption",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ec2_ebs_default_encryption-123456789012-eu-west-1-123456789012",
+      "title": "EBS encryption by default is enabled",
+      "analytic": {
+        "uid": "ec2_ebs_default_encryption",
+        "name": "EBS encryption by default is enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "ec2"
+        },
+        "type": "AwsEc2Volume",
+        "name": "123456789012",
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:volume"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "kms_cmk_rotation_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-kms_cmk_rotation_enabled-123456789012-eu-west-1-1234abcd-12ab-34cd-56ef-1234567890ab",
+      "title": "KMS customer managed symmetric key has automatic rotation enabled",
+      "analytic": {
+        "uid": "kms_cmk_rotation_enabled",
+        "name": "KMS customer managed symmetric key has automatic rotation enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "kms"
+        },
+        "type": "AwsKmsKey",
+        "name": "1234abcd-12ab-34cd-56ef-1234567890ab",
+        "uid": "arn:aws:kms:eu-west-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ec2_instance_imdsv2_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ec2_instance_imdsv2_enabled-123456789012-eu-west-1-i-0abc1234def567890",
+      "title": "EC2 instance requires IMDSv2",
+      "analytic": {
+        "uid": "ec2_instance_imdsv2_enabled",
+        "name": "EC2 instance requires IMDSv2"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "ec2"
+        },
+        "type": "AwsEc2Instance",
+        "name": "i-0abc1234def567890",
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc1234def567890"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ec2_ebs_volume_encryption",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-eu-west-1-vol-0abc1234def567890",
+      "title": "EBS volume is encrypted",
+      "analytic": {
+        "uid": "ec2_ebs_volume_encryption",
+        "name": "EBS volume is encrypted"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "ec2"
+        },
+        "type": "AwsEc2Volume",
+        "name": "vol-0abc1234def567890",
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0abc1234def567890"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_level_public_access_block",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-clickops",
+      "title": "S3 bucket has bucket-level Block Public Access enabled",
+      "analytic": {
+        "uid": "s3_bucket_level_public_access_block",
+        "name": "S3 bucket has bucket-level Block Public Access enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-clickops",
+        "uid": "arn:aws:s3:::nimbus-estate-clickops"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "vpc_flow_logs_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-vpc_flow_logs_enabled-123456789012-eu-west-1-vpc-0abc1234def567890",
+      "title": "VPC has flow logs enabled",
+      "analytic": {
+        "uid": "vpc_flow_logs_enabled",
+        "name": "VPC has flow logs enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "vpc"
+        },
+        "type": "AwsEc2Vpc",
+        "name": "vpc-0abc1234def567890",
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:vpc/vpc-0abc1234def567890"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 3,
+    "status": "Suppressed",
+    "status_code": "FAIL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_level_public_access_block",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-eu-west-1-nimbus-estate-public-site",
+      "title": "S3 bucket has bucket-level Block Public Access enabled",
+      "analytic": {
+        "uid": "s3_bucket_level_public_access_block",
+        "name": "S3 bucket has bucket-level Block Public Access enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-public-site",
+        "uid": "arn:aws:s3:::nimbus-estate-public-site"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "MANUAL",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_object_versioning",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_object_versioning-123456789012-eu-west-1-nimbus-estate-archive",
+      "title": "S3 bucket has object versioning enabled",
+      "analytic": {
+        "uid": "s3_bucket_object_versioning",
+        "name": "S3 bucket has object versioning enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "nimbus-estate-archive",
+        "uid": "arn:aws:s3:::nimbus-estate-archive"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic Nimbus demo-estate finding (Prowler-shaped; not a live scan result)."
+  }
+]

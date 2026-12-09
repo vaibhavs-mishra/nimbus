@@ -1,0 +1,106 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.15.9",
+  "applyable": true,
+  "complete": true,
+  "errored": false,
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.app",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    },
+    {
+      "address": "aws_ebs_snapshot_block_public_access.nimbus",
+      "mode": "managed",
+      "type": "aws_ebs_snapshot_block_public_access",
+      "name": "nimbus",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ]
+      }
+    },
+    {
+      "address": "aws_ec2_instance_metadata_defaults.nimbus",
+      "mode": "managed",
+      "type": "aws_ec2_instance_metadata_defaults",
+      "name": "nimbus",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ]
+      }
+    },
+    {
+      "address": "aws_elasticache_replication_group.rg",
+      "mode": "managed",
+      "type": "aws_elasticache_replication_group",
+      "name": "rg",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    },
+    {
+      "address": "aws_elb.classic",
+      "mode": "managed",
+      "type": "aws_elb",
+      "name": "classic",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    },
+    {
+      "address": "aws_lb.app",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    },
+    {
+      "address": "aws_s3_account_public_access_block.main",
+      "mode": "managed",
+      "type": "aws_s3_account_public_access_block",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    },
+    {
+      "address": "aws_s3_bucket.b",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ]
+      }
+    }
+  ],
+  "nimbus_fixture_note": "Reduced real `terraform show -json` plan (before/after values, configuration and prior state removed; account id and resource identifiers replaced). Produced by terraform 1.15.9 / aws provider 6.74.0 for the Nimbus patch of fixtures/terraform/real_v04."
+}

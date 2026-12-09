@@ -1,0 +1,235 @@
+name: release
+
+# Builds the downloadable artifacts for a pushed `v*` tag, uploads the Python distributions to PyPI (Trusted
+# Publishing, no token) and attaches everything to the GitHub Release (creating it from CHANGELOG.md when it does not
+# exist yet). Nimbus itself never writes to GitHub; this workflow only publishes the files this repository's own tag produced.
+# Gates: the tag must match the package and TUI versions, and the tests must pass, before anything is built.
+# A release candidate tag (`v1.0.0-rc1`) uploads to TestPyPI and becomes a prerelease; a plain `vX.Y.Z` tag uploads to
+# PyPI. Each upload job waits for approval of its GitHub environment (`testpypi`, `pypi`). The GitHub Release is created
+# only after the upload succeeded, and a published full release is never modified.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: version check and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install '.[dev]'
+      - name: The tag, nimbus.__version__ and tui/Cargo.toml agree
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'EOF'
+          import os, re, sys, tomllib
+          from packaging.version import Version
+          import nimbus
+
+          tag = os.environ["TAG"]
+          cargo = tomllib.load(open("tui/Cargo.toml", "rb"))["package"]["version"]
+          problems = []
+          if not re.fullmatch(r"v\d+\.\d+\.\d+(-rc\d+)?", tag):
+              problems.append(f"tag {tag!r} does not match v<major>.<minor>.<patch>[-rc<n>]")
+          elif Version(tag[1:]) != Version(nimbus.__version__):
+              problems.append(f"tag {tag} != nimbus.__version__ {nimbus.__version__}")
+          if cargo != tag[1:]:
+              problems.append(f"tag {tag} != tui/Cargo.toml version {cargo}")
+          for problem in problems:
+              print(f"::error::{problem}")
+          sys.exit(1 if problems else 0)
+          EOF
+      - run: pytest -q
+      - run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - run: NIMBUS_BIN="$(command -v nimbus)" cargo test --locked --manifest-path tui/Cargo.toml
+
+  tui:
+    name: nimbus-tui (${{ matrix.target }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-15-intel, target: x86_64-apple-darwin }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+      - name: musl linker
+        if: endsWith(matrix.target, '-musl')
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+      - run: cargo build --release --locked --manifest-path tui/Cargo.toml --target "${{ matrix.target }}"
+      - name: Package
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          name="nimbus-tui-${GITHUB_REF_NAME}-${TARGET}"
+          mkdir -p "dist/${name}"
+          cp "tui/target/${TARGET}/release/nimbus-tui" LICENSE "dist/${name}/"
+          tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+          rm -r "dist/${name}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tui-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+      - name: SBOM (one Linux target)
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          cargo install cargo-cyclonedx --locked
+          cargo cyclonedx --manifest-path tui/Cargo.toml --format json
+          mkdir -p sbom
+          sbom_file="$(find tui -maxdepth 2 -name '*.cdx.json' | head -n 1)"
+          test -n "$sbom_file"
+          cp "$sbom_file" sbom/sbom-tui.cdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        with:
+          name: sbom-tui
+          path: sbom/sbom-tui.cdx.json
+          if-no-files-found: error
+
+  python:
+    name: wheel and sdist
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install build
+          python -m build
+      - name: Python SBOM from the built wheel
+        run: |
+          python -m venv sbom-venv
+          sbom-venv/bin/pip install dist/*.whl
+          sbom-venv/bin/pip install cyclonedx-bom
+          sbom-venv/bin/cyclonedx-py environment --of JSON -o dist/sbom-python.cdx.json sbom-venv
+      - name: Documentation site
+        run: |
+          python -m pip install '.[docs]'
+          python scripts/build_site.py --out _site
+          tar -C _site -czf "dist/nimbus-docs-${GITHUB_REF_NAME#v}.tar.gz" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-dist
+          path: dist/*
+          if-no-files-found: error
+      # Only the distributions go to PyPI: no SBOM and no documentation tarball.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pypi-dist
+          path: |
+            dist/nimbus_iac-*.whl
+            dist/nimbus_iac-*.tar.gz
+          if-no-files-found: error
+
+  testpypi:
+    name: upload to TestPyPI
+    if: contains(github.ref_name, '-rc')
+    needs: [python]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    name: upload to PyPI
+    if: ${{ !contains(github.ref_name, '-') }}
+    needs: [python]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pypi-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  publish:
+    name: GitHub Release
+    # Exactly one of the two upload jobs runs for a tag; the release needs that upload to have succeeded.
+    if: ${{ !cancelled() && needs.tui.result == 'success' && needs.python.result == 'success' && (needs.testpypi.result == 'success' || needs.pypi.result == 'success') }}
+    needs: [tui, python, testpypi, pypi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: One SHA256SUMS for every release asset
+        run: |
+          cd artifacts
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+      - name: Create or update the release
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "Release ${tag}" > notes.md; fi
+          prerelease=()
+          case "$tag" in *-*) prerelease=(--prerelease) ;; esac
+          if state="$(gh release view "$tag" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"' 2>/dev/null)"; then
+            if [ "$state" = "false false" ]; then
+              echo "::error::${tag} is already a published release; its assets are never replaced. Tag a new version."
+              exit 1
+            fi
+            # A draft or prerelease of this tag may be refreshed (for example a re-run after a failed upload).
+            gh release upload "$tag" artifacts/* --clobber
+          else
+            gh release create "$tag" artifacts/* --verify-tag --title "$tag" --notes-file notes.md "${prerelease[@]}"
+          fi

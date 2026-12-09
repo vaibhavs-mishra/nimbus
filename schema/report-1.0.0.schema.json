@@ -1,0 +1,432 @@
+{
+  "$defs": {
+    "Disruption": {
+      "enum": [
+        "NONE",
+        "MAINTENANCE_WINDOW",
+        "CLIENT_IMPACT"
+      ],
+      "title": "Disruption",
+      "type": "string"
+    },
+    "FindingRef": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "check_result": {
+          "title": "Check Result",
+          "type": "string"
+        },
+        "finding_uid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finding Uid"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "resource_name": {
+          "title": "Resource Name",
+          "type": "string"
+        },
+        "resource_uid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource Uid"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity"
+        }
+      },
+      "required": [
+        "check_id",
+        "check_result",
+        "finding_uid",
+        "region",
+        "resource_name",
+        "resource_uid",
+        "severity"
+      ],
+      "title": "FindingRef",
+      "type": "object"
+    },
+    "Impact": {
+      "enum": [
+        "ADDITIVE",
+        "IN_PLACE",
+        "MIGRATION"
+      ],
+      "title": "Impact",
+      "type": "string"
+    },
+    "MatchBasis": {
+      "enum": [
+        "LITERAL_NAME",
+        "STATE_ID",
+        "SINGLETON"
+      ],
+      "title": "MatchBasis",
+      "type": "string"
+    },
+    "PlannedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actions",
+        "address"
+      ],
+      "title": "PlannedAction",
+      "type": "object"
+    },
+    "Remediation": {
+      "additionalProperties": false,
+      "properties": {
+        "disruption": {
+          "$ref": "#/$defs/Disruption",
+          "default": "NONE"
+        },
+        "expected_plan": {
+          "items": {
+            "$ref": "#/$defs/PlannedAction"
+          },
+          "title": "Expected Plan",
+          "type": "array"
+        },
+        "impact": {
+          "$ref": "#/$defs/Impact"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "redeploy_required": {
+          "default": false,
+          "title": "Redeploy Required",
+          "type": "boolean"
+        },
+        "remote_overwrite": {
+          "default": false,
+          "title": "Remote Overwrite",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "disruption",
+        "expected_plan",
+        "impact",
+        "notes",
+        "redeploy_required",
+        "remote_overwrite"
+      ],
+      "title": "Remediation",
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "finding": {
+          "$ref": "#/$defs/FindingRef"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Remediation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        },
+        "status": {
+          "$ref": "#/$defs/State"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Target"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "artifacts",
+        "finding",
+        "message",
+        "reason_code",
+        "remediation",
+        "rule_id",
+        "status",
+        "target"
+      ],
+      "title": "Result",
+      "type": "object"
+    },
+    "State": {
+      "enum": [
+        "PROPOSED",
+        "NO_CHANGE",
+        "REFUSED"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {
+          "default": 0,
+          "title": "Eligible",
+          "type": "integer"
+        },
+        "findings_total": {
+          "default": 0,
+          "title": "Findings Total",
+          "type": "integer"
+        },
+        "migration": {
+          "default": 0,
+          "title": "Migration",
+          "type": "integer"
+        },
+        "no_change": {
+          "default": 0,
+          "title": "No Change",
+          "type": "integer"
+        },
+        "proposed": {
+          "default": 0,
+          "title": "Proposed",
+          "type": "integer"
+        },
+        "refused": {
+          "default": 0,
+          "title": "Refused",
+          "type": "integer"
+        },
+        "skipped_unsupported": {
+          "default": 0,
+          "title": "Skipped Unsupported",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "eligible",
+        "findings_total",
+        "migration",
+        "no_change",
+        "proposed",
+        "refused",
+        "skipped_unsupported"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "match_basis": {
+          "$ref": "#/$defs/MatchBasis"
+        },
+        "module_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module Path"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        },
+        "terraform_address": {
+          "title": "Terraform Address",
+          "type": "string"
+        }
+      },
+      "required": [
+        "match_basis",
+        "module_path",
+        "source_file",
+        "terraform_address"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "Validation": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "default": "Terraform CLI not invoked; patched sources were re-parsed and compared structurally.",
+          "title": "Details",
+          "type": "string"
+        },
+        "syntax": {
+          "default": "NOT_RUN",
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "UNAVAILABLE"
+          ],
+          "title": "Syntax",
+          "type": "string"
+        }
+      },
+      "required": [
+        "details",
+        "syntax"
+      ],
+      "title": "Validation",
+      "type": "object"
+    }
+  },
+  "$id": "https://vaibhavs-mishra.github.io/nimbus/schema/report-1.0.0.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "caveats": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Caveats",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "reason_code": {
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/Result"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/State"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "validation": {
+      "$ref": "#/$defs/Validation"
+    }
+  },
+  "required": [
+    "artifacts",
+    "caveats",
+    "message",
+    "reason_code",
+    "results",
+    "schema_version",
+    "status",
+    "summary",
+    "validation"
+  ],
+  "title": "RemediationReport",
+  "type": "object"
+}

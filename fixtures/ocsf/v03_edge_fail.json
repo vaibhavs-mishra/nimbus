@@ -1,0 +1,362 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "S3 Bucket acme-data-bucket has ACLs enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_bucket_acl_prohibited",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_acl_prohibited-123456789012-eu-west-1-acme-data-bucket",
+      "title": "S3 bucket should have ACLs disabled.",
+      "analytic": {
+        "uid": "s3_bucket_acl_prohibited",
+        "name": "S3 bucket should have ACLs disabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "acme-data-bucket",
+        "uid": "arn:aws:s3:::acme-data-bucket"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "SQS queue jobs does not have server side encryption enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "sqs_queues_server_side_encryption_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-sqs_queues_server_side_encryption_enabled-123456789012-eu-west-1-jobs",
+      "title": "Check if SQS queues have Server Side Encryption enabled.",
+      "analytic": {
+        "uid": "sqs_queues_server_side_encryption_enabled",
+        "name": "Check if SQS queues have Server Side Encryption enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "sqs"
+        },
+        "type": "AwsSqsQueue",
+        "name": "https://sqs.eu-west-1.amazonaws.com/123456789012/jobs",
+        "uid": "arn:aws:sqs:eu-west-1:123456789012:jobs"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "ECR repository app has scan on push disabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ecr_repositories_scan_images_on_push_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ecr_repositories_scan_images_on_push_enabled-123456789012-eu-west-1-app",
+      "title": "Check if ECR repositories have image scanning on push enabled.",
+      "analytic": {
+        "uid": "ecr_repositories_scan_images_on_push_enabled",
+        "name": "Check if ECR repositories have image scanning on push enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "ecr"
+        },
+        "type": "AwsEcrRepository",
+        "name": "app",
+        "uid": "arn:aws:ecr:eu-west-1:123456789012:repository/app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "ECR repository app has immutable tags disabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ecr_repositories_tag_immutability",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ecr_repositories_tag_immutability-123456789012-eu-west-1-app",
+      "title": "Check if ECR repositories have image tag immutability enabled.",
+      "analytic": {
+        "uid": "ecr_repositories_tag_immutability",
+        "name": "Check if ECR repositories have image tag immutability enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "ecr"
+        },
+        "type": "AwsEcrRepository",
+        "name": "app",
+        "uid": "arn:aws:ecr:eu-west-1:123456789012:repository/app"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "ELBv2 web does not have deletion protection enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elbv2_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elbv2_deletion_protection-123456789012-eu-west-1-web",
+      "title": "Check if Elastic Load Balancers have deletion protection enabled.",
+      "analytic": {
+        "uid": "elbv2_deletion_protection",
+        "name": "Check if Elastic Load Balancers have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "elbv2"
+        },
+        "type": "AwsElbv2LoadBalancer",
+        "name": "web",
+        "uid": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "ALB web does not drop invalid header fields.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elbv2_alb_drop_invalid_header_fields_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elbv2_alb_drop_invalid_header_fields_enabled-123456789012-eu-west-1-web",
+      "title": "Check if Application Load Balancers drop invalid header fields.",
+      "analytic": {
+        "uid": "elbv2_alb_drop_invalid_header_fields_enabled",
+        "name": "Check if Application Load Balancers drop invalid header fields."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "elbv2"
+        },
+        "type": "AwsElbv2LoadBalancer",
+        "name": "web",
+        "uid": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/web/50dc6c495c0c9188"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding."
+  }
+]

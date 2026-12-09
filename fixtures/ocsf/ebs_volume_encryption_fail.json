@@ -1,0 +1,47 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1795000000,
+  "severity_id": 4,
+  "severity": "High",
+  "status_id": 1,
+  "status": "New",
+  "status_code": "FAIL",
+  "status_detail": "EBS Volume vol-0123456789abcdef0 is unencrypted.",
+  "metadata": {
+    "version": "1.5.0",
+    "event_code": "ec2_ebs_volume_encryption",
+    "product": {"name": "Prowler", "vendor_name": "Prowler", "uid": "prowler"},
+    "profiles": ["cloud", "datetime"]
+  },
+  "finding_info": {
+    "uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-eu-west-1-vol-0123456789abcdef0",
+    "title": "EBS volume is encrypted",
+    "analytic": {
+      "uid": "ec2_ebs_volume_encryption",
+      "name": "EBS volume is encrypted"
+    }
+  },
+  "resources": [
+    {
+      "cloud_partition": "aws",
+      "region": "eu-west-1",
+      "group": {"name": "ec2"},
+      "type": "AwsEc2Volume",
+      "name": "vol-0123456789abcdef0",
+      "uid": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-0123456789abcdef0"
+    }
+  ],
+  "cloud": {
+    "account": {"type": "AWS Account", "type_id": 10, "uid": "123456789012"},
+    "provider": "aws",
+    "region": "eu-west-1"
+  },
+  "message": "Synthetic demonstration finding: EBS volume is not encrypted."
+}

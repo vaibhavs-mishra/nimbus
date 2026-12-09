@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block bodyclass %}layout-bulletin layout-404{% endblock %}
+{% block body %}
+{% include "partials/ticker.html" %}
+<main id="content" class="bulletin">
+  <section class="crt">
+    <div class="crt__bar"><span>No signal</span><span>Error 404</span></div>
+    <div class="crt__body nosignal">
+      <img src="{{ 'assets/img/nimbus-sleepy.svg'|url }}" width="272" height="176" alt="Sleepy cloud mascot" class="pixel">
+      <h1 class="statement glow">NO SIGNAL</h1>
+      <p>This page is not on the bulletin. It may have moved, or the address may be mistyped.</p>
+      <p class="actions"><a class="btn" href="{{ ''|url }}">Back to the home page</a> <a class="btn btn--ghost" href="{{ 'docs/'|url }}">Read the docs</a></p>
+    </div>
+  </section>
+</main>
+{% endblock %}

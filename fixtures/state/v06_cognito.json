@@ -1,0 +1,19 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cognito_user_pool.main",
+          "mode": "managed",
+          "type": "aws_cognito_user_pool",
+          "name": "main",
+          "values": {
+            "id": "us-east-1_AbCdEf123",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_AbCdEf123"
+          }
+        }
+      ]
+    }
+  }
+}

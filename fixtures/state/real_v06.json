@@ -1,0 +1,139 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudwatch_log_group.app",
+          "mode": "managed",
+          "type": "aws_cloudwatch_log_group",
+          "name": "app",
+          "values": {
+            "id": "/cfxv6/app",
+            "arn": "arn:aws:logs:us-east-1:123456789012:log-group:/cfxv6/app"
+          }
+        },
+        {
+          "address": "aws_codebuild_project.build",
+          "mode": "managed",
+          "type": "aws_codebuild_project",
+          "name": "build",
+          "values": {
+            "id": "arn:aws:codebuild:us-east-1:123456789012:project/cfxv6-build",
+            "arn": "arn:aws:codebuild:us-east-1:123456789012:project/cfxv6-build"
+          }
+        },
+        {
+          "address": "aws_cognito_user_pool.users",
+          "mode": "managed",
+          "type": "aws_cognito_user_pool",
+          "name": "users",
+          "values": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+          }
+        },
+        {
+          "address": "aws_dynamodb_table.orders",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "orders",
+          "values": {
+            "id": "cfxv6-orders",
+            "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv6-orders"
+          }
+        },
+        {
+          "address": "aws_ecr_repository.app",
+          "mode": "managed",
+          "type": "aws_ecr_repository",
+          "name": "app",
+          "values": {
+            "id": "cfxv6-app",
+            "arn": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv6-app"
+          }
+        },
+        {
+          "address": "aws_iam_role.build",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "build",
+          "values": {
+            "id": "cfxv6-build",
+            "arn": "arn:aws:iam::123456789012:role/cfxv6-build"
+          }
+        },
+        {
+          "address": "aws_kms_key.data",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "data",
+          "values": {
+            "id": "d5750f0a-ae17-4f61-a943-e093edc0e065",
+            "arn": "arn:aws:kms:us-east-1:123456789012:key/d5750f0a-ae17-4f61-a943-e093edc0e065"
+          }
+        },
+        {
+          "address": "aws_network_interface.probe",
+          "mode": "managed",
+          "type": "aws_network_interface",
+          "name": "probe",
+          "values": {
+            "id": "eni-071191ce7b8de86b3",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:network-interface/eni-071191ce7b8de86b3"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "assets",
+          "values": {
+            "id": "cfxv6-assets-7k2q9",
+            "arn": "arn:aws:s3:::cfxv6-assets-7k2q9"
+          }
+        },
+        {
+          "address": "aws_sns_topic.alerts",
+          "mode": "managed",
+          "type": "aws_sns_topic",
+          "name": "alerts",
+          "values": {
+            "id": "arn:aws:sns:us-east-1:123456789012:cfxv6-alerts",
+            "arn": "arn:aws:sns:us-east-1:123456789012:cfxv6-alerts"
+          }
+        },
+        {
+          "address": "aws_sqs_queue.jobs",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "jobs",
+          "values": {
+            "id": "https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs",
+            "arn": "arn:aws:sqs:us-east-1:123456789012:cfxv6-jobs"
+          }
+        },
+        {
+          "address": "aws_subnet.public",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public",
+          "values": {
+            "id": "subnet-0a8b43c9362da836d",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0a8b43c9362da836d"
+          }
+        },
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "values": {
+            "id": "vpc-0f6bc6b263af7fa11",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:vpc/vpc-0f6bc6b263af7fa11"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1795000000,
+  "severity_id": 3,
+  "severity": "Medium",
+  "status_id": 1,
+  "status": "New",
+  "status_code": "FAIL",
+  "status_detail": "S3 Bucket demo-nimbus-insecure-bucket has versioning disabled.",
+  "metadata": {
+    "version": "1.5.0",
+    "event_code": "s3_bucket_object_versioning",
+    "product": {
+      "name": "Prowler",
+      "vendor_name": "Prowler",
+      "uid": "prowler"
+    },
+    "profiles": [
+      "cloud",
+      "datetime"
+    ]
+  },
+  "finding_info": {
+    "uid": "prowler-aws-s3_bucket_object_versioning-123456789012-ap-south-1-demo-nimbus-insecure-bucket",
+    "title": "Check if S3 buckets have object versioning enabled.",
+    "analytic": {
+      "uid": "s3_bucket_object_versioning",
+      "name": "Check if S3 buckets have object versioning enabled."
+    }
+  },
+  "resources": [
+    {
+      "cloud_partition": "aws",
+      "region": "ap-south-1",
+      "group": {
+        "name": "s3"
+      },
+      "type": "AwsS3Bucket",
+      "name": "demo-nimbus-insecure-bucket",
+      "uid": "arn:aws:s3:::demo-nimbus-insecure-bucket"
+    }
+  ],
+  "cloud": {
+    "account": {
+      "type": "AWS Account",
+      "type_id": 10,
+      "uid": "123456789012"
+    },
+    "provider": "aws",
+    "region": "ap-south-1"
+  },
+  "message": "Synthetic demonstration finding: S3 bucket versioning is not enabled."
+}

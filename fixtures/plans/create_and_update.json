@@ -1,0 +1,74 @@
+{
+  "nimbus_fixture_note": "SYNTHETIC plan JSON shaped from the HashiCorp JSON output format docs and internal/command/jsonplan/plan.go; not produced by Terraform. Pure create + in-place update: verify-plan PASS.",
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.main",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["update"],
+        "before": {"identifier": "nimbus-db", "deletion_protection": false, "password": "nimbus-fake-secret-7f3a"},
+        "after": {"identifier": "nimbus-db", "deletion_protection": true, "password": "nimbus-fake-secret-7f3a"},
+        "after_unknown": {},
+        "before_sensitive": {"password": true},
+        "after_sensitive": {"password": true}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["no-op"],
+        "before": {"bucket": "demo-nimbus-insecure-bucket"},
+        "after": {"bucket": "demo-nimbus-insecure-bucket"},
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "nimbus_demo",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true},
+        "after_unknown": {"bucket": true, "id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "data.aws_caller_identity.current",
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["read"],
+        "before": null,
+        "after": {},
+        "after_unknown": {"account_id": true},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "action_reason": "read_because_config_unknown"
+    }
+  ],
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

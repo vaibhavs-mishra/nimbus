@@ -1,0 +1,62 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 2,
+    "severity": "Low",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Neptune Cluster graph-neptune is not configured to copy tags to snapshots.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "neptune_cluster_copy_tags_to_snapshots",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-neptune_cluster_copy_tags_to_snapshots-123456789012-us-east-1-cluster-ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "title": "Check if Neptune DB clusters are configured to copy tags to snapshots.",
+      "analytic": {
+        "uid": "neptune_cluster_copy_tags_to_snapshots",
+        "name": "Check if Neptune DB clusters are configured to copy tags to snapshots."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "neptune"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "uid": "arn:aws:rds:us-east-1:123456789012:cluster:graph-neptune"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  }
+]

@@ -1,0 +1,14 @@
+{%- set _items = page.toc.items if page.toc else [] %}
+{%- if _items|length == 1 %}{% set _items = _items[0].children %}{% endif %}
+{%- if _items %}
+<nav class="docs__toc" aria-label="On this page">
+  <p class="docs__group">On this page</p>
+  <ul>
+    {%- for item in _items %}
+    <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- else %}
+<div class="docs__toc" aria-hidden="true"></div>
+{%- endif %}

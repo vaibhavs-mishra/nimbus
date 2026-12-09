@@ -1,0 +1,302 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS DB Instance orders-db is publicly accessible.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_no_public_access",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_no_public_access-123456789012-eu-west-1-orders-db",
+      "title": "Prowler: RDS instances should not be publicly accessible.",
+      "analytic": {
+        "uid": "rds_instance_no_public_access",
+        "name": "Prowler: RDS instances should not be publicly accessible."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS DB Instance orders-db is publicly accessible."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 2,
+    "severity": "Low",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS DB Instance orders-db does not have minor version upgrade enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_minor_version_upgrade_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_minor_version_upgrade_enabled-123456789012-eu-west-1-orders-db",
+      "title": "Ensure RDS instances have minor version upgrade enabled.",
+      "analytic": {
+        "uid": "rds_instance_minor_version_upgrade_enabled",
+        "name": "Ensure RDS instances have minor version upgrade enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS DB Instance orders-db does not have minor version upgrade enabled."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 2,
+    "severity": "Low",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS DB Instance orders-db does not have copy tags to snapshots enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_copy_tags_to_snapshots",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_copy_tags_to_snapshots-123456789012-eu-west-1-orders-db",
+      "title": "Check if RDS instances copy tags to snapshots.",
+      "analytic": {
+        "uid": "rds_instance_copy_tags_to_snapshots",
+        "name": "Check if RDS instances copy tags to snapshots."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "orders-db",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS DB Instance orders-db does not have copy tags to snapshots enabled."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Cluster orders-cluster does not have deletion protection enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_cluster_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_cluster_deletion_protection-123456789012-eu-west-1-orders-cluster",
+      "title": "Check if RDS clusters have deletion protection enabled.",
+      "analytic": {
+        "uid": "rds_cluster_deletion_protection",
+        "name": "Check if RDS clusters have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "orders-cluster",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:cluster:orders-cluster"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS Cluster orders-cluster does not have deletion protection enabled."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Cluster orders-cluster is not encrypted.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_cluster_storage_encrypted",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_cluster_storage_encrypted-123456789012-eu-west-1-orders-cluster",
+      "title": "Check if RDS clusters are encrypted at rest.",
+      "analytic": {
+        "uid": "rds_cluster_storage_encrypted",
+        "name": "Check if RDS clusters are encrypted at rest."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "orders-cluster",
+        "uid": "arn:aws:rds:eu-west-1:123456789012:cluster:orders-cluster"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): RDS Cluster orders-cluster is not encrypted."
+  }
+]

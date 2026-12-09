@@ -1,0 +1,17 @@
+{#- Marketing content layout: one CRT panel holding the page. -#}
+{% extends "base.html" %}
+{% block bodyclass %}layout-bulletin{% endblock %}
+{% block body %}
+{% include "partials/ticker.html" %}
+<main id="content" class="bulletin">
+  <section class="crt">
+    <div class="crt__bar"><span>{{ page.meta.bar or 'Bulletin' }}</span><span>Nimbus bulletin · v{{ config.extra.version }}</span></div>
+    <div class="crt__body prose">
+      {{ page.content }}
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+{% if page.meta.rules_filter %}<script src="{{ 'assets/js/rules-filter.js'|url }}" defer></script>{% endif %}
+{% endblock %}

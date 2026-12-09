@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a change to the CLI, TUI, HTML report or GitHub Action (for a new rule use "Rule request")
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The behavior you would like, with example commands or output.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Safety boundaries
+      description: Nimbus only proposes changes. See the safety guide and CONTRIBUTING.md.
+      options:
+        - label: The request does not need Nimbus to call AWS, run Terraform, git or gh, or modify my Terraform sources.
+          required: true

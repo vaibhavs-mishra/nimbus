@@ -1,0 +1,29 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.9.8",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_kms_key.app",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:kms:eu-west-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+            "id": "1234abcd-12ab-34cd-56ef-1234567890ab",
+            "key_id": "1234abcd-12ab-34cd-56ef-1234567890ab",
+            "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+            "key_usage": "ENCRYPT_DECRYPT",
+            "enable_key_rotation": false,
+            "policy": "{\"Statement\":[{\"Sid\":\"SYNTHETIC-SECRET-POLICY\"}]}",
+            "tags": {"Owner": "synthetic-secret-owner"}
+          },
+          "sensitive_values": {"tags": {}}
+        }
+      ]
+    }
+  }
+}

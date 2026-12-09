@@ -1,0 +1,18 @@
+{%- set _src = page.file.src_uri if page else '' %}
+<header class="masthead">
+  <div class="masthead__row">
+    <a class="wordmark" href="{{ ''|url }}" aria-label="Nimbus, home">
+      <img src="{{ 'assets/img/favicon.svg'|url }}" width="44" height="30" alt="" class="pixel">
+      <span class="wordmark__text">NIMBUS</span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="{{ 'demo/'|url }}"{% if _src == 'demo.md' %} aria-current="page"{% endif %}>Sample</a>
+      <a href="{{ 'how-it-works/'|url }}"{% if _src == 'how-it-works.md' %} aria-current="page"{% endif %}>How it works</a>
+      <a href="{{ 'safety/'|url }}"{% if _src == 'safety.md' %} aria-current="page"{% endif %}>Safety</a>
+      <a href="{{ 'rules/'|url }}"{% if _src == 'rules.md' %} aria-current="page"{% endif %}>Rules</a>
+      <a href="{{ 'docs/'|url }}"{% if _src.startswith('docs/') %} aria-current="page"{% endif %}>Docs</a>
+      <a href="{{ 'install/'|url }}"{% if _src == 'install.md' %} aria-current="page"{% endif %}>Install</a>
+    </nav>
+    {% include "partials/search.html" %}
+  </div>
+</header>

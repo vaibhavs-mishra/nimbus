@@ -1,0 +1,242 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "EC2 Instance Metadata Service Version 2 (IMDSv2) is not required by default in region us-east-1.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ec2_instance_account_imdsv2_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ec2_instance_account_imdsv2_enabled-123456789012-us-east-1-123456789012",
+      "title": "EC2 instance account-level IMDSv2 is enabled",
+      "analytic": {
+        "uid": "ec2_instance_account_imdsv2_enabled",
+        "name": "EC2 instance account-level IMDSv2 is enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "ec2"
+        },
+        "type": "AwsEc2Instance",
+        "name": "123456789012",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:account"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "EBS Snapshots Block Public Access is not enabled in region us-east-1.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "ec2_ebs_snapshot_account_block_public_access",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-ec2_ebs_snapshot_account_block_public_access-123456789012-us-east-1-123456789012",
+      "title": "EBS snapshot account-level block public access is enabled",
+      "analytic": {
+        "uid": "ec2_ebs_snapshot_account_block_public_access",
+        "name": "EBS snapshot account-level block public access is enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "ec2"
+        },
+        "type": "AwsEc2Snapshot",
+        "name": "123456789012",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:account"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 4,
+    "severity": "High",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Block Public Access is not configured for the account 123456789012.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "s3_account_level_public_access_blocks",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-s3_account_level_public_access_blocks-123456789012-us-east-1-123456789012",
+      "title": "S3 account-level public access blocks are enabled",
+      "analytic": {
+        "uid": "s3_account_level_public_access_blocks",
+        "name": "S3 account-level public access blocks are enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "s3"
+        },
+        "type": "AwsS3Bucket",
+        "name": "123456789012",
+        "uid": "arn:aws:s3:us-east-1:123456789012:account"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Instance app-db does not have IAM authentication enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "rds_instance_iam_authentication_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_iam_authentication_enabled-123456789012-us-east-1-app-db",
+      "title": "RDS instances have IAM authentication enabled",
+      "analytic": {
+        "uid": "rds_instance_iam_authentication_enabled",
+        "name": "RDS instances have IAM authentication enabled"
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "rds"
+        },
+        "type": "AwsRdsDbInstance",
+        "name": "app-db",
+        "uid": "arn:aws:rds:us-east-1:123456789012:db:app-db"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "DynamoDB table orders does not have point-in-time recovery enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "dynamodb_tables_pitr_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-dynamodb_tables_pitr_enabled-123456789012-eu-west-1-orders",
+      "title": "Check if DynamoDB tables point-in-time recovery (PITR) is enabled.",
+      "analytic": {
+        "uid": "dynamodb_tables_pitr_enabled",
+        "name": "Check if DynamoDB tables point-in-time recovery (PITR) is enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "eu-west-1",
+        "group": {
+          "name": "dynamodb"
+        },
+        "type": "AwsDynamoDbTable",
+        "name": "orders",
+        "uid": "arn:aws:dynamodb:eu-west-1:123456789012:table/orders"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "eu-west-1"
+    },
+    "message": "Synthetic demonstration finding (Prowler-shaped, not real output): DynamoDB table orders does not have point-in-time recovery enabled."
+  }
+]

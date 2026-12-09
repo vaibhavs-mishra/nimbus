@@ -1,0 +1,156 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudtrail.main",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "main",
+          "values": {
+            "id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/cfxv3",
+            "arn": "arn:aws:cloudtrail:us-east-1:123456789012:trail/cfxv3"
+          }
+        },
+        {
+          "address": "aws_cloudwatch_log_group.app",
+          "mode": "managed",
+          "type": "aws_cloudwatch_log_group",
+          "name": "app",
+          "values": {
+            "id": "/cfxv3/app",
+            "arn": "arn:aws:logs:us-east-1:123456789012:log-group:/cfxv3/app"
+          }
+        },
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "values": {
+            "id": "db-KWKJRXZVYZRTMPFCSHT6XEQHIA",
+            "arn": "arn:aws:rds:us-east-1:123456789012:db:cfxv3-app"
+          }
+        },
+        {
+          "address": "aws_dynamodb_table.orders",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "orders",
+          "values": {
+            "id": "cfxv3-orders",
+            "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv3-orders"
+          }
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "data",
+          "values": {
+            "id": "vol-0e2c399b5d40877c0",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:volume/vol-0e2c399b5d40877c0"
+          }
+        },
+        {
+          "address": "aws_ecr_repository.app",
+          "mode": "managed",
+          "type": "aws_ecr_repository",
+          "name": "app",
+          "values": {
+            "id": "cfxv3-app",
+            "arn": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv3-app"
+          }
+        },
+        {
+          "address": "aws_instance.web",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "web",
+          "values": {
+            "id": "i-0e071ecc65cf3343a",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:instance/i-0e071ecc65cf3343a"
+          }
+        },
+        {
+          "address": "aws_lb.app",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "app",
+          "values": {
+            "id": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv3-alb/1a1349454b8adfa5",
+            "arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv3-alb/1a1349454b8adfa5"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "data",
+          "values": {
+            "id": "cfxv3-123456789012-data",
+            "arn": "arn:aws:s3:::cfxv3-123456789012-data"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.plain",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "plain",
+          "values": {
+            "id": "cfxv3-123456789012-plain",
+            "arn": "arn:aws:s3:::cfxv3-123456789012-plain"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "trail",
+          "values": {
+            "id": "cfxv3-123456789012-trail",
+            "arn": "arn:aws:s3:::cfxv3-123456789012-trail"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.data",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "data",
+          "values": {
+            "id": "cfxv3-123456789012-data"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "trail",
+          "values": {
+            "id": "cfxv3-123456789012-trail"
+          }
+        },
+        {
+          "address": "aws_sqs_queue.jobs",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "jobs",
+          "values": {
+            "id": "https://sqs.us-east-1.amazonaws.com/123456789012/cfxv3-jobs",
+            "arn": "arn:aws:sqs:us-east-1:123456789012:cfxv3-jobs"
+          }
+        },
+        {
+          "address": "aws_volume_attachment.data",
+          "mode": "managed",
+          "type": "aws_volume_attachment",
+          "name": "data",
+          "values": {
+            "id": "vai-835986737"
+          }
+        }
+      ]
+    }
+  }
+}

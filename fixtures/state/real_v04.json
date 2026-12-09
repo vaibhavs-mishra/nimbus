@@ -1,0 +1,68 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.app",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "app",
+          "values": {
+            "id": "db-ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+            "arn": "arn:aws:rds:us-east-1:123456789012:db:cfxv4-app"
+          }
+        },
+        {
+          "address": "aws_elasticache_replication_group.rg",
+          "mode": "managed",
+          "type": "aws_elasticache_replication_group",
+          "name": "rg",
+          "values": {
+            "id": "cfxv4-rg",
+            "arn": "arn:aws:elasticache:us-east-1:123456789012:replicationgroup:cfxv4-rg"
+          }
+        },
+        {
+          "address": "aws_elb.classic",
+          "mode": "managed",
+          "type": "aws_elb",
+          "name": "classic",
+          "values": {
+            "id": "cfxv4-elb",
+            "arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/cfxv4-elb"
+          }
+        },
+        {
+          "address": "aws_lb.app",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "app",
+          "values": {
+            "id": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv4-alb/0123456789abcdef",
+            "arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cfxv4-alb/0123456789abcdef"
+          }
+        },
+        {
+          "address": "aws_s3_account_public_access_block.main",
+          "mode": "managed",
+          "type": "aws_s3_account_public_access_block",
+          "name": "main",
+          "values": {
+            "id": "123456789012"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.b",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "b",
+          "values": {
+            "id": "cfxv4-123456789012-b",
+            "arn": "arn:aws:s3:::cfxv4-123456789012-b"
+          }
+        }
+      ]
+    }
+  }
+}

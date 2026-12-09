@@ -1,0 +1,15 @@
+{#- Docs layout: paper by default, night under prefers-color-scheme: dark. Left nav, content, right TOC. -#}
+{% extends "base.html" %}
+{% block bodyclass %}layout-docs{% endblock %}
+{% block body %}
+<div class="doc-strip"><span class="tele">DOCUMENT · {{ page.title|upper }} · ISSUED v{{ config.extra.version }}</span></div>
+<div class="docs">
+  {% include "partials/docs-nav.html" %}
+  <main id="content" class="docs__main">
+    <article class="doc">
+      {{ page.content }}
+    </article>
+  </main>
+  {% include "partials/toc.html" %}
+</div>
+{% endblock %}

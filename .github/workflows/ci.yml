@@ -1,0 +1,302 @@
+name: ci
+
+# Pushes run on main and on tags only; pull requests run through `pull_request`, so a PR branch never runs twice.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install '.[dev]'
+      - run: ruff check
+      - run: mypy
+
+  test:
+    name: pytest (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: macos-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      # A regular (non-editable) install: the tests import the installed package, as users get it.
+      - run: pip install '.[dev]'
+      # No Terraform CLI here: the tests that need it skip themselves.
+      - run: pytest -q
+
+  core:
+    # The runtime install (no pytest, no dev extras) must run the demo and match the goldens.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install .
+      - run: nimbus --version
+      - run: nimbus rules --format markdown
+      - run: |
+          # The estate deliberately contains refused findings, so exit code 2 is the documented result.
+          nimbus analyze --findings fixtures/ocsf/estate.json --terraform-dir fixtures/terraform/estate \
+            --state fixtures/state/estate.json --output-dir .nimbus-ci || [ $? -eq 2 ]
+          diff -r -x .gitignore fixtures/expected/estate .nimbus-ci
+      - run: |
+          # The fast path on the real scan: golden artifacts (patch, tiers, pr.md, NEXT_STEPS.md); exit code 2 = refusals.
+          # The goldens were generated with `--output-dir out` (the recipes in NEXT_STEPS.md name that directory).
+          nimbus fix --findings fixtures/ocsf/real_v06.json --terraform-dir fixtures/terraform/real_v06 \
+            --state fixtures/state/real_v06.json --output-dir out --quiet || [ $? -eq 2 ]
+          diff -r -x .gitignore fixtures/expected/real_v06 out
+      - run: |
+          # The first real rescan against the safe-tier report: every proposed finding PASS (exit 0).
+          nimbus fix --findings fixtures/ocsf/real_v06.json --terraform-dir fixtures/terraform/real_v06 \
+            --state fixtures/state/real_v06.json --output-dir .nimbus-ci-safe --max-disruption none --quiet || [ $? -eq 2 ]
+          nimbus confirm --report .nimbus-ci-safe/report.json --rescan fixtures/ocsf/real_v06_rescan1.json
+
+  tui:
+    # The ratatui terminal UI renders the CLI's output, so its tests run against the real `nimbus` executable.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install .
+      - run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            tui/target/
+          key: cargo-${{ runner.os }}-${{ github.job }}-${{ hashFiles('tui/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-${{ github.job }}-
+      - run: cargo fmt --manifest-path tui/Cargo.toml --check
+      - run: cargo clippy --locked --manifest-path tui/Cargo.toml --all-targets -- -D warnings
+      - run: NIMBUS_BIN="$(command -v nimbus)" cargo test --locked --manifest-path tui/Cargo.toml
+
+  tui-msrv:
+    # The minimum supported Rust version declared in tui/Cargo.toml (`rust-version`).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.88 --profile minimal
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            tui/target/
+          key: cargo-${{ runner.os }}-${{ github.job }}-${{ hashFiles('tui/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-${{ github.job }}-
+      - run: cargo +1.88 build --locked --manifest-path tui/Cargo.toml
+
+  docs:
+    # The documentation site (mkdocs); a broken link or anchor fails the build.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install '.[docs]'
+      - run: python scripts/build_site.py --out _site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: _site
+          if-no-files-found: error
+
+  audit:
+    # Known-vulnerability scan of the runtime dependencies (not of the auditing tool's own environment) and of the
+    # TUI lockfile.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Export the dependency set of a runtime install
+        run: |
+          python -m venv "$RUNNER_TEMP/runtime"
+          "$RUNNER_TEMP/runtime/bin/pip" install .
+          "$RUNNER_TEMP/runtime/bin/pip" freeze --exclude nimbus-iac > "$RUNNER_TEMP/runtime-freeze.txt"
+          cat "$RUNNER_TEMP/runtime-freeze.txt"
+      - name: pip-audit the runtime install and the hashed requirements (Docker image, Action)
+        run: |
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install pip-audit
+          "$RUNNER_TEMP/audit/bin/pip-audit" --disable-pip --no-deps -r "$RUNNER_TEMP/runtime-freeze.txt"
+          "$RUNNER_TEMP/audit/bin/pip-audit" --disable-pip --require-hashes -r requirements/runtime.txt \
+            -r requirements/build.txt
+      - run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
+        with:
+          tool: cargo-audit
+      - run: cargo audit --file tui/Cargo.lock
+
+  action:
+    # The composite action, run exactly as a consumer would (`uses: ./`) on the bundled fixtures.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: nimbus
+        uses: ./
+        with:
+          findings: fixtures/ocsf/estate.json
+          terraform-dir: fixtures/terraform/estate
+          state: fixtures/state/estate.json
+      - name: Check the outputs
+        env:
+          STATUS: ${{ steps.nimbus.outputs.status }}
+          EXIT_CODE: ${{ steps.nimbus.outputs.exit-code }}
+          PATCH: ${{ steps.nimbus.outputs.patch-path }}
+          REPORT: ${{ steps.nimbus.outputs.report-path }}
+          OUTPUT_DIR: ${{ steps.nimbus.outputs.output-dir }}
+          PR: ${{ steps.nimbus.outputs.pr-path }}
+          NEXT_STEPS: ${{ steps.nimbus.outputs.next-steps-path }}
+        run: |
+          # The estate has one deliberately refused finding: PROPOSED, exit code 2, no failure without fail-on-refusal.
+          test "$STATUS" = "PROPOSED"
+          test "$EXIT_CODE" = "2"
+          test "$OUTPUT_DIR" = ".nimbus-action"
+          test -s "$PATCH"
+          test -s "$REPORT"
+          test "$PR" = ".nimbus-action/pr.md"
+          test -s "$PR"
+          test "$NEXT_STEPS" = ".nimbus-action/NEXT_STEPS.md"
+          test -s "$NEXT_STEPS"
+          test -s .nimbus-action/tiers/safe.patch
+          test ! -e .nimbus-action/report.html
+          git diff --quiet -- fixtures
+      - name: Nimbus runs in its own virtual environment; the job's Python is unchanged
+        run: |
+          if command -v nimbus; then echo "::error::nimbus leaked onto PATH"; exit 1; fi
+          if python3 -c 'import nimbus'; then echo "::error::nimbus leaked into the job's Python"; exit 1; fi
+      - name: Filters, branch, HTML and a custom artifact name
+        id: filtered
+        uses: ./
+        with:
+          findings: |
+            fixtures/ocsf/estate.json
+
+          terraform-dir: fixtures/terraform/estate
+          state: fixtures/state/estate.json
+          include-check: |
+            s3_bucket_object_versioning
+            s3_bucket_level_public_access_block
+          min-severity: informational
+          branch: nimbus/ci-action
+          html: "true"
+          output-dir: .nimbus-action-filtered
+          artifact-name: nimbus-output-filtered
+      - name: Check the filtered run
+        env:
+          STATUS: ${{ steps.filtered.outputs.status }}
+          REPORT: ${{ steps.filtered.outputs.report-path }}
+          OUTPUT_DIR: ${{ steps.filtered.outputs.output-dir }}
+          NEXT_STEPS: ${{ steps.filtered.outputs.next-steps-path }}
+        run: |
+          # Only the two included checks are eligible: 3 drop-in proposals, the rest NO_CHANGE, the refusal stays.
+          test "$STATUS" = "PROPOSED"
+          test "$OUTPUT_DIR" = ".nimbus-action-filtered"
+          test "$(jq '[.results[] | select(.status == "PROPOSED")] | length' "$REPORT")" = "3"
+          test -s "$OUTPUT_DIR/report.html"
+          grep -q 'nimbus/ci-action' "$NEXT_STEPS"
+      - name: fail-on-refusal turns the refusal into a failure
+        id: strict
+        uses: ./
+        continue-on-error: true
+        with:
+          findings: fixtures/ocsf/estate.json
+          terraform-dir: fixtures/terraform/estate
+          state: fixtures/state/estate.json
+          output-dir: .nimbus-action-strict
+          fail-on-refusal: "true"
+          upload-artifact: "false"
+      - run: test "${{ steps.strict.outcome }}" = "failure"
+
+  docker:
+    # The container image is built and exercised here only; it is never pushed to a registry.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/nimbus/__init__.py)"
+          docker build --build-arg NIMBUS_VERSION="$version" -t nimbus:ci .
+      - run: docker run --rm nimbus:ci --version
+      - name: The estate demo inside the container matches the goldens
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work nimbus:ci analyze \
+            --findings fixtures/ocsf/estate.json --terraform-dir fixtures/terraform/estate \
+            --state fixtures/state/estate.json --output-dir .nimbus-docker || [ $? -eq 2 ]
+          diff -r -x .gitignore fixtures/expected/estate .nimbus-docker

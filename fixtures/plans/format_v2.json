@@ -1,0 +1,21 @@
+{
+  "nimbus_fixture_note": "SYNTHETIC plan JSON with an unsupported major format_version: verify-plan REFUSED (UNSUPPORTED_PLAN_FORMAT).",
+  "format_version": "2.0",
+  "terraform_version": "9.0.0",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_demo",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "nimbus_demo",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {}
+      }
+    }
+  ]
+}

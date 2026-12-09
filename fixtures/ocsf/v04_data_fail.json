@@ -1,0 +1,482 @@
+[
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Redshift Cluster analytics-rs is publicly accessible.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "redshift_cluster_public_access",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-redshift_cluster_public_access-123456789012-us-east-1-analytics-rs",
+      "title": "Redshift cluster should not be publicly accessible.",
+      "analytic": {
+        "uid": "redshift_cluster_public_access",
+        "name": "Redshift cluster should not be publicly accessible."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "redshift"
+        },
+        "type": "AwsRedshiftCluster",
+        "name": "analytics-rs",
+        "uid": "arn:aws:redshift:us-east-1:123456789012:cluster:analytics-rs"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Redshift Cluster analytics-rs has AllowVersionUpgrade disabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "redshift_cluster_automatic_upgrades",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-redshift_cluster_automatic_upgrades-123456789012-us-east-1-analytics-rs",
+      "title": "Redshift cluster should have automatic version upgrades enabled.",
+      "analytic": {
+        "uid": "redshift_cluster_automatic_upgrades",
+        "name": "Redshift cluster should have automatic version upgrades enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "redshift"
+        },
+        "type": "AwsRedshiftCluster",
+        "name": "analytics-rs",
+        "uid": "arn:aws:redshift:us-east-1:123456789012:cluster:analytics-rs"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Elasticache Redis cache cluster sessions-cache does not have automated snapshot backups enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elasticache_redis_cluster_backup_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elasticache_redis_cluster_backup_enabled-123456789012-us-east-1-sessions-cache",
+      "title": "ElastiCache Redis clusters should have automatic backups enabled.",
+      "analytic": {
+        "uid": "elasticache_redis_cluster_backup_enabled",
+        "name": "ElastiCache Redis clusters should have automatic backups enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elasticache"
+        },
+        "type": "AwsElastiCacheReplicationGroup",
+        "name": "sessions-cache",
+        "uid": "arn:aws:elasticache:us-east-1:123456789012:replicationgroup:sessions-cache"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Elasticache Redis cache cluster sessions-cache does not have automatic minor version upgrades enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "elasticache_redis_cluster_auto_minor_version_upgrades",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-elasticache_redis_cluster_auto_minor_version_upgrades-123456789012-us-east-1-sessions-cache",
+      "title": "ElastiCache Redis clusters should have automatic minor version upgrades enabled.",
+      "analytic": {
+        "uid": "elasticache_redis_cluster_auto_minor_version_upgrades",
+        "name": "ElastiCache Redis clusters should have automatic minor version upgrades enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "elasticache"
+        },
+        "type": "AwsElastiCacheReplicationGroup",
+        "name": "sessions-cache",
+        "uid": "arn:aws:elasticache:us-east-1:123456789012:replicationgroup:sessions-cache"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "DocumentDB Cluster orders-docdb has backup retention of less than 7 days.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "documentdb_cluster_backup_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-documentdb_cluster_backup_enabled-123456789012-us-east-1-orders-docdb",
+      "title": "DocumentDB clusters should have backup retention of at least 7 days.",
+      "analytic": {
+        "uid": "documentdb_cluster_backup_enabled",
+        "name": "DocumentDB clusters should have backup retention of at least 7 days."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "documentdb"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "orders-docdb",
+        "uid": "arn:aws:rds:us-east-1:123456789012:cluster:orders-docdb"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "DocumentDB Cluster orders-docdb does not have deletion protection enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "documentdb_cluster_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-documentdb_cluster_deletion_protection-123456789012-us-east-1-orders-docdb",
+      "title": "DocumentDB clusters should have deletion protection enabled.",
+      "analytic": {
+        "uid": "documentdb_cluster_deletion_protection",
+        "name": "DocumentDB clusters should have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "documentdb"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "orders-docdb",
+        "uid": "arn:aws:rds:us-east-1:123456789012:cluster:orders-docdb"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Neptune Cluster graph-neptune has backup retention of less than 7 days.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "neptune_cluster_backup_enabled",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-neptune_cluster_backup_enabled-123456789012-us-east-1-graph-neptune",
+      "title": "Neptune clusters should have backup retention of at least 7 days.",
+      "analytic": {
+        "uid": "neptune_cluster_backup_enabled",
+        "name": "Neptune clusters should have backup retention of at least 7 days."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "neptune"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "graph-neptune",
+        "uid": "arn:aws:rds:us-east-1:123456789012:cluster:graph-neptune"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  },
+  {
+    "activity_id": 1,
+    "activity_name": "Create",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create",
+    "time": 1795000000,
+    "severity_id": 3,
+    "severity": "Medium",
+    "status_id": 1,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Neptune Cluster graph-neptune does not have deletion protection enabled.",
+    "metadata": {
+      "version": "1.5.0",
+      "event_code": "neptune_cluster_deletion_protection",
+      "product": {
+        "name": "Prowler",
+        "vendor_name": "Prowler",
+        "uid": "prowler"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ]
+    },
+    "finding_info": {
+      "uid": "prowler-aws-neptune_cluster_deletion_protection-123456789012-us-east-1-graph-neptune",
+      "title": "Neptune clusters should have deletion protection enabled.",
+      "analytic": {
+        "uid": "neptune_cluster_deletion_protection",
+        "name": "Neptune clusters should have deletion protection enabled."
+      }
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "group": {
+          "name": "neptune"
+        },
+        "type": "AwsRdsDbCluster",
+        "name": "graph-neptune",
+        "uid": "arn:aws:rds:us-east-1:123456789012:cluster:graph-neptune"
+      }
+    ],
+    "cloud": {
+      "account": {
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012"
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "message": "Synthetic demonstration finding."
+  }
+]

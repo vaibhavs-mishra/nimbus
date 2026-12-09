@@ -1,0 +1,37 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "time": 1795000000,
+  "severity_id": 3,
+  "severity": "Medium",
+  "status": "Suppressed",
+  "status_code": "FAIL",
+  "metadata": {
+    "version": "1.5.0",
+    "event_code": "s3_bucket_level_public_access_block",
+    "product": {
+      "name": "Prowler",
+      "vendor_name": "Prowler"
+    }
+  },
+  "finding_info": {
+    "uid": "synthetic-finding-s3-001",
+    "title": "S3 Bucket Public Access Block configuration",
+    "analytic": {
+      "uid": "s3_bucket_level_public_access_block",
+      "name": "S3 bucket public access block check"
+    }
+  },
+  "resources": [
+    {
+      "name": "demo-nimbus-insecure-bucket",
+      "uid": "arn:aws:s3:::demo-nimbus-insecure-bucket",
+      "type": "AwsS3Bucket"
+    }
+  ],
+  "message": "Synthetic suppression: failed technical check, intentionally suppressed workflow status."
+}

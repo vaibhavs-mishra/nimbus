@@ -1,0 +1,217 @@
+name: Nimbus
+description: >-
+  Propose Terraform patches or migration guides from Prowler findings. Analysis does not call AWS and writes output
+  to the workspace. Dependency installation and optional artifact upload use the network.
+author: Vaibhav Shankar Mishra
+branding:
+  icon: shield
+  color: blue
+
+# Nimbus runs from its own virtual environment under $RUNNER_TEMP, installed from hash-pinned requirements; the
+# job's Python, PATH and packages are not changed. Linux and macOS runners.
+inputs:
+  findings:
+    description: >-
+      Prowler findings inside the workspace: JSON-OCSF, CSV or ASFF files, or a Prowler output directory.
+      One path per line for several inputs.
+    required: true
+  terraform-dir:
+    description: Root Terraform directory, inside the workspace. It is read, never modified.
+    required: true
+  state:
+    description: Optional `terraform show -json` state file (only addresses, ids and ARNs are read).
+    required: false
+    default: ""
+  config:
+    description: nimbus.toml inside the workspace. Empty uses ./nimbus.toml when it exists.
+    required: false
+    default: ""
+  var-file:
+    description: Terraform .tfvars or .tfvars.json files (read, never changed) used to resolve variables; one per line.
+    required: false
+    default: ""
+  max-disruption:
+    description: Highest disruption nimbus.patch may contain (none, maintenance, client).
+    required: false
+    default: client
+  min-severity:
+    description: Skip findings below this severity (informational, low, medium, high or critical). Empty keeps all.
+    required: false
+    default: ""
+  include-check:
+    description: Only these Prowler check ids; one per line. Empty includes every check.
+    required: false
+    default: ""
+  exclude-check:
+    description: Skip these Prowler check ids; one per line.
+    required: false
+    default: ""
+  region:
+    description: Only findings in these regions; one per line. Empty includes every region.
+    required: false
+    default: ""
+  account:
+    description: Only findings in these account ids; one per line. Empty includes every account.
+    required: false
+    default: ""
+  branch:
+    description: Branch name used in the printed git recipes (pr.md, NEXT_STEPS.md). Empty uses the Nimbus default.
+    required: false
+    default: ""
+  base:
+    description: Base branch used in the printed `gh pr create` recipe. Empty uses the Nimbus default.
+    required: false
+    default: ""
+  html:
+    description: Also write one self-contained report.html ("true" or "false").
+    required: false
+    default: "false"
+  output-dir:
+    description: Fresh output directory inside the workspace.
+    required: false
+    default: .nimbus-action
+  fail-on-refusal:
+    description: Fail the step when some finding is refused (exit code 2). Internal errors always fail.
+    required: false
+    default: "false"
+  upload-artifact:
+    description: Upload the output directory as a workflow artifact named `artifact-name`.
+    required: false
+    default: "true"
+  artifact-name:
+    description: Name of the uploaded artifact; give each use of the action in one workflow run its own name.
+    required: false
+    default: nimbus-output
+  python-version:
+    description: Python for Nimbus's own virtual environment (3.11 or newer). The job's Python is not changed.
+    required: false
+    default: "3.12"
+
+outputs:
+  status:
+    description: Report status (PROPOSED, NO_CHANGE or REFUSED).
+    value: ${{ steps.run.outputs.status }}
+  exit-code:
+    description: nimbus fix exit code (0 proposed or no change, 2 refusal, 3 internal error).
+    value: ${{ steps.run.outputs.exit-code }}
+  output-dir:
+    description: The output directory, empty when nimbus fix wrote no report.
+    value: ${{ steps.run.outputs.output-dir }}
+  report-path:
+    description: Path of report.json.
+    value: ${{ steps.run.outputs.report-path }}
+  patch-path:
+    description: Path of nimbus.patch, empty when no patch was generated.
+    value: ${{ steps.run.outputs.patch-path }}
+  pr-path:
+    description: Path of pr.md (the pull request text), empty when it was not written.
+    value: ${{ steps.run.outputs.pr-path }}
+  next-steps-path:
+    description: Path of NEXT_STEPS.md (the printed review, plan and PR recipes), empty when it was not written.
+    value: ${{ steps.run.outputs.next-steps-path }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      id: python
+      with:
+        python-version: ${{ inputs.python-version }}
+        update-environment: false
+    - name: Install Nimbus in a private virtual environment
+      id: install
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        PYTHON: ${{ steps.python.outputs.python-path }}
+      run: |
+        venv="$(mktemp -d "$RUNNER_TEMP/nimbus-venv.XXXXXX")"
+        "$PYTHON" -m venv "$venv"
+        pip=("$venv/bin/python" -m pip --disable-pip-version-check --quiet)
+        "${pip[@]}" install --require-hashes --only-binary=:all: \
+          -r "$ACTION_PATH/requirements/runtime.txt" -r "$ACTION_PATH/requirements/build.txt"
+        "${pip[@]}" install --no-deps --no-build-isolation "$ACTION_PATH"
+        echo "venv=$venv" >> "$GITHUB_OUTPUT"
+    - name: Run nimbus fix
+      id: run
+      shell: bash
+      env:
+        NIMBUS_VENV: ${{ steps.install.outputs.venv }}
+        NIMBUS_FINDINGS: ${{ inputs.findings }}
+        NIMBUS_TERRAFORM_DIR: ${{ inputs.terraform-dir }}
+        NIMBUS_STATE: ${{ inputs.state }}
+        NIMBUS_CONFIG: ${{ inputs.config }}
+        NIMBUS_VAR_FILES: ${{ inputs.var-file }}
+        NIMBUS_MAX: ${{ inputs.max-disruption }}
+        NIMBUS_MIN_SEVERITY: ${{ inputs.min-severity }}
+        NIMBUS_INCLUDE: ${{ inputs.include-check }}
+        NIMBUS_EXCLUDE: ${{ inputs.exclude-check }}
+        NIMBUS_REGIONS: ${{ inputs.region }}
+        NIMBUS_ACCOUNTS: ${{ inputs.account }}
+        NIMBUS_BRANCH: ${{ inputs.branch }}
+        NIMBUS_BASE: ${{ inputs.base }}
+        NIMBUS_HTML: ${{ inputs.html }}
+        NIMBUS_OUT: ${{ inputs.output-dir }}
+      run: |
+        args=(fix --terraform-dir "$NIMBUS_TERRAFORM_DIR" --max-disruption "$NIMBUS_MAX" --output-dir "$NIMBUS_OUT" --quiet)
+        # One value per line; surrounding whitespace and blank lines are ignored.
+        add_lines() {
+          local flag="$1" line
+          while IFS= read -r line || [ -n "$line" ]; do
+            line="${line#"${line%%[![:space:]]*}"}"
+            line="${line%"${line##*[![:space:]]}"}"
+            if [ -n "$line" ]; then args+=("$flag" "$line"); fi
+          done <<< "$2"
+        }
+        add_lines --findings "$NIMBUS_FINDINGS"
+        if [ "${#args[@]}" -eq 8 ]; then echo "::error::the findings input names no path"; exit 1; fi
+        add_lines --var-file "$NIMBUS_VAR_FILES"
+        add_lines --include-check "$NIMBUS_INCLUDE"
+        add_lines --exclude-check "$NIMBUS_EXCLUDE"
+        add_lines --region "$NIMBUS_REGIONS"
+        add_lines --account "$NIMBUS_ACCOUNTS"
+        if [ -n "$NIMBUS_STATE" ]; then args+=(--state "$NIMBUS_STATE"); fi
+        if [ -n "$NIMBUS_CONFIG" ]; then args+=(--config "$NIMBUS_CONFIG"); fi
+        if [ -n "$NIMBUS_MIN_SEVERITY" ]; then args+=(--min-severity "$NIMBUS_MIN_SEVERITY"); fi
+        if [ -n "$NIMBUS_BRANCH" ]; then args+=(--branch "$NIMBUS_BRANCH"); fi
+        if [ -n "$NIMBUS_BASE" ]; then args+=(--base "$NIMBUS_BASE"); fi
+        case "$NIMBUS_HTML" in
+          true) args+=(--html) ;;
+          false) ;;
+          *) echo "::error::html must be true or false"; exit 1 ;;
+        esac
+        set +e
+        "$NIMBUS_VENV/bin/nimbus" "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f "$NIMBUS_OUT/report.json" ]; then
+          echo "output-dir=$NIMBUS_OUT" >> "$GITHUB_OUTPUT"
+          echo "report-path=$NIMBUS_OUT/report.json" >> "$GITHUB_OUTPUT"
+          status="$("$NIMBUS_VENV/bin/python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$NIMBUS_OUT/report.json")"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+        fi
+        if [ -f "$NIMBUS_OUT/nimbus.patch" ]; then echo "patch-path=$NIMBUS_OUT/nimbus.patch" >> "$GITHUB_OUTPUT"; fi
+        if [ -f "$NIMBUS_OUT/pr.md" ]; then echo "pr-path=$NIMBUS_OUT/pr.md" >> "$GITHUB_OUTPUT"; fi
+        if [ -f "$NIMBUS_OUT/NEXT_STEPS.md" ]; then echo "next-steps-path=$NIMBUS_OUT/NEXT_STEPS.md" >> "$GITHUB_OUTPUT"; fi
+        if [ -f "$NIMBUS_OUT/summary.md" ]; then cat "$NIMBUS_OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit 0
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: ${{ inputs.upload-artifact == 'true' && steps.run.outputs.report-path != '' }}
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.output-dir }}
+        include-hidden-files: true
+    - name: Apply the failure policy
+      shell: bash
+      env:
+        CODE: ${{ steps.run.outputs.exit-code }}
+        HAS_REPORT: ${{ steps.run.outputs.report-path != '' }}
+        FAIL_ON_REFUSAL: ${{ inputs.fail-on-refusal }}
+      run: |
+        if [ "$CODE" = "0" ]; then exit 0; fi
+        if [ "$HAS_REPORT" != "true" ]; then echo "::error::nimbus fix failed before writing a report (exit $CODE)"; exit 1; fi
+        if [ "$CODE" = "2" ] && [ "$FAIL_ON_REFUSAL" != "true" ]; then
+          echo "::warning::some findings were refused; see the report (set fail-on-refusal: true to fail)"; exit 0
+        fi
+        echo "::error::nimbus fix exited with $CODE"; exit 1

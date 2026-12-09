@@ -1,0 +1,60 @@
+# Built by `python scripts/build_site.py`, which stages the reviewed public file inventory.
+site_name: Nimbus
+site_description: Security findings, forecast into fixes — reviewable Terraform patches and migration guides for supported Prowler findings.
+site_url: https://vaibhavs-mishra.github.io/nimbus/
+repo_url: https://github.com/vaibhavs-mishra/nimbus
+repo_name: vaibhavs-mishra/nimbus
+docs_dir: build/site-src
+site_dir: _site
+theme:
+  name: null
+  custom_dir: website/theme
+  locale: en
+  static_templates: [404.html]
+plugins:
+  - search
+markdown_extensions:
+  - toc:
+      permalink: "#"
+  - tables
+  - fenced_code
+  - attr_list
+  - md_in_html
+  - admonition
+extra:
+  version: !ENV [NIMBUS_VERSION, dev]
+  rules: !ENV [NIMBUS_RULES, ""]
+  checks: !ENV [NIMBUS_CHECKS, ""]
+  issued: !ENV [NIMBUS_ISSUED, ""]
+strict: true
+nav:
+  - Home: index.md
+  - Explore the sample: demo.md
+  - How it works: how-it-works.md
+  - Safety: safety.md
+  - Rules: rules.md
+  - Install: install.md
+  - About: about.md
+  - Docs: docs/index.md
+  - Guides:
+      - First proposal: docs/first-proposal.md
+      - Inputs: docs/inputs.md
+      - Reviewing output: docs/review-output.md
+      - Plan and rescan: docs/plan-and-rescan.md
+      - Review interfaces: docs/interfaces.md
+  - Reference:
+      - Commands: docs/commands.md
+      - Configuration: docs/configuration.md
+      - Troubleshooting: docs/troubleshooting.md
+  - Project reference:
+      - Architecture: docs/architecture.md
+      - Data contract: docs/data-contract.md
+      - Rule reference: docs/rules.md
+      - Testing: docs/testing.md
+      - Security model: docs/security-model.md
+      - Decisions: docs/decisions.md
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn

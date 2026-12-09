@@ -1,0 +1,62 @@
+/*
+ * Nimbus brand tokens. Shared by the website and the demo-video cards.
+ *
+ * Contrast (WCAG 2.x, computed from the hex values below; AA needs >= 4.5:1 for body text, >= 3:1 for text >= 24px):
+ *   white  #F4F7FF on night 17.36 · deep 14.33 · band 9.25 · edge 6.73
+ *   gold   #FFC53D on night 11.79 · deep  9.73 · band 6.28
+ *   green  #4BE38A on night 11.21 · deep  9.25 · band 5.97
+ *   sky    #78BEFF on night  9.40 · deep  7.76 · band 5.01
+ *   violet #C896FF on night  8.21 · deep  6.77 · band 4.37 (large text only on band)
+ *   amber  #FF8A1F on night  7.89 · deep  6.51 · band 4.20 (large text only on band)
+ *   calm   #9AA3BF on night  7.41 · deep  6.12 · band 3.95 (large text only on band)
+ *   red    #FF5A5F on night  6.10 · deep  5.03 · band 3.25 (large text only on band)
+ *   ink    #141A2E on paper 15.01 · band #1B3A9A (links) on paper 8.62 · edge on paper 6.27
+ *   #1A1300 (bar text) on gold 11.70
+ * Rule that follows: status colours are body text only on night or deep; on the lower half of a panel they sit in a
+ * `.chip` (night background).
+ */
+:root {
+  --nb-night: #07112e;
+  --nb-deep: #0d1f5c;
+  --nb-band: #1b3a9a;
+  --nb-edge: #2b4fb8;
+  --nb-sky: #78beff;
+  --nb-gold: #ffc53d;
+  --nb-amber: #ff8a1f;
+  --nb-red: #ff5a5f;
+  --nb-green: #4be38a;
+  --nb-violet: #c896ff;
+  --nb-calm: #9aa3bf;
+  --nb-white: #f4f7ff;
+  --nb-paper: #f2efe6;
+  --nb-ink: #141a2e;
+  --nb-navy: #1e2952;
+  --nb-blush: #ff96af;
+  --nb-bar-ink: #1a1300;
+
+  --nb-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --nb-font-body: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --nb-font-mono: "Departure Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("../fonts/departure-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}

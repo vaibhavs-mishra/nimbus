@@ -1,0 +1,5247 @@
+[
+  {
+    "message": "Log Group /cfxv6/app comply with 365 days retention period since it never expires.",
+    "metadata": {
+      "event_code": "cloudwatch_log_group_retention_policy_specific_days_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Log Group /cfxv6/app comply with 365 days retention period since it never expires.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "logging",
+        "forensics-ready"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html",
+        "https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html",
+        "https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358",
+        "https://www.blinkops.com/blog/cloudwatch-retention",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP06"
+        ],
+        "C5-2025": [
+          "AM-01.01AC",
+          "OPS-11.02AC",
+          "OPS-14.01B",
+          "OPS-14.02B",
+          "OPS-26.05B",
+          "OPS-26.01AS",
+          "PI-03.02B",
+          "PSS-04.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Logging.CN02.AR01",
+          "CCC.Logging.CN02.AR02"
+        ],
+        "ENS-RD2022": [
+          "op.exp.8.r3.aws.cw.1"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "au-11"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "au-6-1-3",
+          "au-11",
+          "si-12"
+        ],
+        "FFIEC": [
+          "d2-ma-ma-b-1"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.10-c",
+          "11.10-e"
+        ],
+        "HIPAA": [
+          "164_312_b"
+        ],
+        "ISO27001-2022": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.4",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.4",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "1.1.1.h",
+          "3.2.3.c",
+          "3.2.5",
+          "4.2.2.f"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_3_1",
+          "3_6_1",
+          "3_6_2"
+        ],
+        "NIST-800-53-Revision-4": [
+          "au_11",
+          "si_12"
+        ],
+        "NIST-800-53-Revision-5": [
+          "ac_16_b",
+          "au_6_3",
+          "au_6_4",
+          "au_6_6",
+          "au_6_9",
+          "au_10",
+          "au_11",
+          "au_11_1",
+          "au_12_1",
+          "au_12_2",
+          "au_12_3",
+          "au_14_a",
+          "au_14_b",
+          "ca_7_b",
+          "pm_14_a_1",
+          "pm_14_b",
+          "pm_21_b",
+          "pm_31",
+          "sc_28_2",
+          "si_4_17",
+          "si_12"
+        ],
+        "PCI-3.2.1": [
+          "10.1",
+          "10.7",
+          "10.7.b",
+          "10.7.c"
+        ],
+        "PCI-4.0": [
+          "10.5.1.4",
+          "3.2.1.3",
+          "3.3.1.1.3",
+          "3.3.1.3.3",
+          "3.3.2.3",
+          "3.3.3.3",
+          "5.3.4.11"
+        ],
+        "ProwlerThreatScore-1.0": [
+          "3.2.2"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_7_4"
+        ],
+        "SecNumCloud-3.2": [
+          "12.6"
+        ],
+        "SOC2": [
+          "cc_7_2",
+          "cc_7_3",
+          "cc_c_1_2"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cloudwatch",
+        "name": "CloudWatch log group has a retention policy of at least the configured minimum days or never expires",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cloudwatch_log_group_retention_policy_specific_days_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.",
+      "title": "CloudWatch log group has a retention policy of at least the configured minimum days or never expires",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS",
+        "Software and Configuration Checks/Industry and Regulatory Standards/SOC 2"
+      ],
+      "uid": "prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-123456789012-us-east-1-/cfxv6/app"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:logs:us-east-1:123456789012:log-group:/cfxv6/app:*",
+            "name": "/cfxv6/app",
+            "retention_days": 9999,
+            "never_expire": true,
+            "kms_id": null,
+            "creation_time": 1795883614616,
+            "data_protection_status": null,
+            "inherited_properties": [],
+            "region": "us-east-1",
+            "log_streams": {},
+            "tags": [],
+            "data_protection_policy": null,
+            "data_protection_policy_retrieved": false
+          }
+        },
+        "group": {
+          "name": "cloudwatch"
+        },
+        "labels": [],
+        "name": "/cfxv6/app",
+        "type": "AwsLogsLogGroup",
+        "uid": "arn:aws:logs:us-east-1:123456789012:log-group:/cfxv6/app:*"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled"
+      ]
+    },
+    "risk_details": "Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Log Group /aws/lambda/example comply with 365 days retention period since it never expires.",
+    "metadata": {
+      "event_code": "cloudwatch_log_group_retention_policy_specific_days_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Log Group /aws/lambda/example comply with 365 days retention period since it never expires.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "logging",
+        "forensics-ready"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/CloudWatchLogs/cloudwatch-logs-retention-period.html",
+        "https://boto3.amazonaws.com/v1/documentation/api/1.26.93/reference/services/logs/client/put_retention_policy.html",
+        "https://medium.com/pareture/aws-cloudwatch-log-group-retention-periods-bb8a2fb9c358",
+        "https://www.blinkops.com/blog/cloudwatch-retention",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Logs.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC03-BP06"
+        ],
+        "C5-2025": [
+          "AM-01.01AC",
+          "OPS-11.02AC",
+          "OPS-14.01B",
+          "OPS-14.02B",
+          "OPS-26.05B",
+          "OPS-26.01AS",
+          "PI-03.02B",
+          "PSS-04.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Logging.CN02.AR01",
+          "CCC.Logging.CN02.AR02"
+        ],
+        "ENS-RD2022": [
+          "op.exp.8.r3.aws.cw.1"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "au-11"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "au-6-1-3",
+          "au-11",
+          "si-12"
+        ],
+        "FFIEC": [
+          "d2-ma-ma-b-1"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.10-c",
+          "11.10-e"
+        ],
+        "HIPAA": [
+          "164_312_b"
+        ],
+        "ISO27001-2022": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.4",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.4",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "1.1.1.h",
+          "3.2.3.c",
+          "3.2.5",
+          "4.2.2.f"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_3_1",
+          "3_6_1",
+          "3_6_2"
+        ],
+        "NIST-800-53-Revision-4": [
+          "au_11",
+          "si_12"
+        ],
+        "NIST-800-53-Revision-5": [
+          "ac_16_b",
+          "au_6_3",
+          "au_6_4",
+          "au_6_6",
+          "au_6_9",
+          "au_10",
+          "au_11",
+          "au_11_1",
+          "au_12_1",
+          "au_12_2",
+          "au_12_3",
+          "au_14_a",
+          "au_14_b",
+          "ca_7_b",
+          "pm_14_a_1",
+          "pm_14_b",
+          "pm_21_b",
+          "pm_31",
+          "sc_28_2",
+          "si_4_17",
+          "si_12"
+        ],
+        "PCI-3.2.1": [
+          "10.1",
+          "10.7",
+          "10.7.b",
+          "10.7.c"
+        ],
+        "PCI-4.0": [
+          "10.5.1.4",
+          "3.2.1.3",
+          "3.3.1.1.3",
+          "3.3.1.3.3",
+          "3.3.2.3",
+          "3.3.3.3",
+          "5.3.4.11"
+        ],
+        "ProwlerThreatScore-1.0": [
+          "3.2.2"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_7_4"
+        ],
+        "SecNumCloud-3.2": [
+          "12.6"
+        ],
+        "SOC2": [
+          "cc_7_2",
+          "cc_7_3",
+          "cc_c_1_2"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cloudwatch",
+        "name": "CloudWatch log group has a retention policy of at least the configured minimum days or never expires",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cloudwatch_log_group_retention_policy_specific_days_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**CloudWatch Log Groups** are assessed for a retention period at or above the configured threshold (e.g., `365` days) or for being set to **never expire**. Log groups with shorter retention are identified.",
+      "title": "CloudWatch log group has a retention policy of at least the configured minimum days or never expires",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS",
+        "Software and Configuration Checks/Industry and Regulatory Standards/SOC 2"
+      ],
+      "uid": "prowler-aws-cloudwatch_log_group_retention_policy_specific_days_enabled-123456789012-us-east-1-/aws/lambda/example"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/lambda/example:*",
+            "name": "/aws/lambda/example",
+            "retention_days": 9999,
+            "never_expire": true,
+            "kms_id": null,
+            "creation_time": 1791267994142,
+            "data_protection_status": null,
+            "inherited_properties": [],
+            "region": "us-east-1",
+            "log_streams": {},
+            "tags": [],
+            "data_protection_policy": null,
+            "data_protection_policy_retrieved": false
+          }
+        },
+        "group": {
+          "name": "cloudwatch"
+        },
+        "labels": [],
+        "name": "/aws/lambda/example",
+        "type": "AwsLogsLogGroup",
+        "uid": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/lambda/example:*"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Define a minimum retention baseline (e.g., `>=365` days) aligned to legal and investigative needs. Apply it consistently with documented exceptions. Automate enforcement, monitor changes, and restrict who can modify retention under **least privilege** and **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/cloudwatch_log_group_retention_policy_specific_days_enabled"
+      ]
+    },
+    "risk_details": "Short log retention erodes audit evidence. Adversaries can wait out the window, creating gaps in detection, forensics, and compliance reporting. This degrades the **availability** of historical logs and the **integrity** of incident timelines.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "CodeBuild project cfxv6-build has encrypted S3 logs stored in cfxv6-assets-7k2q9/build-logs.",
+    "metadata": {
+      "event_code": "codebuild_project_s3_logs_encrypted",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 2,
+    "severity": "Low",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "CodeBuild project cfxv6-build has encrypted S3 logs stored in cfxv6-assets-7k2q9/build-logs.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption",
+        "logging"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/codebuild/latest/userguide/change-project.html#change-project-console-logs",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/codebuild-controls.html#codebuild-3",
+        "https://support.icompaas.com/support/solutions/articles/62000233685-ensure-s3-logs-for-codebuild-projects-are-encrypted-at-rest",
+        "https://hub.powerpipe.io/mods/turbot/steampipe-mod-aws-compliance/benchmarks/control.codebuild_project_s3_logs_encryption_enabled"
+      ],
+      "notes": "",
+      "compliance": {
+        "C5-2025": [
+          "OIS-09.01B",
+          "AM-01.01AC",
+          "OPS-11.02AC",
+          "OPS-17.02AC",
+          "OPS-26.01AS",
+          "CRY-01.02AC",
+          "CRY-05.01AC",
+          "DEV-02.01AC",
+          "PSS-04.04B"
+        ],
+        "ISO27001-2022": [
+          "A.8.15",
+          "A.8.24"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.1",
+          "2.9.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.1",
+          "2.9.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "3.2.3.c",
+          "5.1.2.a",
+          "6.2.2.b",
+          "6.2.2.c",
+          "9.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ip_2"
+        ],
+        "PCI-4.0": [
+          "3.5.1.6",
+          "3.5.1.8",
+          "8.3.2.10",
+          "8.3.2.12"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "codebuild",
+        "name": "CodeBuild project S3 logs are encrypted at rest",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "codebuild_project_s3_logs_encrypted"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**CodeBuild projects** with **S3 log delivery** are evaluated for **encryption at rest** on their S3 log objects. Only projects that write logs to S3 are in scope.",
+      "title": "CodeBuild project S3 logs are encrypted at rest",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Effects/Data Exposure"
+      ],
+      "uid": "prowler-aws-codebuild_project_s3_logs_encrypted-123456789012-us-east-1-cfxv6-build"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "cfxv6-build",
+            "arn": "arn:aws:codebuild:us-east-1:123456789012:project/cfxv6-build",
+            "region": "us-east-1",
+            "last_build": null,
+            "last_invoked_time": null,
+            "buildspec": "version: 0.2\nphases:\n  build:\n    commands:\n      - echo cfxv6\n",
+            "source": null,
+            "secondary_sources": [],
+            "service_role_arn": "arn:aws:iam::123456789012:role/cfxv6-build",
+            "environment_variables": [],
+            "s3_logs": {
+              "enabled": true,
+              "bucket_location": "cfxv6-assets-7k2q9/build-logs",
+              "encrypted": true
+            },
+            "cloudwatch_logs": {
+              "enabled": false,
+              "group_name": "",
+              "stream_name": ""
+            },
+            "tags": [],
+            "project_visibility": "PRIVATE",
+            "webhook": null
+          }
+        },
+        "group": {
+          "name": "codebuild"
+        },
+        "labels": [],
+        "name": "cfxv6-build",
+        "type": "AwsCodeBuildProject",
+        "uid": "arn:aws:codebuild:us-east-1:123456789012:project/cfxv6-build"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable encryption at rest for S3 logs on CodeBuild projects. Prefer `SSE-KMS` with customer-managed keys to control access and rotation. Enforce encryption via bucket policy, apply **least privilege** to log access, and monitor access patterns. *If needed*, segregate logs and keep them private.",
+      "references": [
+        "https://hub.prowler.com/check/codebuild_project_s3_logs_encrypted"
+      ]
+    },
+    "risk_details": "Unencrypted build logs jeopardize **confidentiality**. Logs can include secrets, environment data, and error traces. If the bucket is misconfigured or storage is accessed, attackers can harvest credentials and map the pipeline, enabling **lateral movement** and build tampering that impacts **integrity**.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has deletion protection enabled.",
+    "metadata": {
+      "event_code": "cognito_user_pool_deletion_protection_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has deletion protection enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "resilience"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-deletion-protection.html",
+        "https://repost.aws/questions/QUDX0aXegdThit0uD5kB_Fjw/cognito-user-pool-cannot-be-deleted-from-aws-console",
+        "https://support.icompaas.com/support/solutions/articles/62000233677-ensure-cognito-user-pools-deletion-protection-enabled-to-prevent-accidental-deletion"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-07"
+        ],
+        "C5-2025": [
+          "AM-07.02B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.1",
+          "2.10.2"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool has deletion protection enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_deletion_protection_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon Cognito user pools** have **deletion protection** set to `ACTIVE`. The evaluation inspects each user pool's deletion protection status.",
+      "title": "Cognito user pool has deletion protection enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Effects/Data Destruction"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_deletion_protection_enabled-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **deletion protection** (`ACTIVE`) on all production user pools.\n- Enforce **least privilege** by restricting delete permissions\n- Require **change control** and multi-party approval to deactivate protection\n- Add **monitoring and alerts** for status changes as **defense in depth**",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_deletion_protection_enabled"
+      ]
+    },
+    "risk_details": "Without **deletion protection**, any principal with delete rights can remove a user pool in one action, causing immediate **authentication outages**. Identities and configurations are lost, breaking sign-ins and tokens, harming **availability** and **integrity**, and prolonging recovery if exports/backups are stale.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has a password policy with a lowercase requirement.",
+    "metadata": {
+      "event_code": "cognito_user_pool_password_policy_lowercase",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has a password policy with a lowercase requirement.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-policies.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-06"
+        ],
+        "C5-2025": [
+          "PSS-07.01B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_1",
+          "ac_7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool password policy requires at least one lowercase letter",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_password_policy_lowercase"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon Cognito user pools** are assessed for a password policy that includes a **lowercase character requirement**. Pools with `require_lowercase` set are distinguished from those without a policy, which inherently lack this requirement.",
+      "title": "Cognito user pool password policy requires at least one lowercase letter",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "TTPs/Initial Access"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_password_policy_lowercase-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enforce a strong password policy with `require_lowercase: true`, adequate length, and mixed character types. Complement with **defense in depth**: enable **MFA**, apply rate limiting or lockout for failed attempts, and block common passwords. Review regularly to match business risk and user population.",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_password_policy_lowercase"
+      ]
+    },
+    "risk_details": "Absent a **lowercase requirement** reduces password complexity and the overall **keyspace**, making **brute-force** and credential stuffing more feasible. Successful guessing enables account takeover, exposing user data and tokens and permitting profile changes, harming **confidentiality** and **integrity**.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has a password policy with a minimum length of 14 characters.",
+    "metadata": {
+      "event_code": "cognito_user_pool_password_policy_minimum_length_14",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has a password policy with a minimum length of 14 characters.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-policies.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-06"
+        ],
+        "C5-2025": [
+          "PSS-07.01B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_1",
+          "ac_7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool has a password policy with a minimum length of 14 characters or more",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_password_policy_minimum_length_14"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon Cognito user pools** should have a **password policy** requiring a **minimum length** of `14`.\n\nThis evaluation detects pools without a policy or with `minimum_length` below `14`.",
+      "title": "Cognito user pool has a password policy with a minimum length of 14 characters or more",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "TTPs/Initial Access",
+        "TTPs/Credential Access"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_password_policy_minimum_length_14-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Adopt a strong **password policy** with `minimum_length`  `14`, favoring long passphrases.\n- Require mixed character types and block common passwords\n- Enforce password history where appropriate\n- Pair with **MFA** and adaptive risk controls for defense in depth",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_password_policy_minimum_length_14"
+      ]
+    },
+    "risk_details": "Low or missing password minimums enable weak credentials, increasing successful **brute force**, **password spraying**, and **credential stuffing** against sign-in endpoints.\n\nResulting **account takeover** threatens confidentiality (data exposure) and integrity/availability (unauthorized changes and abuse).",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has a password policy with a number requirement.",
+    "metadata": {
+      "event_code": "cognito_user_pool_password_policy_number",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has a password policy with a number requirement.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-policies.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cognito-userpool-passwordpolicy.html",
+        "https://support.icompaas.com/support/solutions/articles/62000233673-ensure-that-the-password-policy-for-your-user-pool-requires-a-number"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-06"
+        ],
+        "C5-2025": [
+          "PSS-07.01B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool password policy requires at least one number",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_password_policy_number"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "Amazon Cognito user pools are evaluated for a password policy that **requires at least one number**. The assessment checks whether the policy enforces a numeric character via `RequireNumbers` and also identifies pools with no password policy configured.",
+      "title": "Cognito user pool password policy requires at least one number",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "TTPs/Credential Access"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_password_policy_number-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enforce a strong password policy: require numbers (`RequireNumbers=true`), adequate length (e.g., `>=8`), and mixed case/symbols. Complement with **MFA**, login throttling/lockout, and password reuse limits for **defense in depth**. Apply **least privilege** to applications using tokens and monitor authentication activity.",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_password_policy_number"
+      ]
+    },
+    "risk_details": "Absent a numeric requirement-or any password policy-reduces password entropy, enabling **brute force** and **credential stuffing**. Successful account takeover grants valid tokens to protected APIs, risking data **confidentiality**, unauthorized actions affecting **integrity**, and resource abuse impacting **availability**.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has a password policy with a symbol requirement.",
+    "metadata": {
+      "event_code": "cognito_user_pool_password_policy_symbol",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has a password policy with a symbol requirement.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-policies.html",
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-06"
+        ],
+        "C5-2025": [
+          "PSS-07.01B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_1",
+          "ac_6",
+          "ac_7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool password policy requires at least one symbol",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_password_policy_symbol"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon Cognito user pool** password policy includes a **symbol requirement** for user passwords.\n\nAssesses the presence of a policy and whether `require_symbols` is configured.",
+      "title": "Cognito user pool password policy requires at least one symbol",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "TTPs/Credential Access"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_password_policy_symbol-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enforce a strong **password complexity** policy with `require_symbols=true`, adequate length, and mixed character sets. Combine with **MFA**, throttling or lockout, and credential hygiene to reduce takeover risk. Apply **defense in depth** and **least privilege** to limit blast radius if an account is compromised.",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_password_policy_symbol"
+      ]
+    },
+    "risk_details": "Absent a **symbol requirement**, passwords have lower entropy, increasing success of **brute force** and **credential stuffing**.\n\nCompromised accounts enable unauthorized token issuance, data access, and profile changes, impacting **confidentiality** and **integrity** across apps relying on the pool.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "User pool cfxv6-users has a password policy with an uppercase requirement.",
+    "metadata": {
+      "event_code": "cognito_user_pool_password_policy_uppercase",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User pool cfxv6-users has a password policy with an uppercase requirement.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "identity-access"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-policies.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-IAM-06"
+        ],
+        "C5-2025": [
+          "PSS-07.01B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.5.4",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.a"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_1",
+          "ac_7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "cognito",
+        "name": "Cognito user pool password policy requires at least one uppercase letter",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "cognito_user_pool_password_policy_uppercase"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "Amazon Cognito user pool password policy is evaluated for an uppercase character requirement (`require_uppercase`). The check also identifies user pools that have no password policy configured.",
+      "title": "Cognito user pool password policy requires at least one uppercase letter",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST CSF Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS",
+        "TTPs/Initial Access"
+      ],
+      "uid": "prowler-aws-cognito_user_pool_password_policy_uppercase-123456789012-us-east-1-us-east-1_9xDvcCpTm"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "us-east-1_9xDvcCpTm",
+            "arn": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm",
+            "name": "cfxv6-users",
+            "region": "us-east-1",
+            "advanced_security_mode": "OFF",
+            "deletion_protection": "ACTIVE",
+            "last_modified": "2026-11-28 22:07:38.086000+05:30",
+            "creation_date": "2026-11-28 22:03:34.970000+05:30",
+            "status": "Disabled",
+            "password_policy": {
+              "minimum_length": 14,
+              "require_lowercase": true,
+              "require_numbers": true,
+              "require_symbols": true,
+              "require_uppercase": true,
+              "temporary_password_validity_days": 7
+            },
+            "mfa_config": null,
+            "tags": {},
+            "account_recovery_settings": {
+              "RecoveryMechanisms": [
+                {
+                  "Priority": 1,
+                  "Name": "verified_email"
+                },
+                {
+                  "Priority": 2,
+                  "Name": "verified_phone_number"
+                }
+              ]
+            },
+            "user_pool_clients": {},
+            "risk_configuration": null,
+            "admin_create_user_config": {
+              "allow_admin_create_user_only": false
+            }
+          }
+        },
+        "group": {
+          "name": "cognito"
+        },
+        "labels": [],
+        "name": "us-east-1_9xDvcCpTm",
+        "type": "Other",
+        "uid": "arn:aws:cognito-idp:us-east-1:123456789012:userpool/us-east-1_9xDvcCpTm"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enforce a **strong password policy** requiring **uppercase characters**, sufficient `minimum_length`, and diverse character sets. Layer defenses: **MFA**, **rate limiting/lockout**, and **password reuse history**. *Where feasible*, prefer long passphrases and monitor authentication events to prevent account takeover.",
+      "references": [
+        "https://hub.prowler.com/check/cognito_user_pool_password_policy_uppercase"
+      ]
+    },
+    "risk_details": "Missing an **uppercase requirement** lowers password entropy, easing **password spraying**, **brute force**, and offline cracking. Account takeover risks user data (**confidentiality**), enables unauthorized changes (**integrity**), and may disrupt services through abuse or lockouts (**availability**).",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "DynamoDB table cfxv6-orders has deletion protection enabled.",
+    "metadata": {
+      "event_code": "dynamodb_table_deletion_protection_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "DynamoDB table cfxv6-orders has deletion protection enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "resilience"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/dynamodb-controls.html#dynamodb-6",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.Basics.html#WorkingWithTables.Basics.DeletionProtection"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Foundational-Security-Best-Practices": [
+          "DynamoDB.6",
+          "DynamoDB.7"
+        ],
+        "C5-2025": [
+          "AM-07.02B"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.2"
+        ],
+        "NIST-CSF-2.0": [
+          "ds_3",
+          "ds_4",
+          "pt_5"
+        ],
+        "SecNumCloud-3.2": [
+          "17.4"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "dynamodb",
+        "name": "DynamoDB table has deletion protection enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "dynamodb_table_deletion_protection_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**DynamoDB tables** have **deletion protection** enabled via the `deletion protection` setting, meaning delete operations require this setting to be disabled first",
+      "title": "DynamoDB table has deletion protection enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Effects/Data Destruction"
+      ],
+      "uid": "prowler-aws-dynamodb_table_deletion_protection_enabled-123456789012-us-east-1-cfxv6-orders"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv6-orders",
+            "name": "cfxv6-orders",
+            "billing_mode": "PAY_PER_REQUEST",
+            "encryption_type": null,
+            "kms_arn": null,
+            "pitr": true,
+            "policy": null,
+            "region": "us-east-1",
+            "tags": [],
+            "deletion_protection": true
+          }
+        },
+        "group": {
+          "name": "dynamodb"
+        },
+        "labels": [],
+        "name": "cfxv6-orders",
+        "type": "AwsDynamoDbTable",
+        "uid": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv6-orders"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **deletion protection** on critical tables.\n- Enforce **least privilege** to restrict who can modify this setting\n- Require change control to disable it before planned deletes\n- Combine with **PITR** and backups for defense in depth\n- Use automation to make this the default for new tables",
+      "references": [
+        "https://hub.prowler.com/check/dynamodb_table_deletion_protection_enabled"
+      ]
+    },
+    "risk_details": "Without **deletion protection**, tables can be removed by authorized actions or misconfigured automation, causing irrecoverable data loss and service outage. This impacts **integrity** and **availability**, and increases the blast radius of compromised credentials or mistaken runbooks.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "DynamoDB table cfxv6-orders has point-in-time recovery enabled.",
+    "metadata": {
+      "event_code": "dynamodb_tables_pitr_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "DynamoDB table cfxv6-orders has point-in-time recovery enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "resilience"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html"
+      ],
+      "notes": "Data Protection",
+      "compliance": {
+        "ASD-Essential-Eight-Nov 2023": [
+          "E8-8.1",
+          "E8-8.2"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "DynamoDB.2"
+        ],
+        "AWS-Well-Architected-Framework-Reliability-Pillar": [
+          "REL09-BP03"
+        ],
+        "CISA": [
+          "your-systems-3",
+          "your-data-4",
+          "booting-up-thing-to-do-first-1"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "cp-9",
+          "cp-10",
+          "sc-5"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "cp-9-b",
+          "cp-10",
+          "sc-5",
+          "si-12"
+        ],
+        "FFIEC": [
+          "d5-ir-pl-b-6"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.10-a"
+        ],
+        "GxP-EU-Annex-11": [
+          "5-data",
+          "7.1-data-storage-damage-protection",
+          "7.2-data-storage-backups",
+          "16-business-continuity",
+          "17-archiving",
+          "4.8-validation-data-transfer"
+        ],
+        "HIPAA": [
+          "164_308_a_1_ii_b",
+          "164_308_a_7_i",
+          "164_308_a_7_ii_a",
+          "164_308_a_7_ii_b",
+          "164_308_a_7_ii_c",
+          "164_312_a_2_ii"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "MITRE-ATTACK": [
+          "T1485",
+          "T1486"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_13_2"
+        ],
+        "NIST-800-53-Revision-4": [
+          "cp_9",
+          "cp_10",
+          "si_12"
+        ],
+        "NIST-800-53-Revision-5": [
+          "cp_1_2",
+          "cp_2_5",
+          "cp_6_2",
+          "cp_9_a",
+          "cp_9_b",
+          "cp_9_c",
+          "cp_10",
+          "cp_10_2",
+          "sc_5_2",
+          "si_13_5"
+        ],
+        "NIST-CSF-1.1": [
+          "ip_4",
+          "ip_9",
+          "rc_rp_1",
+          "rp_1"
+        ],
+        "PCI-3.2.1": [
+          "3.1",
+          "3.1.c"
+        ],
+        "PCI-4.0": [
+          "10.3.3.10",
+          "10.5.1.6",
+          "3.2.1.5",
+          "3.3.1.1.5",
+          "3.3.1.3.5",
+          "3.3.2.5",
+          "3.3.3.5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_12"
+        ],
+        "SecNumCloud-3.2": [
+          "12.5"
+        ],
+        "SOC2": [
+          "cc_7_4",
+          "cc_a_1_1"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "dynamodb",
+        "name": "DynamoDB table has point-in-time recovery (PITR) enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "dynamodb_tables_pitr_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**DynamoDB tables** have **Point-in-Time Recovery** (`PITR`) enabled",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Impact"
+          },
+          "technique": {
+            "name": "Data Destruction",
+            "src_url": "https://attack.mitre.org/techniques/T1485/",
+            "uid": "T1485"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Impact"
+          },
+          "technique": {
+            "name": "Data Encrypted for Impact",
+            "src_url": "https://attack.mitre.org/techniques/T1486/",
+            "uid": "T1486"
+          }
+        }
+      ],
+      "title": "DynamoDB table has point-in-time recovery (PITR) enabled",
+      "types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Effects/Data Destruction"
+      ],
+      "uid": "prowler-aws-dynamodb_tables_pitr_enabled-123456789012-us-east-1-cfxv6-orders"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv6-orders",
+            "name": "cfxv6-orders",
+            "billing_mode": "PAY_PER_REQUEST",
+            "encryption_type": null,
+            "kms_arn": null,
+            "pitr": true,
+            "policy": null,
+            "region": "us-east-1",
+            "tags": [],
+            "deletion_protection": true
+          }
+        },
+        "group": {
+          "name": "dynamodb"
+        },
+        "labels": [],
+        "name": "cfxv6-orders",
+        "type": "AwsDynamoDbTable",
+        "uid": "arn:aws:dynamodb:us-east-1:123456789012:table/cfxv6-orders"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **PITR** on critical tables and set a recovery window aligned to your RPO (1-35 days). Enforce **least privilege** on who can modify backup settings. Regularly test restores and monitor backup status. Embed PITR in IaC and change control for consistency, and apply **defense in depth** with on-demand backups for key milestones.",
+      "references": [
+        "https://hub.prowler.com/check/dynamodb_tables_pitr_enabled"
+      ]
+    },
+    "risk_details": "Without **PITR**, unintended or malicious writes/deletes cannot be precisely rolled back, leading to permanent data loss and corrupted state. Failures from buggy deployments, compromised credentials, or faulty batch jobs reduce data **integrity** and **availability**, and prolong incident recovery and forensic analysis.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "AMI Block Public Access is enabled in us-east-1.",
+    "metadata": {
+      "event_code": "ec2_ami_account_block_public_access",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "AMI Block Public Access is enabled in us-east-1.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-intro.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/image-block-public-access.html"
+      ],
+      "notes": "",
+      "compliance": {},
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "ec2",
+        "name": "AMI block public access is enabled at the account level",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "ec2_ami_account_block_public_access"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "AMI block public access configuration is assessed to see whether public sharing of AMIs is blocked in the account and Region. When enabled (`block-new-sharing`), no AMI in the Region can be made public regardless of individual image permissions.",
+      "title": "AMI block public access is enabled at the account level",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Effects/Data Exposure"
+      ],
+      "uid": "prowler-aws-ec2_ami_account_block_public_access-123456789012-us-east-1-123456789012"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "status": "block-new-sharing",
+            "region": "us-east-1"
+          }
+        },
+        "group": {
+          "name": "ec2"
+        },
+        "labels": [],
+        "name": "123456789012",
+        "type": "Other",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:account"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable AMI block public access (`block-new-sharing`) in every active Region. Apply guardrails (SCPs) to prevent it from being disabled, and review any AMIs that are currently shared publicly.",
+      "references": [
+        "https://hub.prowler.com/check/ec2_ami_account_block_public_access"
+      ]
+    },
+    "risk_details": "Without blocking public access, AMIs could be accidentally or maliciously shared publicly, exposing baked-in secrets, source code, and infrastructure details to unauthorized actors.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "ECR repository cfxv6-app has scan on push enabled.",
+    "metadata": {
+      "event_code": "ecr_repositories_scan_images_on_push_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "ECR repository cfxv6-app has scan on push enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "container-security"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/ECR/scan-on-push.html",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-basic-enabling.html",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Account-Security-Onboarding": [
+          "Scan images for vulnerability on upload to ECR"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "ECR.1"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC01-BP06",
+          "SEC06-BP02",
+          "SEC11-BP02"
+        ],
+        "C5-2025": [
+          "PSS-11.01B",
+          "PSS-11.01AC"
+        ],
+        "PCI-4.0": [
+          "11.3.1.2.1",
+          "11.3.1.3.3",
+          "11.3.1.3"
+        ],
+        "SecNumCloud-3.2": [
+          "12.11",
+          "14.6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "ecr",
+        "name": "[DEPRECATED] ECR repository has image scanning on push enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "ecr_repositories_scan_images_on_push_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "[DEPRECATED]\n**Amazon ECR repositories** are evaluated for **image scanning on push**; when configured, new image uploads automatically trigger a vulnerability scan (`scan_on_push`).",
+      "title": "[DEPRECATED] ECR repository has image scanning on push enabled",
+      "types": [
+        "Software and Configuration Checks/Vulnerabilities/CVE",
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-ecr_repositories_scan_images_on_push_enabled-123456789012-us-east-1-cfxv6-app"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "cfxv6-app",
+            "arn": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv6-app",
+            "region": "us-east-1",
+            "scan_on_push": true,
+            "immutability": "IMMUTABLE",
+            "policy": {},
+            "images_details": [],
+            "lifecycle_policy": null,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "ecr"
+        },
+        "labels": [],
+        "name": "cfxv6-app",
+        "type": "AwsEcrRepository",
+        "uid": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv6-app"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **image scanning on push** (`scan_on_push`) for all repositories and use findings as promotion gates. Prefer **continuous/enhanced scanning** for defense in depth, set severity thresholds, and block or quarantine noncompliant images. Integrate results with CI/CD and adopt **shift-left** vulnerability management.",
+      "references": [
+        "https://hub.prowler.com/check/ecr_repositories_scan_images_on_push_enabled"
+      ]
+    },
+    "risk_details": "Without **scan on push**, images with known CVEs can enter registries and reach runtime unnoticed, undermining **integrity** and **confidentiality** through exploitable packages. Attackers may achieve code execution and lateral movement. Delayed detection increases operational risk and extends remediation timelines.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Repository cfxv6-app has immutability configured.",
+    "metadata": {
+      "event_code": "ecr_repositories_tag_immutability",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Repository cfxv6-app has immutability configured.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "container-security"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/ecr-private-tag-immutability-enabled.html",
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/ecr-controls.html#ecr-2",
+        "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Foundational-Security-Best-Practices": [
+          "ECR.2"
+        ],
+        "C5-2025": [
+          "AM-09.01B",
+          "OPS-26.03B"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "ecr",
+        "name": "ECR repository has image tag immutability enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "ecr_repositories_tag_immutability"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "Amazon ECR repositories are assessed for **image tag immutability**. Repositories permitting tag updates (`MUTABLE`) are identified; those enforcing immutable tags (such as `IMMUTABLE`) are recognized.",
+      "title": "ECR repository has image tag immutability enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-ecr_repositories_tag_immutability-123456789012-us-east-1-cfxv6-app"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "cfxv6-app",
+            "arn": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv6-app",
+            "region": "us-east-1",
+            "scan_on_push": true,
+            "immutability": "IMMUTABLE",
+            "policy": {},
+            "images_details": [],
+            "lifecycle_policy": null,
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "ecr"
+        },
+        "labels": [],
+        "name": "cfxv6-app",
+        "type": "AwsEcrRepository",
+        "uid": "arn:aws:ecr:us-east-1:123456789012:repository/cfxv6-app"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **tag immutability** so tags map to a single artifact. Use **versioned tags** per build, block retagging in CI/CD, and apply **least privilege** for push actions. Layer **image signing** and admission controls to run only trusted images. *If exceptions are needed, keep them narrow and monitored.*",
+      "references": [
+        "https://hub.prowler.com/check/ecr_repositories_tag_immutability"
+      ]
+    },
+    "risk_details": "Mutable tags allow replacing the image behind a trusted tag, undermining release **integrity**. This enables supply-chain injection, unintended rollouts, and backdoored deployments, harming **availability**. Malicious images can exfiltrate data, impacting **confidentiality**.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "KMS CMK d5750f0a-ae17-4f61-a943-e093edc0e065 has automatic rotation enabled.",
+    "metadata": {
+      "event_code": "kms_cmk_rotation_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "KMS CMK d5750f0a-ae17-4f61-a943-e093edc0e065 has automatic rotation enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+        "https://aws.amazon.com/blogs/security/how-to-get-ready-for-certificate-transparency/"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-07"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "KMS.4"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC02-BP05"
+        ],
+        "C5-2025": [
+          "OIS-08.02B",
+          "CRY-05.02B",
+          "CRY-06.01B",
+          "CRY-07.01B",
+          "CRY-09.02B",
+          "CRY-19.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN11.AR02",
+          "CCC.Core.CN11.AR05",
+          "CCC.Core.CN11.AR06",
+          "CCC.KeyMgmt.CN03.AR01"
+        ],
+        "CIS-1.4": [
+          "3.8"
+        ],
+        "CIS-1.5": [
+          "3.8"
+        ],
+        "CIS-2.0": [
+          "3.8"
+        ],
+        "CIS-3.0": [
+          "3.6"
+        ],
+        "CIS-4.0.1": [
+          "3.6"
+        ],
+        "CIS-5.0": [
+          "3.6"
+        ],
+        "CIS-6.0": [
+          "4.6"
+        ],
+        "CIS-7.0": [
+          "4.6"
+        ],
+        "CISA": [
+          "your-systems-3"
+        ],
+        "ENS-RD2022": [
+          "op.exp.10.aws.cmk.3"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "sc-12"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "sc-12"
+        ],
+        "GDPR": [
+          "article_25",
+          "article_30"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.30"
+        ],
+        "HIPAA": [
+          "164_312_a_2_iv"
+        ],
+        "ISO27001-2022": [
+          "A.8.5",
+          "A.8.11",
+          "A.8.24"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.2",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.2",
+          "2.10.1",
+          "2.10.2"
+        ],
+        "NIS2": [
+          "11.6.2.c"
+        ],
+        "NIST-800-53-Revision-4": [
+          "sc_12"
+        ],
+        "NIST-800-53-Revision-5": [
+          "cm_6_a",
+          "cm_9_b",
+          "sa_9_6",
+          "sc_12",
+          "sc_12_2",
+          "sc_12_6"
+        ],
+        "PCI-4.0": [
+          "3.7.4.5",
+          "3.7.5.2"
+        ],
+        "ProwlerThreatScore-1.0": [
+          "3.2.1"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "10.5"
+        ],
+        "SOC2": [
+          "pi_1_5"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "kms",
+        "name": "KMS customer-managed symmetric CMK has automatic rotation enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "kms_cmk_rotation_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Customer-managed KMS symmetric keys** in the `Enabled` state are evaluated to confirm `automatic rotation` of key material is configured",
+      "title": "KMS customer-managed symmetric CMK has automatic rotation enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark"
+      ],
+      "uid": "prowler-aws-kms_cmk_rotation_enabled-123456789012-us-east-1-d5750f0a-ae17-4f61-a943-e093edc0e065"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "d5750f0a-ae17-4f61-a943-e093edc0e065",
+            "arn": "arn:aws:kms:us-east-1:123456789012:key/d5750f0a-ae17-4f61-a943-e093edc0e065",
+            "state": "Enabled",
+            "origin": "AWS_KMS",
+            "manager": "CUSTOMER",
+            "rotation_enabled": true,
+            "policy": {
+              "Version": "2012-10-17",
+              "Id": "key-default-1",
+              "Statement": [
+                {
+                  "Sid": "Enable IAM User Permissions",
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "arn:aws:iam::123456789012:root"
+                  },
+                  "Action": "kms:*",
+                  "Resource": "*"
+                }
+              ]
+            },
+            "policy_fetch_error": null,
+            "spec": "SYMMETRIC_DEFAULT",
+            "region": "us-east-1",
+            "multi_region": false,
+            "description": "cfxv6 scratch key",
+            "aliases": [],
+            "tags": []
+          }
+        },
+        "group": {
+          "name": "kms"
+        },
+        "labels": [],
+        "name": "d5750f0a-ae17-4f61-a943-e093edc0e065",
+        "type": "AwsKmsKey",
+        "uid": "arn:aws:kms:us-east-1:123456789012:key/d5750f0a-ae17-4f61-a943-e093edc0e065"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **automatic rotation** on customer-managed symmetric KMS keys and choose a rotation period that meets policy. Enforce **least privilege** and **separation of duties** for key administration versus usage. Monitor key lifecycle events and use on-demand rotation when compromise is suspected.",
+      "references": [
+        "https://hub.prowler.com/check/kms_cmk_rotation_enabled"
+      ]
+    },
+    "risk_details": "Without **automatic rotation**, long-lived key material increases confidentiality and integrity risk. If a KMS key is exposed, attackers can unwrap data keys and decrypt stored data until the key changes. It also reduces crypto agility and may conflict with mandated rotation policies.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "Block Public Access is configured for the S3 Bucket cfxv6-assets-7k2q9.",
+    "metadata": {
+      "event_code": "s3_bucket_level_public_access_block",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Block Public Access is configured for the S3 Bucket cfxv6-assets-7k2q9.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/S3/bucket-public-access-block.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-Account-Security-Onboarding": [
+          "S3 Block Public Access"
+        ],
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-DATA-04"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "S3.8"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "S3-001"
+        ],
+        "C5-2025": [
+          "PS-03.02B",
+          "IAM-10.01B",
+          "COS-02.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Logging.CN05.AR01"
+        ],
+        "CIS-1.4": [
+          "2.1.5"
+        ],
+        "CIS-1.5": [
+          "2.1.5"
+        ],
+        "CIS-2.0": [
+          "2.1.4"
+        ],
+        "CIS-3.0": [
+          "2.1.4"
+        ],
+        "CIS-4.0.1": [
+          "2.1.4"
+        ],
+        "CIS-5.0": [
+          "2.1.4"
+        ],
+        "CIS-6.0": [
+          "3.1.4"
+        ],
+        "CIS-7.0": [
+          "3.1.4"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.6.2",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.6.2",
+          "2.10.2"
+        ],
+        "MITRE-ATTACK": [
+          "T1530"
+        ],
+        "NIST-CSF-2.0": [
+          "ac_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "s3",
+        "name": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "s3_bucket_level_public_access_block"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon S3 buckets** are evaluated for **Block Public Access** settings, ensuring `ignore_public_acls` and `restrict_public_buckets` are enabled at the bucket or account scope.\n\n*Account-wide protections, when present, are treated as effective for the bucket.*",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Collection"
+          },
+          "technique": {
+            "name": "Data from Cloud Storage",
+            "src_url": "https://attack.mitre.org/techniques/T1530/",
+            "uid": "T1530"
+          }
+        }
+      ],
+      "title": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark",
+        "Effects/Data Exposure"
+      ],
+      "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-us-east-1-cfxv6-assets-7k2q9"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:s3:::cfxv6-assets-7k2q9",
+            "name": "cfxv6-assets-7k2q9",
+            "owner_id": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+            "owner": null,
+            "versioning": true,
+            "logging": false,
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            },
+            "acl_grantees": [
+              {
+                "display_name": null,
+                "ID": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+                "type": "CanonicalUser",
+                "URI": null,
+                "permission": "FULL_CONTROL"
+              }
+            ],
+            "policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "NimbusDenyInsecureTransport",
+                  "Effect": "Deny",
+                  "Principal": "*",
+                  "Action": "s3:*",
+                  "Resource": [
+                    "arn:aws:s3:::cfxv6-assets-7k2q9",
+                    "arn:aws:s3:::cfxv6-assets-7k2q9/*"
+                  ],
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "false"
+                    }
+                  }
+                }
+              ]
+            },
+            "encryption": "AES256",
+            "region": "us-east-1",
+            "logging_target_bucket": null,
+            "ownership": "BucketOwnerEnforced",
+            "object_lock": false,
+            "mfa_delete": false,
+            "tags": [],
+            "lifecycle": [],
+            "replication_rules": [],
+            "versioning_retrieved": true,
+            "replication_retrieved": true,
+            "notification_config": {},
+            "object_sampling": null
+          }
+        },
+        "group": {
+          "name": "s3"
+        },
+        "labels": [],
+        "name": "cfxv6-assets-7k2q9",
+        "type": "AwsS3Bucket",
+        "uid": "arn:aws:s3:::cfxv6-assets-7k2q9"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **Block Public Access** at account and bucket levels with `block_public_acls`, `ignore_public_acls`, `block_public_policy`, and `restrict_public_buckets` set to `true`. Apply **least privilege** and **defense in depth**. *If public access is required*, narrowly scope policies to fixed principals and conditions.",
+      "references": [
+        "https://hub.prowler.com/check/s3_bucket_level_public_access_block"
+      ]
+    },
+    "risk_details": "Absent **S3 Block Public Access**, public ACLs or broad policies can grant Internet or cross-account access.\n- Data disclosure (confidentiality)\n- Object overwrite or uploads (integrity)\n- Deletion or outages from misuse (availability)",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "S3 Bucket cfxv6-assets-7k2q9 has versioning enabled.",
+    "metadata": {
+      "event_code": "s3_bucket_object_versioning",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "S3 Bucket cfxv6-assets-7k2q9 has versioning enabled.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "resilience"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/dev-retired/Versioning.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "ASD-Essential-Eight-Nov 2023": [
+          "E8-8.2"
+        ],
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-DATA-04"
+        ],
+        "AWS-Audit-Manager-Control-Tower-Guardrails": [
+          "5.1.1"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "S3.14"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC08-BP04"
+        ],
+        "C5-2025": [
+          "OPS-13.01AC",
+          "OPS-33.02B",
+          "DEV-07.01B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.ObjStor.CN03.AR01",
+          "CCC.ObjStor.CN05.AR01",
+          "CCC.ObjStor.CN05.AR02",
+          "CCC.ObjStor.CN05.AR03",
+          "CCC.ObjStor.CN05.AR04"
+        ],
+        "CISA": [
+          "your-systems-3",
+          "your-data-4",
+          "booting-up-thing-to-do-first-1"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "au-9",
+          "cp-9",
+          "cp-10",
+          "sc-5"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "au-9-2",
+          "cp-9-b",
+          "cp-10",
+          "sc-5",
+          "si-12"
+        ],
+        "FFIEC": [
+          "d5-ir-pl-b-6"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.10-a",
+          "11.10-c"
+        ],
+        "GxP-EU-Annex-11": [
+          "5-data",
+          "7.1-data-storage-damage-protection",
+          "7.2-data-storage-backups",
+          "16-business-continuity",
+          "17-archiving",
+          "4.8-validation-data-transfer"
+        ],
+        "HIPAA": [
+          "164_308_a_1_ii_b",
+          "164_308_a_7_i",
+          "164_308_a_7_ii_a",
+          "164_308_a_7_ii_b",
+          "164_308_a_7_ii_c",
+          "164_312_a_2_ii",
+          "164_312_c_1",
+          "164_312_c_2"
+        ],
+        "ISO27001-2022": [
+          "A.8.3",
+          "A.8.10"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.9.3",
+          "2.12.1"
+        ],
+        "MITRE-ATTACK": [
+          "T1485",
+          "T1486"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_3_8"
+        ],
+        "NIST-800-53-Revision-4": [
+          "cp_10",
+          "si_12"
+        ],
+        "NIST-800-53-Revision-5": [
+          "au_9_2",
+          "cp_1_2",
+          "cp_2_5",
+          "cp_6_a",
+          "cp_6_1",
+          "cp_6_2",
+          "cp_9_a",
+          "cp_9_b",
+          "cp_9_c",
+          "cp_10",
+          "cp_10_2",
+          "pm_11_b",
+          "pm_17_b",
+          "sc_5_2",
+          "sc_16_1",
+          "si_1_a_2",
+          "si_13_5"
+        ],
+        "NIST-CSF-1.1": [
+          "be_5",
+          "ds_4",
+          "ip_4",
+          "ip_9",
+          "pt_5",
+          "rc_rp_1",
+          "rp_1"
+        ],
+        "PCI-3.2.1": [
+          "3.1",
+          "3.1.c",
+          "10.5",
+          "10.5.2",
+          "10.5.3",
+          "10.5.5"
+        ],
+        "PCI-4.0": [
+          "10.3.4.9"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_12"
+        ],
+        "SecNumCloud-3.2": [
+          "12.5",
+          "17.6"
+        ],
+        "SOC2": [
+          "cc_7_4",
+          "cc_a_1_1",
+          "cc_c_1_2",
+          "pi_1_5"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "s3",
+        "name": "S3 bucket has object versioning enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "s3_bucket_object_versioning"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon S3 buckets** are evaluated for **object versioning** being `Enabled`, which maintains multiple versions of the same object key for historical state retention",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Impact"
+          },
+          "technique": {
+            "name": "Data Destruction",
+            "src_url": "https://attack.mitre.org/techniques/T1485/",
+            "uid": "T1485"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Impact"
+          },
+          "technique": {
+            "name": "Data Encrypted for Impact",
+            "src_url": "https://attack.mitre.org/techniques/T1486/",
+            "uid": "T1486"
+          }
+        }
+      ],
+      "title": "S3 bucket has object versioning enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark",
+        "Effects/Data Destruction"
+      ],
+      "uid": "prowler-aws-s3_bucket_object_versioning-123456789012-us-east-1-cfxv6-assets-7k2q9"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:s3:::cfxv6-assets-7k2q9",
+            "name": "cfxv6-assets-7k2q9",
+            "owner_id": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+            "owner": null,
+            "versioning": true,
+            "logging": false,
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            },
+            "acl_grantees": [
+              {
+                "display_name": null,
+                "ID": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+                "type": "CanonicalUser",
+                "URI": null,
+                "permission": "FULL_CONTROL"
+              }
+            ],
+            "policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "NimbusDenyInsecureTransport",
+                  "Effect": "Deny",
+                  "Principal": "*",
+                  "Action": "s3:*",
+                  "Resource": [
+                    "arn:aws:s3:::cfxv6-assets-7k2q9",
+                    "arn:aws:s3:::cfxv6-assets-7k2q9/*"
+                  ],
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "false"
+                    }
+                  }
+                }
+              ]
+            },
+            "encryption": "AES256",
+            "region": "us-east-1",
+            "logging_target_bucket": null,
+            "ownership": "BucketOwnerEnforced",
+            "object_lock": false,
+            "mfa_delete": false,
+            "tags": [],
+            "lifecycle": [],
+            "replication_rules": [],
+            "versioning_retrieved": true,
+            "replication_retrieved": true,
+            "notification_config": {},
+            "object_sampling": null
+          }
+        },
+        "group": {
+          "name": "s3"
+        },
+        "labels": [],
+        "name": "cfxv6-assets-7k2q9",
+        "type": "AwsS3Bucket",
+        "uid": "arn:aws:s3:::cfxv6-assets-7k2q9"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **S3 versioning** for buckets holding important or shared data.\n- Enforce **least privilege** to limit delete/overwrite\n- Use **Object Lock** and/or **MFA Delete** for stronger protection\n- Apply **lifecycle rules** to manage noncurrent versions and costs\n- Layer with backups/replication for **defense in depth**",
+      "references": [
+        "https://hub.prowler.com/check/s3_bucket_object_versioning"
+      ]
+    },
+    "risk_details": "Without **versioning**, deletions and overwrites remove the only copy, undermining **availability** and **integrity**.\n- Compromised identities or buggy apps can mass-delete/corrupt data\n- No historical versions means limited rollback and irrecoverable loss",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "S3 Bucket cfxv6-assets-7k2q9 has a bucket policy to deny requests over insecure transport.",
+    "metadata": {
+      "event_code": "s3_bucket_secure_transport_policy",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "S3 Bucket cfxv6-assets-7k2q9 has a bucket policy to deny requests over insecure transport.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/S3/secure-transport.html",
+        "https://aws.amazon.com/premiumsupport/knowledge-center/s3-bucket-policy-for-config-rule/"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-06",
+          "AISF-DATA-04"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "S3.5"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "S3-001"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC09-BP02"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN01.AR01",
+          "CCC.Core.CN01.AR03"
+        ],
+        "CIS-1.4": [
+          "2.1.2"
+        ],
+        "CIS-1.5": [
+          "2.1.2"
+        ],
+        "CIS-2.0": [
+          "2.1.1"
+        ],
+        "CIS-3.0": [
+          "2.1.1"
+        ],
+        "CIS-4.0.1": [
+          "2.1.1"
+        ],
+        "CIS-5.0": [
+          "2.1.1"
+        ],
+        "CIS-6.0": [
+          "3.1.1"
+        ],
+        "CIS-7.0": [
+          "3.1.1"
+        ],
+        "CISA": [
+          "your-systems-3",
+          "your-data-2"
+        ],
+        "ENS-RD2022": [
+          "mp.com.1.aws.s3.1",
+          "mp.com.3.aws.s3.1"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "ac-17",
+          "sc-7"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "ac-17-2",
+          "sc-7",
+          "sc-8-1",
+          "sc-8",
+          "sc-23"
+        ],
+        "FFIEC": [
+          "d3-pc-am-b-12",
+          "d3-pc-am-b-13",
+          "d3-pc-am-b-15"
+        ],
+        "GDPR": [
+          "article_32"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.10-c",
+          "11.30"
+        ],
+        "HIPAA": [
+          "164_308_a_1_ii_b",
+          "164_312_a_2_iv",
+          "164_312_c_1",
+          "164_312_c_2",
+          "164_312_e_1",
+          "164_312_e_2_i",
+          "164_312_e_2_ii"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "MITRE-ATTACK": [
+          "T1040"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_1_13",
+          "3_5_10",
+          "3_13_1",
+          "3_13_5",
+          "3_13_8",
+          "3_13_11",
+          "3_13_16"
+        ],
+        "NIST-800-53-Revision-4": [
+          "ac_17_2",
+          "sc_7",
+          "sc_8_1",
+          "sc_8"
+        ],
+        "NIST-800-53-Revision-5": [
+          "ac_4",
+          "ac_4_22",
+          "ac_17_2",
+          "ac_24_1",
+          "au_9_3",
+          "ca_9_b",
+          "cm_6_a",
+          "cm_9_b",
+          "ia_5_1_c",
+          "pm_11_b",
+          "pm_17_b",
+          "sc_7_4_b",
+          "sc_7_4_g",
+          "sc_7_5",
+          "sc_8",
+          "sc_8_1",
+          "sc_8_2",
+          "sc_8_3",
+          "sc_8_4",
+          "sc_8_5",
+          "sc_13_a",
+          "sc_16_1",
+          "sc_23",
+          "si_1_a_2"
+        ],
+        "NIST-CSF-1.1": [
+          "ds_2"
+        ],
+        "NIST-CSF-2.0": [
+          "ds_2",
+          "pt_4"
+        ],
+        "PCI-3.2.1": [
+          "4.1",
+          "4.1.a",
+          "4.1.g",
+          "8.2",
+          "8.2.1",
+          "8.2.1.a"
+        ],
+        "PCI-4.0": [
+          "1.2.5.15",
+          "2.2.5.15",
+          "2.2.7.19",
+          "4.2.1.1.27",
+          "4.2.1.19",
+          "8.3.2.49"
+        ],
+        "ProwlerThreatScore-1.0": [
+          "4.1.1"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "10.2"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "s3",
+        "name": "S3 bucket policy denies requests over insecure transport",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "s3_bucket_secure_transport_policy"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon S3 buckets** are evaluated for a bucket policy that enforces **secure transport** by denying requests when `aws:SecureTransport` is `false`.\n\nBuckets without this explicit denial, or without a policy, are treated as allowing access over insecure transport.",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Credential Access"
+          },
+          "technique": {
+            "name": "Network Sniffing",
+            "src_url": "https://attack.mitre.org/techniques/T1040/",
+            "uid": "T1040"
+          }
+        },
+        {
+          "tactic": {
+            "name": "Discovery"
+          },
+          "technique": {
+            "name": "Network Sniffing",
+            "src_url": "https://attack.mitre.org/techniques/T1040/",
+            "uid": "T1040"
+          }
+        }
+      ],
+      "title": "S3 bucket policy denies requests over insecure transport",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/CIS AWS Foundations Benchmark"
+      ],
+      "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-cfxv6-assets-7k2q9"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:s3:::cfxv6-assets-7k2q9",
+            "name": "cfxv6-assets-7k2q9",
+            "owner_id": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+            "owner": null,
+            "versioning": true,
+            "logging": false,
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            },
+            "acl_grantees": [
+              {
+                "display_name": null,
+                "ID": "28f91d99807ecc428bcf680b6dc831cd6114d4b64d236a1907177ea02ef01131",
+                "type": "CanonicalUser",
+                "URI": null,
+                "permission": "FULL_CONTROL"
+              }
+            ],
+            "policy": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "NimbusDenyInsecureTransport",
+                  "Effect": "Deny",
+                  "Principal": "*",
+                  "Action": "s3:*",
+                  "Resource": [
+                    "arn:aws:s3:::cfxv6-assets-7k2q9",
+                    "arn:aws:s3:::cfxv6-assets-7k2q9/*"
+                  ],
+                  "Condition": {
+                    "Bool": {
+                      "aws:SecureTransport": "false"
+                    }
+                  }
+                }
+              ]
+            },
+            "encryption": "AES256",
+            "region": "us-east-1",
+            "logging_target_bucket": null,
+            "ownership": "BucketOwnerEnforced",
+            "object_lock": false,
+            "mfa_delete": false,
+            "tags": [],
+            "lifecycle": [],
+            "replication_rules": [],
+            "versioning_retrieved": true,
+            "replication_retrieved": true,
+            "notification_config": {},
+            "object_sampling": null
+          }
+        },
+        "group": {
+          "name": "s3"
+        },
+        "labels": [],
+        "name": "cfxv6-assets-7k2q9",
+        "type": "AwsS3Bucket",
+        "uid": "arn:aws:s3:::cfxv6-assets-7k2q9"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enforce **HTTPS-only** access with a bucket policy that denies requests when `aws:SecureTransport=false`.\n\nPrefer **private access** (VPC endpoints or CloudFront with TLS), avoid S3 website endpoints, apply **least privilege**, use short-lived HTTPS **pre-signed URLs**, and monitor logs for insecure access attempts.",
+      "references": [
+        "https://hub.prowler.com/check/s3_bucket_secure_transport_policy"
+      ]
+    },
+    "risk_details": "HTTP access exposes object data and auth details to **eavesdropping** and **man-in-the-middle** attacks. Captured **pre-signed URLs** can be replayed to exfiltrate data. Traffic can be intercepted or altered, undermining **confidentiality** and **integrity** of S3 content.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "SNS topic cfxv6-alerts is encrypted.",
+    "metadata": {
+      "event_code": "sns_topics_kms_encryption_at_rest_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "SNS topic cfxv6-alerts is encrypted.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/SNS/topic-encrypted-with-kms-customer-master-keys.html",
+        "https://docs.aws.amazon.com/sns/latest/dg/sns-server-side-encryption.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-05"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "SNS.1"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "SDAT-002"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC08-BP04"
+        ],
+        "C5-2025": [
+          "OIS-08.02B",
+          "OPS-31.01B",
+          "IAM-07.03B",
+          "CRY-01.02AC",
+          "CRY-05.01B",
+          "CRY-05.02B",
+          "CRY-05.01AC",
+          "PSS-10.01B",
+          "PSS-12.02B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN02.AR01",
+          "CCC.Message.CN01.AR01"
+        ],
+        "CISA": [
+          "your-systems-3",
+          "your-data-1",
+          "your-data-2"
+        ],
+        "FedRAMP-Low-Revision-4": [
+          "sc-13"
+        ],
+        "FedRamp-Moderate-Revision-4": [
+          "sc-13",
+          "sc-28"
+        ],
+        "GDPR": [
+          "article_32"
+        ],
+        "GxP-21-CFR-Part-11": [
+          "11.30"
+        ],
+        "GxP-EU-Annex-11": [
+          "7.1-data-storage-damage-protection"
+        ],
+        "HIPAA": [
+          "164_308_a_1_ii_b",
+          "164_308_a_4_ii_a",
+          "164_312_a_2_iv",
+          "164_312_e_2_ii"
+        ],
+        "ISO27001-2022": [
+          "A.8.3",
+          "A.8.11",
+          "A.8.24"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.2",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.2",
+          "2.10.2"
+        ],
+        "MITRE-ATTACK": [
+          "T1530"
+        ],
+        "NIST-800-171-Revision-2": [
+          "3_13_11",
+          "3_13_16"
+        ],
+        "NIST-800-53-Revision-4": [
+          "sc_28"
+        ],
+        "NIST-800-53-Revision-5": [
+          "au_9_3",
+          "cp_9_d",
+          "sc_8_3",
+          "sc_8_4",
+          "sc_13_a",
+          "sc_28_1"
+        ],
+        "NIST-CSF-1.1": [
+          "ds_1"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "PCI-3.2.1": [
+          "3.4",
+          "3.4.1",
+          "3.4.1.a",
+          "3.4.1.c",
+          "3.4.a",
+          "3.4.b",
+          "8.2",
+          "8.2.1",
+          "8.2.1.a"
+        ],
+        "PCI-4.0": [
+          "3.5.1.35",
+          "8.3.2.54"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "10.1"
+        ],
+        "SOC2": [
+          "pi_1_4"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "sns",
+        "name": "SNS topic is encrypted at rest with KMS",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "sns_topics_kms_encryption_at_rest_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon SNS topics** are assessed for **server-side encryption** with **AWS KMS**. Topics lacking a configured KMS key (e.g., missing `kms_master_key_id`) are identified as unencrypted at rest.",
+      "attacks": [
+        {
+          "tactic": {
+            "name": "Collection"
+          },
+          "technique": {
+            "name": "Data from Cloud Storage",
+            "src_url": "https://attack.mitre.org/techniques/T1530/",
+            "uid": "T1530"
+          }
+        }
+      ],
+      "title": "SNS topic is encrypted at rest with KMS",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST 800-53 Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/NIST CSF Controls (USA)",
+        "Software and Configuration Checks/Industry and Regulatory Standards/PCI-DSS",
+        "Software and Configuration Checks/Industry and Regulatory Standards/ISO 27001 Controls"
+      ],
+      "uid": "prowler-aws-sns_topics_kms_encryption_at_rest_enabled-123456789012-us-east-1-cfxv6-alerts"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "name": "cfxv6-alerts",
+            "arn": "arn:aws:sns:us-east-1:123456789012:cfxv6-alerts",
+            "region": "us-east-1",
+            "policy": {
+              "Version": "2008-10-17",
+              "Id": "__default_policy_ID",
+              "Statement": [
+                {
+                  "Sid": "__default_statement_ID",
+                  "Effect": "Allow",
+                  "Principal": {
+                    "AWS": "*"
+                  },
+                  "Action": [
+                    "SNS:GetTopicAttributes",
+                    "SNS:SetTopicAttributes",
+                    "SNS:AddPermission",
+                    "SNS:RemovePermission",
+                    "SNS:DeleteTopic",
+                    "SNS:Subscribe",
+                    "SNS:ListSubscriptionsByTopic",
+                    "SNS:Publish"
+                  ],
+                  "Resource": "arn:aws:sns:us-east-1:123456789012:cfxv6-alerts",
+                  "Condition": {
+                    "StringEquals": {
+                      "AWS:SourceOwner": "123456789012"
+                    }
+                  }
+                }
+              ]
+            },
+            "kms_master_key_id": "alias/aws/sns",
+            "tags": [],
+            "subscriptions": []
+          }
+        },
+        "group": {
+          "name": "sns"
+        },
+        "labels": [],
+        "name": "cfxv6-alerts",
+        "type": "AwsSnsTopic",
+        "uid": "arn:aws:sns:us-east-1:123456789012:cfxv6-alerts"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **server-side encryption** on all SNS topics with **AWS KMS**; prefer **customer-managed keys** for control.\n\nApply **least privilege** on key use, enforce rotation, and monitor key/access logs. Minimize sensitive data in messages and use end-to-end encryption *where feasible* to add defense in depth.",
+      "references": [
+        "https://hub.prowler.com/check/sns_topics_kms_encryption_at_rest_enabled"
+      ]
+    },
+    "risk_details": "Without KMS-backed SSE, SNS stores message bodies unencrypted at rest, undermining **confidentiality**.\n\nPrivileged insiders or compromised service components could access plaintext during persistence windows, causing data exposure. You also lose KMS controls such as key policies, rotation, and detailed audit trails.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "SQS queue https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs is using Server Side Encryption.",
+    "metadata": {
+      "event_code": "sqs_queues_server_side_encryption_enabled",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "SQS queue https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs is using Server Side Encryption.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "encryption"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html",
+        "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/aws/SQS/queue-encrypted-with-kms-customer-master-keys.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-sse-existing-queue.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-05"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "SQS.1"
+        ],
+        "AWS-Well-Architected-Framework-Security-Pillar": [
+          "SEC08-BP02"
+        ],
+        "C5-2025": [
+          "OPS-31.01B",
+          "IAM-07.03B",
+          "CRY-01.02AC",
+          "CRY-05.01AC",
+          "PSS-12.02B"
+        ],
+        "CCC-v2025.10": [
+          "CCC.Core.CN02.AR01",
+          "CCC.Message.CN01.AR01"
+        ],
+        "ENS-RD2022": [
+          "mp.si.2.aws.sqs.1"
+        ],
+        "ISO27001-2022": [
+          "A.8.11",
+          "A.8.24"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.7.1",
+          "2.10.2"
+        ],
+        "SecNumCloud-3.2": [
+          "10.1"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "sqs",
+        "name": "SQS queue has server-side encryption enabled",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "sqs_queues_server_side_encryption_enabled"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**Amazon SQS queues** are evaluated for **server-side encryption** configured with a **KMS key** (`SSE-KMS`) protecting message bodies at rest.\n\nQueues without an associated KMS key are identified.",
+      "title": "SQS queue has server-side encryption enabled",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices",
+        "Effects/Data Exposure"
+      ],
+      "uid": "prowler-aws-sqs_queues_server_side_encryption_enabled-123456789012-us-east-1-https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "id": "https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs",
+            "name": "cfxv6-jobs",
+            "arn": "arn:aws:sqs:us-east-1:123456789012:cfxv6-jobs",
+            "region": "us-east-1",
+            "policy": null,
+            "kms_key_id": "SqsManagedSseEnabled",
+            "tags": [
+              null
+            ]
+          }
+        },
+        "group": {
+          "name": "sqs"
+        },
+        "labels": [],
+        "name": "https://sqs.us-east-1.amazonaws.com/123456789012/cfxv6-jobs",
+        "type": "AwsSqsQueue",
+        "uid": "arn:aws:sqs:us-east-1:123456789012:cfxv6-jobs"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Enable **SSE-KMS** on all queues using a **customer-managed KMS key**.\n- Apply **least privilege** to key and queue policies; restrict `Encrypt/Decrypt`\n- Enforce key rotation and separation of duties\n- Tune data key reuse for security vs. cost\n- Monitor key and queue access to support **defense in depth**",
+      "references": [
+        "https://hub.prowler.com/check/sqs_queues_server_side_encryption_enabled"
+      ]
+    },
+    "risk_details": "Without **KMS-backed SSE**, message bodies lack tenant-controlled keys and detailed audit. Secrets, tokens, or PII in messages become easier to access through **privilege misuse**, misconfiguration, or unintended integrations, reducing **confidentiality** and limiting containment since you cannot revoke access via key disable/rotation.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0a8b43c9362da836d does NOT assign public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "VPC subnet subnet-0a8b43c9362da836d does NOT assign public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0a8b43c9362da836d"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0a8b43c9362da836d",
+            "id": "subnet-0a8b43c9362da836d",
+            "name": "",
+            "default": false,
+            "vpc_id": "vpc-0f6bc6b263af7fa11",
+            "cidr_block": "10.66.1.0/24",
+            "availability_zone": "us-east-1c",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": true,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": false,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0a8b43c9362da836d",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0a8b43c9362da836d"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa4 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa4 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa4"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa4",
+            "id": "subnet-0aaaaaaaaaaaaaaa4",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.16.0/20",
+            "availability_zone": "us-east-1c",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa4",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa4"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa3 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa3 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa3"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa3",
+            "id": "subnet-0aaaaaaaaaaaaaaa3",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.0.0/20",
+            "availability_zone": "us-east-1a",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa3",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa3"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa1 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa1 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa1"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa1",
+            "id": "subnet-0aaaaaaaaaaaaaaa1",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.48.0/20",
+            "availability_zone": "us-east-1e",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa1",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa1"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa2 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa2 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa2"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa2",
+            "id": "subnet-0aaaaaaaaaaaaaaa2",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.64.0/20",
+            "availability_zone": "us-east-1f",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa2",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa2"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa5 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa5 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa5"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa5",
+            "id": "subnet-0aaaaaaaaaaaaaaa5",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.32.0/20",
+            "availability_zone": "us-east-1d",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa5",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa5"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  },
+  {
+    "message": "VPC subnet subnet-0aaaaaaaaaaaaaaa6 assigns public IP by default.",
+    "metadata": {
+      "event_code": "vpc_subnet_no_public_ip_by_default",
+      "product": {
+        "name": "Prowler",
+        "uid": "prowler",
+        "vendor_name": "Prowler",
+        "version": "5.51.0"
+      },
+      "profiles": [
+        "cloud",
+        "datetime"
+      ],
+      "tenant_uid": "",
+      "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "VPC subnet subnet-0aaaaaaaaaaaaaaa6 assigns public IP by default.",
+    "status_id": 1,
+    "unmapped": {
+      "related_url": "",
+      "categories": [
+        "internet-exposed"
+      ],
+      "depends_on": [],
+      "related_to": [],
+      "additional_urls": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/subnet-auto-assign-public-ip-disabled.html"
+      ],
+      "notes": "",
+      "compliance": {
+        "AWS-AI-Security-Framework-1.0": [
+          "AISF-INFRA-08"
+        ],
+        "AWS-Foundational-Security-Best-Practices": [
+          "EC2.15"
+        ],
+        "AWS-Foundational-Technical-Review": [
+          "NETSEC-002"
+        ],
+        "C5-2025": [
+          "PS-03.02B"
+        ],
+        "ISO27001-2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "KISA-ISMS-P-2023": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "KISA-ISMS-P-2023-korean": [
+          "2.6.1",
+          "2.10.2"
+        ],
+        "NIST-CSF-2.0": [
+          "be_5"
+        ],
+        "RBI-Cyber-Security-Framework": [
+          "annex_i_1_3"
+        ],
+        "SecNumCloud-3.2": [
+          "9.7"
+        ],
+        "SOC2": [
+          "cc_6_6"
+        ]
+      },
+      "scan_id": "01a22436-33a7-7754-931e-52e238c43dd7",
+      "provider_uid": "123456789012",
+      "provider": "aws"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+      "analytic": {
+        "category": "vpc",
+        "name": "VPC subnet does not assign public IP addresses by default",
+        "type": "Rule",
+        "type_id": 1,
+        "uid": "vpc_subnet_no_public_ip_by_default"
+      },
+      "created_time": 1795884061,
+      "created_time_dt": "2026-11-28T22:11:01.671636",
+      "desc": "**VPC subnets** where `MapPublicIpOnLaunch` is `true` automatically assign a public IPv4 address to instances at launch.\n\nThis identifies subnets configured for default public IP assignment.",
+      "title": "VPC subnet does not assign public IP addresses by default",
+      "types": [
+        "Software and Configuration Checks/AWS Security Best Practices/Network Reachability",
+        "Software and Configuration Checks/Industry and Regulatory Standards/AWS Foundational Security Best Practices"
+      ],
+      "uid": "prowler-aws-vpc_subnet_no_public_ip_by_default-123456789012-us-east-1-subnet-0aaaaaaaaaaaaaaa6"
+    },
+    "resources": [
+      {
+        "cloud_partition": "aws",
+        "region": "us-east-1",
+        "data": {
+          "details": "",
+          "metadata": {
+            "arn": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa6",
+            "id": "subnet-0aaaaaaaaaaaaaaa6",
+            "name": "",
+            "default": true,
+            "vpc_id": "vpc-0bbbbbbbbbbbbbbb1",
+            "cidr_block": "172.31.80.0/20",
+            "availability_zone": "us-east-1b",
+            "public": true,
+            "public_ipv6": false,
+            "in_use": false,
+            "nat_gateway": false,
+            "region": "us-east-1",
+            "mapPublicIpOnLaunch": true,
+            "tags": null
+          }
+        },
+        "group": {
+          "name": "vpc"
+        },
+        "labels": [],
+        "name": "subnet-0aaaaaaaaaaaaaaa6",
+        "type": "AwsEc2Subnet",
+        "uid": "arn:aws:ec2:us-east-1:123456789012:subnet/subnet-0aaaaaaaaaaaaaaa6"
+      }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+      "account": {
+        "name": "",
+        "type": "AWS Account",
+        "type_id": 10,
+        "uid": "123456789012",
+        "labels": []
+      },
+      "org": {
+        "name": "",
+        "ou_uid": "",
+        "ou_name": "",
+        "uid": ""
+      },
+      "provider": "aws",
+      "region": "us-east-1"
+    },
+    "remediation": {
+      "desc": "Disable subnet auto-assign to enforce **least-privilege exposure**. Place workloads in **private subnets**, use controlled egress (NAT or private endpoints), and prefer bastions or SSM for administration.\n\n*When public access is necessary*, assign IPs explicitly and restrict with tight security groups and routes for **defense in depth**.",
+      "references": [
+        "https://hub.prowler.com/check/vpc_subnet_no_public_ip_by_default"
+      ]
+    },
+    "risk_details": "**Internet-exposed instances** become reachable by default, enabling port scans, SSH/RDP brute force, and exploit attempts. Successful access can lead to data exfiltration (**confidentiality**), unauthorized changes (**integrity**), and outages (**availability**) through abuse or DDoS.",
+    "time": 1795884061,
+    "time_dt": "2026-11-28T22:11:01.671636",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "ConfirmItem": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "disruption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disruption"
+        },
+        "finding_uid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finding Uid"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "report_status": {
+          "enum": [
+            "PROPOSED",
+            "NO_CHANGE"
+          ],
+          "title": "Report Status",
+          "type": "string"
+        },
+        "resource_name": {
+          "title": "Resource Name",
+          "type": "string"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        },
+        "verdict": {
+          "enum": [
+            "RESCAN_PASS",
+            "RESCAN_FAIL",
+            "NOT_IN_RESCAN",
+            "RESCAN_OTHER",
+            "MIGRATION_GUIDE",
+            "NOT_EVALUATED"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "disruption",
+        "finding_uid",
+        "note",
+        "report_status",
+        "resource_name",
+        "rule_id",
+        "verdict"
+      ],
+      "title": "ConfirmItem",
+      "type": "object"
+    }
+  },
+  "$id": "https://vaibhavs-mishra.github.io/nimbus/schema/confirm-verdict.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ConfirmItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "reason_code": {
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "scope": {
+      "default": "Compares two files you produced (this report and your rescan); it is not a cloud verification.",
+      "title": "Scope",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "WARN",
+        "FAIL",
+        "REFUSED"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "items",
+    "message",
+    "reason_code",
+    "scope",
+    "status"
+  ],
+  "title": "ConfirmVerdict",
+  "type": "object"
+}

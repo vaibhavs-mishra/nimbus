@@ -1,0 +1,73 @@
+name: Bug report
+description: Nimbus produced a wrong, unsafe or confusing result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Report security vulnerabilities privately instead (see SECURITY.md). Never paste credentials, real account
+        ids or tfvars secrets.
+  - type: input
+    id: version
+    attributes:
+      label: Nimbus version
+      description: Output of `nimbus --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options:
+        - pipx or pip from PyPI
+        - pip from a source checkout
+        - GitHub Action
+        - Docker image built from the Dockerfile
+        - TUI binary from GitHub Releases
+        - Other (describe below)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows (WSL)
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version` in the environment that runs Nimbus.
+    validations:
+      required: true
+  - type: input
+    id: prowler
+    attributes:
+      label: Prowler version
+      description: The Prowler version that produced the findings (`prowler --version`), or "n/a".
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line (remove secrets and account ids).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: Include the report status, reason code and message.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal input
+      description: A reduced Terraform snippet and a sanitized finding that reproduce the problem.

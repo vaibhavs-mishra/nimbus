@@ -1,0 +1,3874 @@
+{
+  "applyable": true,
+  "nimbus_fixture_note": "REAL terraform 1.15.9 / aws provider 6.74.0 plan JSON of the patched demo estate against a SYNTHESIZED prior state (fake ids, fake credentials, -refresh=false, aws_dynamodb_table.orders excluded via -target because the provider calls DescribeTable at plan time). No AWS account was contacted.",
+  "complete": false,
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "expressions": {
+          "access_key": {
+            "constant_value": "FAKE-ACCESS-KEY-ID"
+          },
+          "region": {
+            "constant_value": "eu-west-1"
+          },
+          "secret_key": {
+            "constant_value": "FAKE-SECRET-OFFLINE-ONLY"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_region_validation": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        },
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "name": "aws",
+        "version_constraint": ">= 5.0.0"
+      }
+    },
+    "root_module": {
+      "module_calls": {
+        "trail": {
+          "expressions": {
+            "bucket_name": {
+              "references": [
+                "aws_s3_bucket.reports.id",
+                "aws_s3_bucket.reports"
+              ]
+            }
+          },
+          "module": {
+            "resources": [
+              {
+                "address": "aws_cloudtrail.this",
+                "expressions": {
+                  "enable_log_file_validation": {
+                    "constant_value": true
+                  },
+                  "include_global_service_events": {
+                    "constant_value": true
+                  },
+                  "name": {
+                    "constant_value": "nimbus-estate-trail"
+                  },
+                  "s3_bucket_name": {
+                    "references": [
+                      "var.bucket_name"
+                    ]
+                  }
+                },
+                "mode": "managed",
+                "name": "this",
+                "provider_config_key": "aws",
+                "schema_version": 1,
+                "type": "aws_cloudtrail"
+              }
+            ],
+            "variables": {
+              "bucket_name": {
+                "description": "Bucket that receives CloudTrail log files."
+              }
+            }
+          },
+          "source": "./modules/trail"
+        }
+      },
+      "resources": [
+        {
+          "address": "aws_db_instance.app",
+          "expressions": {
+            "allocated_storage": {
+              "constant_value": 20
+            },
+            "backup_retention_period": {
+              "constant_value": 7
+            },
+            "deletion_protection": {
+              "constant_value": true
+            },
+            "engine": {
+              "constant_value": "postgres"
+            },
+            "identifier": {
+              "constant_value": "nimbus-estate-app"
+            },
+            "instance_class": {
+              "constant_value": "db.t4g.micro"
+            },
+            "manage_master_user_password": {
+              "constant_value": true
+            },
+            "skip_final_snapshot": {
+              "constant_value": true
+            },
+            "storage_encrypted": {
+              "constant_value": false
+            },
+            "username": {
+              "constant_value": "app_admin"
+            }
+          },
+          "mode": "managed",
+          "name": "app",
+          "provider_config_key": "aws",
+          "schema_version": 2,
+          "type": "aws_db_instance"
+        },
+        {
+          "address": "aws_dynamodb_table.orders",
+          "expressions": {
+            "attribute": [
+              {
+                "name": {
+                  "constant_value": "order_id"
+                },
+                "type": {
+                  "constant_value": "S"
+                }
+              }
+            ],
+            "billing_mode": {
+              "constant_value": "PAY_PER_REQUEST"
+            },
+            "hash_key": {
+              "constant_value": "order_id"
+            },
+            "name": {
+              "constant_value": "nimbus-estate-orders"
+            },
+            "point_in_time_recovery": [
+              {
+                "enabled": {
+                  "constant_value": true
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "orders",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_dynamodb_table"
+        },
+        {
+          "address": "aws_ebs_encryption_by_default.nimbus",
+          "expressions": {
+            "enabled": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "nimbus",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ebs_encryption_by_default"
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "eu-west-1a"
+            },
+            "encrypted": {
+              "constant_value": false
+            },
+            "size": {
+              "constant_value": 20
+            }
+          },
+          "mode": "managed",
+          "name": "data",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_ebs_volume"
+        },
+        {
+          "address": "aws_iam_account_password_policy.main",
+          "expressions": {
+            "allow_users_to_change_password": {
+              "constant_value": true
+            },
+            "max_password_age": {
+              "constant_value": 90
+            },
+            "minimum_password_length": {
+              "constant_value": 14
+            },
+            "password_reuse_prevention": {
+              "constant_value": 24
+            },
+            "require_lowercase_characters": {
+              "constant_value": true
+            },
+            "require_numbers": {
+              "constant_value": true
+            },
+            "require_symbols": {
+              "constant_value": true
+            },
+            "require_uppercase_characters": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "main",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_iam_account_password_policy"
+        },
+        {
+          "address": "aws_instance.web",
+          "expressions": {
+            "ami": {
+              "constant_value": "ami-0123456789abcdef0"
+            },
+            "instance_type": {
+              "constant_value": "t3.micro"
+            },
+            "metadata_options": [
+              {
+                "http_endpoint": {
+                  "constant_value": "enabled"
+                },
+                "http_tokens": {
+                  "constant_value": "required"
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "web",
+          "provider_config_key": "aws",
+          "schema_version": 2,
+          "type": "aws_instance"
+        },
+        {
+          "address": "aws_kms_key.data",
+          "expressions": {
+            "deletion_window_in_days": {
+              "constant_value": 30
+            },
+            "description": {
+              "constant_value": "Nimbus estate data key"
+            },
+            "enable_key_rotation": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "data",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_kms_key"
+        },
+        {
+          "address": "aws_rds_cluster.analytics",
+          "expressions": {
+            "cluster_identifier": {
+              "constant_value": "nimbus-estate-analytics"
+            },
+            "deletion_protection": {
+              "constant_value": true
+            },
+            "engine": {
+              "constant_value": "aurora-postgresql"
+            },
+            "manage_master_user_password": {
+              "constant_value": true
+            },
+            "master_username": {
+              "constant_value": "analytics_admin"
+            },
+            "skip_final_snapshot": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "analytics",
+          "provider_config_key": "aws",
+          "schema_version": 1,
+          "type": "aws_rds_cluster"
+        },
+        {
+          "address": "aws_rds_cluster_instance.analytics_1",
+          "expressions": {
+            "cluster_identifier": {
+              "references": [
+                "aws_rds_cluster.analytics.id",
+                "aws_rds_cluster.analytics"
+              ]
+            },
+            "engine": {
+              "references": [
+                "aws_rds_cluster.analytics.engine",
+                "aws_rds_cluster.analytics"
+              ]
+            },
+            "identifier": {
+              "constant_value": "nimbus-estate-analytics-1"
+            },
+            "instance_class": {
+              "constant_value": "db.r6g.large"
+            }
+          },
+          "mode": "managed",
+          "name": "analytics_1",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_rds_cluster_instance"
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "expressions": {
+            "bucket": {
+              "constant_value": "nimbus-estate-assets"
+            }
+          },
+          "mode": "managed",
+          "name": "assets",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket"
+        },
+        {
+          "address": "aws_s3_bucket.reports",
+          "expressions": {
+            "bucket": {
+              "constant_value": "nimbus-estate-reports"
+            }
+          },
+          "mode": "managed",
+          "name": "reports",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket"
+        },
+        {
+          "address": "aws_s3_bucket_policy.nimbus_assets",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            },
+            "policy": {
+              "references": [
+                "aws_s3_bucket.assets.arn",
+                "aws_s3_bucket.assets",
+                "aws_s3_bucket.assets.arn",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_policy"
+        },
+        {
+          "address": "aws_s3_bucket_policy.reports",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.reports.id",
+                "aws_s3_bucket.reports"
+              ]
+            },
+            "policy": {
+              "references": [
+                "aws_s3_bucket.reports.arn",
+                "aws_s3_bucket.reports"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "reports",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_policy"
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.nimbus_assets",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.reports",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.reports.id",
+                "aws_s3_bucket.reports"
+              ]
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          },
+          "mode": "managed",
+          "name": "reports",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_public_access_block"
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_assets",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "aws:kms"
+                    }
+                  }
+                ],
+                "bucket_key_enabled": {
+                  "constant_value": true
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_server_side_encryption_configuration"
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.reports",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.reports.id",
+                "aws_s3_bucket.reports"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "aws:kms"
+                    }
+                  }
+                ],
+                "bucket_key_enabled": {
+                  "constant_value": true
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "reports",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_server_side_encryption_configuration"
+        },
+        {
+          "address": "aws_s3_bucket_versioning.nimbus_assets",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            },
+            "versioning_configuration": [
+              {
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_versioning"
+        },
+        {
+          "address": "aws_s3_bucket_versioning.reports",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.reports.id",
+                "aws_s3_bucket.reports"
+              ]
+            },
+            "versioning_configuration": [
+              {
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "mode": "managed",
+          "name": "reports",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_s3_bucket_versioning"
+        },
+        {
+          "address": "aws_volume_attachment.data",
+          "expressions": {
+            "device_name": {
+              "constant_value": "/dev/sdf"
+            },
+            "instance_id": {
+              "references": [
+                "aws_instance.web.id",
+                "aws_instance.web"
+              ]
+            },
+            "volume_id": {
+              "references": [
+                "aws_ebs_volume.data.id",
+                "aws_ebs_volume.data"
+              ]
+            }
+          },
+          "mode": "managed",
+          "name": "data",
+          "provider_config_key": "aws",
+          "schema_version": 0,
+          "type": "aws_volume_attachment"
+        }
+      ]
+    }
+  },
+  "errored": false,
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "child_modules": [
+        {
+          "address": "module.trail",
+          "resources": [
+            {
+              "address": "module.trail.aws_cloudtrail.this",
+              "identity": {
+                "arn": null
+              },
+              "identity_schema_version": 0,
+              "mode": "managed",
+              "name": "this",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 1,
+              "sensitive_values": {
+                "advanced_event_selector": [],
+                "event_selector": [],
+                "insight_selector": [],
+                "tags_all": {}
+              },
+              "type": "aws_cloudtrail",
+              "values": {
+                "advanced_event_selector": [],
+                "arn": "arn:aws:fake:eu-west-1:123456789012:aws_cloudtrail/this/arn",
+                "cloud_watch_logs_group_arn": null,
+                "cloud_watch_logs_role_arn": null,
+                "enable_log_file_validation": true,
+                "enable_logging": true,
+                "event_selector": [],
+                "home_region": "fake-home_region",
+                "id": "fake-aws_cloudtrail-this",
+                "include_global_service_events": true,
+                "insight_selector": [],
+                "is_multi_region_trail": false,
+                "is_organization_trail": false,
+                "kms_key_id": null,
+                "name": "nimbus-estate-trail",
+                "recursive_logging": false,
+                "region": "eu-west-1",
+                "s3_bucket_name": "fake-aws_s3_bucket-reports",
+                "s3_key_prefix": null,
+                "sns_topic_arn": "fake-sns_topic_arn",
+                "sns_topic_name": null,
+                "tags": null,
+                "tags_all": {}
+              }
+            }
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "address": "aws_db_instance.app",
+          "identity": {
+            "account_id": null,
+            "identifier": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 2,
+          "sensitive_values": {
+            "blue_green_update": [],
+            "listener_endpoint": [],
+            "master_user_secret": [],
+            "password": true,
+            "password_wo": true,
+            "replicas": [],
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "tags_all": {},
+            "vpc_security_group_ids": []
+          },
+          "type": "aws_db_instance",
+          "values": {
+            "address": "fake-address",
+            "allocated_storage": 20,
+            "allow_major_version_upgrade": null,
+            "apply_immediately": false,
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_db_instance/app/arn",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "fake-availability_zone",
+            "backup_retention_period": 7,
+            "backup_target": "fake-backup_target",
+            "backup_window": "fake-backup_window",
+            "blue_green_update": [],
+            "ca_cert_identifier": "fake-ca_cert_identifier",
+            "character_set_name": "fake-character_set_name",
+            "copy_tags_to_snapshot": false,
+            "custom_iam_instance_profile": null,
+            "customer_owned_ip_enabled": null,
+            "database_insights_mode": "fake-database_insights_mode",
+            "db_name": "fake-db_name",
+            "db_subnet_group_name": "fake-db_subnet_group_name",
+            "dedicated_log_volume": false,
+            "delete_automated_backups": true,
+            "deletion_protection": true,
+            "domain": null,
+            "domain_auth_secret_arn": null,
+            "domain_dns_ips": null,
+            "domain_fqdn": "fake-domain_fqdn",
+            "domain_iam_role_name": null,
+            "domain_ou": null,
+            "enabled_cloudwatch_logs_exports": null,
+            "endpoint": "fake-endpoint",
+            "engine": "postgres",
+            "engine_lifecycle_support": "fake-engine_lifecycle_support",
+            "engine_version": "fake-engine_version",
+            "engine_version_actual": "fake-engine_version_actual",
+            "final_snapshot_identifier": null,
+            "hosted_zone_id": "fake-hosted_zone_id",
+            "iam_database_authentication_enabled": null,
+            "id": "fake-aws_db_instance-app",
+            "identifier": "nimbus-estate-app",
+            "identifier_prefix": "fake-identifier_prefix",
+            "instance_class": "db.t4g.micro",
+            "iops": 0,
+            "kms_key_id": "fake-kms_key_id",
+            "latest_restorable_time": "fake-latest_restorable_time",
+            "license_model": "fake-license_model",
+            "listener_endpoint": [],
+            "maintenance_window": "fake-maintenance_window",
+            "manage_master_user_password": true,
+            "master_user_secret": [],
+            "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+            "max_allocated_storage": null,
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "fake-monitoring_role_arn",
+            "multi_az": false,
+            "multi_tenant": false,
+            "nchar_character_set_name": "fake-nchar_character_set_name",
+            "network_type": "fake-network_type",
+            "option_group_name": "fake-option_group_name",
+            "parameter_group_name": "fake-parameter_group_name",
+            "password": null,
+            "password_wo": null,
+            "password_wo_version": null,
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+            "performance_insights_retention_period": 0,
+            "port": 0,
+            "publicly_accessible": false,
+            "region": "eu-west-1",
+            "replica_mode": "fake-replica_mode",
+            "replicas": [],
+            "replicate_source_db": null,
+            "replicate_source_db_cluster": null,
+            "resource_id": "fake-resource_id",
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": "fake-snapshot_identifier",
+            "status": "fake-status",
+            "storage_encrypted": false,
+            "storage_throughput": 0,
+            "storage_type": "fake-storage_type",
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "timezone": "fake-timezone",
+            "upgrade_rollout_order": "fake-upgrade_rollout_order",
+            "upgrade_storage_config": null,
+            "username": "app_admin",
+            "vpc_security_group_ids": [],
+            "warning_event_categories": null
+          }
+        },
+        {
+          "address": "aws_ebs_encryption_by_default.nimbus",
+          "mode": "managed",
+          "name": "nimbus",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_ebs_encryption_by_default",
+          "values": {
+            "enabled": true,
+            "region": "eu-west-1"
+          }
+        },
+        {
+          "address": "aws_ebs_volume.data",
+          "mode": "managed",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags_all": {}
+          },
+          "type": "aws_ebs_volume",
+          "values": {
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_ebs_volume/data/arn",
+            "availability_zone": "eu-west-1a",
+            "create_time": "fake-create_time",
+            "encrypted": false,
+            "final_snapshot": false,
+            "id": "fake-aws_ebs_volume-data",
+            "iops": 0,
+            "kms_key_id": "fake-kms_key_id",
+            "multi_attach_enabled": null,
+            "outpost_arn": null,
+            "region": "eu-west-1",
+            "size": 20,
+            "snapshot_id": "fake-snapshot_id",
+            "tags": null,
+            "tags_all": {},
+            "throughput": 0,
+            "timeouts": null,
+            "type": "fake-type",
+            "volume_initialization_rate": null
+          }
+        },
+        {
+          "address": "aws_iam_account_password_policy.main",
+          "mode": "managed",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_iam_account_password_policy",
+          "values": {
+            "allow_users_to_change_password": true,
+            "expire_passwords": false,
+            "hard_expiry": false,
+            "id": "fake-aws_iam_account_password_policy-main",
+            "max_password_age": 90,
+            "minimum_password_length": 14,
+            "password_reuse_prevention": 24,
+            "require_lowercase_characters": true,
+            "require_numbers": true,
+            "require_symbols": true,
+            "require_uppercase_characters": true
+          }
+        },
+        {
+          "address": "aws_instance.web",
+          "identity": {
+            "account_id": null,
+            "id": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 2,
+          "sensitive_values": {
+            "capacity_reservation_specification": [],
+            "cpu_options": [],
+            "credit_specification": [],
+            "ebs_block_device": [],
+            "enclave_options": [],
+            "ephemeral_block_device": [],
+            "instance_market_options": [],
+            "ipv6_addresses": [],
+            "launch_template": [],
+            "maintenance_options": [],
+            "metadata_options": [
+              {}
+            ],
+            "network_interface": [],
+            "primary_network_interface": [],
+            "private_dns_name_options": [],
+            "root_block_device": [],
+            "secondary_network_interface": [],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "tags_all": {},
+            "vpc_security_group_ids": []
+          },
+          "type": "aws_instance",
+          "values": {
+            "ami": "ami-0123456789abcdef0",
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_instance/web/arn",
+            "associate_public_ip_address": false,
+            "availability_zone": "fake-availability_zone",
+            "capacity_reservation_specification": [],
+            "cpu_options": [],
+            "credit_specification": [],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": false,
+            "enclave_options": [],
+            "ephemeral_block_device": [],
+            "force_destroy": false,
+            "get_password_data": false,
+            "hibernation": null,
+            "host_id": "fake-host_id",
+            "host_resource_group_arn": "fake-host_resource_group_arn",
+            "iam_instance_profile": "fake-iam_instance_profile",
+            "id": "fake-aws_instance-web",
+            "instance_initiated_shutdown_behavior": "fake-instance_initiated_shutdown_behavior",
+            "instance_lifecycle": "fake-instance_lifecycle",
+            "instance_market_options": [],
+            "instance_state": "fake-instance_state",
+            "instance_type": "t3.micro",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "fake-key_name",
+            "launch_template": [],
+            "maintenance_options": [],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 0,
+                "http_tokens": "required",
+                "instance_metadata_tags": "fake-instance_metadata_tags"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "fake-outpost_arn",
+            "password_data": "fake-password_data",
+            "placement_group": "fake-placement_group",
+            "placement_group_id": "fake-placement_group_id",
+            "placement_partition_number": 0,
+            "primary_network_interface": [],
+            "primary_network_interface_id": "fake-primary_network_interface_id",
+            "private_dns": "fake-private_dns",
+            "private_dns_name_options": [],
+            "private_ip": "fake-private_ip",
+            "public_dns": "fake-public_dns",
+            "public_ip": "fake-public_ip",
+            "region": "eu-west-1",
+            "root_block_device": [],
+            "secondary_network_interface": [],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "fake-spot_instance_request_id",
+            "subnet_id": "fake-subnet_id",
+            "tags": null,
+            "tags_all": {},
+            "tenancy": "fake-tenancy",
+            "timeouts": null,
+            "user_data": null,
+            "user_data_base64": "fake-user_data_base64",
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": []
+          }
+        },
+        {
+          "address": "aws_kms_key.data",
+          "identity": {
+            "account_id": null,
+            "id": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags_all": {}
+          },
+          "type": "aws_kms_key",
+          "values": {
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_kms_key/data/arn",
+            "bypass_policy_lockout_safety_check": false,
+            "custom_key_store_id": null,
+            "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+            "deletion_window_in_days": 30,
+            "description": "Nimbus estate data key",
+            "enable_key_rotation": true,
+            "id": "fake-aws_kms_key-data",
+            "is_enabled": true,
+            "key_id": "fake-key_id",
+            "key_usage": "ENCRYPT_DECRYPT",
+            "multi_region": false,
+            "policy": "fake-policy",
+            "region": "eu-west-1",
+            "rotation_period_in_days": 0,
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "xks_key_id": null
+          }
+        },
+        {
+          "address": "aws_rds_cluster.analytics",
+          "identity": {
+            "account_id": null,
+            "cluster_identifier": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "analytics",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "sensitive_values": {
+            "availability_zones": [],
+            "cluster_members": [],
+            "iam_roles": [],
+            "master_password": true,
+            "master_password_wo": true,
+            "master_user_secret": [],
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "scaling_configuration": [],
+            "serverlessv2_scaling_configuration": [],
+            "tags_all": {},
+            "vpc_security_group_ids": []
+          },
+          "type": "aws_rds_cluster",
+          "values": {
+            "allocated_storage": 0,
+            "allow_major_version_upgrade": null,
+            "apply_immediately": false,
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster/analytics/arn",
+            "auto_minor_version_upgrade": false,
+            "availability_zones": [],
+            "backtrack_window": null,
+            "backup_retention_period": 0,
+            "ca_certificate_identifier": "fake-ca_certificate_identifier",
+            "ca_certificate_valid_till": "fake-ca_certificate_valid_till",
+            "cluster_identifier": "nimbus-estate-analytics",
+            "cluster_identifier_prefix": "fake-cluster_identifier_prefix",
+            "cluster_members": [],
+            "cluster_resource_id": "fake-cluster_resource_id",
+            "cluster_scalability_type": "fake-cluster_scalability_type",
+            "copy_tags_to_snapshot": false,
+            "database_insights_mode": "fake-database_insights_mode",
+            "database_name": "fake-database_name",
+            "db_cluster_instance_class": null,
+            "db_cluster_parameter_group_name": "fake-db_cluster_parameter_group_name",
+            "db_instance_parameter_group_name": null,
+            "db_subnet_group_name": "fake-db_subnet_group_name",
+            "db_system_id": "fake-db_system_id",
+            "delete_automated_backups": true,
+            "deletion_protection": true,
+            "domain": null,
+            "domain_iam_role_name": null,
+            "enable_global_write_forwarding": false,
+            "enable_http_endpoint": false,
+            "enable_local_write_forwarding": false,
+            "enabled_cloudwatch_logs_exports": null,
+            "endpoint": "fake-endpoint",
+            "engine": "aurora-postgresql",
+            "engine_lifecycle_support": "fake-engine_lifecycle_support",
+            "engine_mode": "provisioned",
+            "engine_version": "fake-engine_version",
+            "engine_version_actual": "fake-engine_version_actual",
+            "final_snapshot_identifier": null,
+            "global_cluster_identifier": null,
+            "hosted_zone_id": "fake-hosted_zone_id",
+            "iam_database_authentication_enabled": null,
+            "iam_roles": [],
+            "id": "fake-aws_rds_cluster-analytics",
+            "iops": null,
+            "kms_key_id": "fake-kms_key_id",
+            "manage_master_user_password": true,
+            "master_password": null,
+            "master_password_wo": null,
+            "master_password_wo_version": null,
+            "master_user_secret": [],
+            "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+            "master_username": "analytics_admin",
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "fake-monitoring_role_arn",
+            "network_type": "fake-network_type",
+            "performance_insights_enabled": null,
+            "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+            "performance_insights_retention_period": 0,
+            "port": 0,
+            "preferred_backup_window": "fake-preferred_backup_window",
+            "preferred_maintenance_window": "fake-preferred_maintenance_window",
+            "publicly_accessible": false,
+            "reader_endpoint": "fake-reader_endpoint",
+            "region": "eu-west-1",
+            "replication_source_identifier": null,
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "scaling_configuration": [],
+            "serverlessv2_scaling_configuration": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": null,
+            "source_region": null,
+            "storage_encrypted": false,
+            "storage_type": "fake-storage_type",
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "upgrade_rollout_order": "fake-upgrade_rollout_order",
+            "vpc_security_group_ids": [],
+            "warning_event_categories": null
+          }
+        },
+        {
+          "address": "aws_rds_cluster_instance.analytics_1",
+          "mode": "managed",
+          "name": "analytics_1",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "tags_all": {}
+          },
+          "type": "aws_rds_cluster_instance",
+          "values": {
+            "apply_immediately": false,
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster_instance/analytics_1/arn",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "fake-availability_zone",
+            "ca_cert_identifier": "fake-ca_cert_identifier",
+            "cluster_identifier": "fake-aws_rds_cluster-analytics",
+            "copy_tags_to_snapshot": false,
+            "custom_iam_instance_profile": null,
+            "db_parameter_group_name": "fake-db_parameter_group_name",
+            "db_subnet_group_name": "fake-db_subnet_group_name",
+            "dbi_resource_id": "fake-dbi_resource_id",
+            "endpoint": "fake-endpoint",
+            "engine": "aurora-postgresql",
+            "engine_version": "fake-engine_version",
+            "engine_version_actual": "fake-engine_version_actual",
+            "force_destroy": false,
+            "id": "fake-aws_rds_cluster_instance-analytics_1",
+            "identifier": "nimbus-estate-analytics-1",
+            "identifier_prefix": "fake-identifier_prefix",
+            "instance_class": "db.r6g.large",
+            "kms_key_id": "fake-kms_key_id",
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "fake-monitoring_role_arn",
+            "network_type": "fake-network_type",
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+            "performance_insights_retention_period": 0,
+            "port": 0,
+            "preferred_backup_window": "fake-preferred_backup_window",
+            "preferred_maintenance_window": "fake-preferred_maintenance_window",
+            "promotion_tier": 0,
+            "publicly_accessible": false,
+            "region": "eu-west-1",
+            "storage_encrypted": false,
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "warning_event_categories": null,
+            "writer": false
+          }
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          },
+          "type": "aws_s3_bucket",
+          "values": {
+            "acceleration_status": "fake-acceleration_status",
+            "acl": "fake-acl",
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn",
+            "bucket": "nimbus-estate-assets",
+            "bucket_domain_name": "fake-bucket_domain_name",
+            "bucket_namespace": "fake-bucket_namespace",
+            "bucket_prefix": "fake-bucket_prefix",
+            "bucket_region": "fake-bucket_region",
+            "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [],
+            "hosted_zone_id": "fake-hosted_zone_id",
+            "id": "fake-aws_s3_bucket-assets",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "fake-policy",
+            "region": "eu-west-1",
+            "replication_configuration": [],
+            "request_payer": "fake-request_payer",
+            "server_side_encryption_configuration": [],
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "versioning": [],
+            "website": [],
+            "website_domain": "fake-website_domain",
+            "website_endpoint": "fake-website_endpoint"
+          }
+        },
+        {
+          "address": "aws_s3_bucket.reports",
+          "mode": "managed",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          },
+          "type": "aws_s3_bucket",
+          "values": {
+            "acceleration_status": "fake-acceleration_status",
+            "acl": "fake-acl",
+            "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn",
+            "bucket": "nimbus-estate-reports",
+            "bucket_domain_name": "fake-bucket_domain_name",
+            "bucket_namespace": "fake-bucket_namespace",
+            "bucket_prefix": "fake-bucket_prefix",
+            "bucket_region": "fake-bucket_region",
+            "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [],
+            "hosted_zone_id": "fake-hosted_zone_id",
+            "id": "fake-aws_s3_bucket-reports",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "fake-policy",
+            "region": "eu-west-1",
+            "replication_configuration": [],
+            "request_payer": "fake-request_payer",
+            "server_side_encryption_configuration": [],
+            "tags": null,
+            "tags_all": {},
+            "timeouts": null,
+            "versioning": [],
+            "website": [],
+            "website_domain": "fake-website_domain",
+            "website_endpoint": "fake-website_endpoint"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.nimbus_assets",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_s3_bucket_policy",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-assets",
+            "policy": "{\"Statement\":[{\"Action\":\"s3:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn\",\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn/*\"],\"Sid\":\"NimbusDenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+            "region": "eu-west-1"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.reports",
+          "mode": "managed",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_s3_bucket_policy",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-reports",
+            "id": "fake-aws_s3_bucket_policy-reports",
+            "policy": "{\"Statement\":[{\"Action\":\"s3:PutObject\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"cloudtrail.amazonaws.com\"},\"Resource\":\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn/*\",\"Sid\":\"AllowCloudTrailWrite\"}],\"Version\":\"2012-10-17\"}",
+            "region": "eu-west-1"
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.nimbus_assets",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 0,
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_s3_bucket_public_access_block",
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "fake-aws_s3_bucket-assets",
+            "ignore_public_acls": true,
+            "region": "eu-west-1",
+            "restrict_public_buckets": true,
+            "skip_destroy": null
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.reports",
+          "mode": "managed",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_s3_bucket_public_access_block",
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "fake-aws_s3_bucket-reports",
+            "id": "fake-aws_s3_bucket_public_access_block-reports",
+            "ignore_public_acls": true,
+            "region": "eu-west-1",
+            "restrict_public_buckets": true,
+            "skip_destroy": null
+          }
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_assets",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 1,
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {}
+                ],
+                "blocked_encryption_types": []
+              }
+            ]
+          },
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-assets",
+            "expected_bucket_owner": null,
+            "region": "eu-west-1",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": "aws:kms"
+                  }
+                ],
+                "bucket_key_enabled": true
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.reports",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 1,
+          "mode": "managed",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {}
+                ],
+                "blocked_encryption_types": []
+              }
+            ]
+          },
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-reports",
+            "expected_bucket_owner": null,
+            "id": "fake-aws_s3_bucket_server_side_encryption_configuration-reports",
+            "region": "eu-west-1",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": "aws:kms"
+                  }
+                ],
+                "bucket_key_enabled": true
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.nimbus_assets",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 1,
+          "mode": "managed",
+          "name": "nimbus_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "versioning_configuration": [
+              {}
+            ]
+          },
+          "type": "aws_s3_bucket_versioning",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-assets",
+            "expected_bucket_owner": null,
+            "mfa": null,
+            "region": "eu-west-1",
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.reports",
+          "identity": {
+            "account_id": null,
+            "bucket": null,
+            "region": null
+          },
+          "identity_schema_version": 1,
+          "mode": "managed",
+          "name": "reports",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {
+            "versioning_configuration": [
+              {}
+            ]
+          },
+          "type": "aws_s3_bucket_versioning",
+          "values": {
+            "bucket": "fake-aws_s3_bucket-reports",
+            "expected_bucket_owner": null,
+            "id": "fake-aws_s3_bucket_versioning-reports",
+            "mfa": null,
+            "region": "eu-west-1",
+            "versioning_configuration": [
+              {
+                "mfa_delete": "fake-mfa_delete",
+                "status": "Enabled"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_volume_attachment.data",
+          "mode": "managed",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {},
+          "type": "aws_volume_attachment",
+          "values": {
+            "device_name": "/dev/sdf",
+            "force_detach": null,
+            "id": "fake-aws_volume_attachment-data",
+            "instance_id": "fake-aws_instance-web",
+            "region": "eu-west-1",
+            "skip_destroy": null,
+            "stop_instance_before_detaching": null,
+            "timeouts": null,
+            "volume_id": "fake-aws_ebs_volume-data"
+          }
+        }
+      ]
+    }
+  },
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.15.9",
+    "values": {
+      "root_module": {
+        "child_modules": [
+          {
+            "address": "module.trail",
+            "resources": [
+              {
+                "address": "module.trail.aws_cloudtrail.this",
+                "mode": "managed",
+                "name": "this",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 1,
+                "sensitive_values": {
+                  "advanced_event_selector": [],
+                  "event_selector": [],
+                  "insight_selector": [],
+                  "tags_all": {}
+                },
+                "type": "aws_cloudtrail",
+                "values": {
+                  "advanced_event_selector": [],
+                  "arn": "arn:aws:fake:eu-west-1:123456789012:aws_cloudtrail/this/arn",
+                  "cloud_watch_logs_group_arn": null,
+                  "cloud_watch_logs_role_arn": null,
+                  "enable_log_file_validation": false,
+                  "enable_logging": true,
+                  "event_selector": [],
+                  "home_region": "fake-home_region",
+                  "id": "fake-aws_cloudtrail-this",
+                  "include_global_service_events": true,
+                  "insight_selector": [],
+                  "is_multi_region_trail": false,
+                  "is_organization_trail": false,
+                  "kms_key_id": null,
+                  "name": "nimbus-estate-trail",
+                  "recursive_logging": false,
+                  "region": "eu-west-1",
+                  "s3_bucket_name": "fake-aws_s3_bucket-reports",
+                  "s3_key_prefix": null,
+                  "sns_topic_arn": "fake-sns_topic_arn",
+                  "sns_topic_name": null,
+                  "tags": null,
+                  "tags_all": {}
+                }
+              }
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "address": "aws_db_instance.app",
+            "mode": "managed",
+            "name": "app",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 2,
+            "sensitive_values": {
+              "blue_green_update": [],
+              "listener_endpoint": [],
+              "master_user_secret": [],
+              "password": true,
+              "password_wo": true,
+              "replicas": [],
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "tags_all": {},
+              "vpc_security_group_ids": []
+            },
+            "type": "aws_db_instance",
+            "values": {
+              "address": "fake-address",
+              "allocated_storage": 20,
+              "allow_major_version_upgrade": null,
+              "apply_immediately": false,
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_db_instance/app/arn",
+              "auto_minor_version_upgrade": true,
+              "availability_zone": "fake-availability_zone",
+              "backup_retention_period": 0,
+              "backup_target": "fake-backup_target",
+              "backup_window": "fake-backup_window",
+              "blue_green_update": [],
+              "ca_cert_identifier": "fake-ca_cert_identifier",
+              "character_set_name": "fake-character_set_name",
+              "copy_tags_to_snapshot": false,
+              "custom_iam_instance_profile": null,
+              "customer_owned_ip_enabled": null,
+              "database_insights_mode": "fake-database_insights_mode",
+              "db_name": "fake-db_name",
+              "db_subnet_group_name": "fake-db_subnet_group_name",
+              "dedicated_log_volume": false,
+              "delete_automated_backups": true,
+              "deletion_protection": false,
+              "domain": null,
+              "domain_auth_secret_arn": null,
+              "domain_dns_ips": null,
+              "domain_fqdn": "fake-domain_fqdn",
+              "domain_iam_role_name": null,
+              "domain_ou": null,
+              "enabled_cloudwatch_logs_exports": null,
+              "endpoint": "fake-endpoint",
+              "engine": "postgres",
+              "engine_lifecycle_support": "fake-engine_lifecycle_support",
+              "engine_version": "fake-engine_version",
+              "engine_version_actual": "fake-engine_version_actual",
+              "final_snapshot_identifier": null,
+              "hosted_zone_id": "fake-hosted_zone_id",
+              "iam_database_authentication_enabled": null,
+              "id": "fake-aws_db_instance-app",
+              "identifier": "nimbus-estate-app",
+              "identifier_prefix": "fake-identifier_prefix",
+              "instance_class": "db.t4g.micro",
+              "iops": 0,
+              "kms_key_id": "fake-kms_key_id",
+              "latest_restorable_time": "fake-latest_restorable_time",
+              "license_model": "fake-license_model",
+              "listener_endpoint": [],
+              "maintenance_window": "fake-maintenance_window",
+              "manage_master_user_password": true,
+              "master_user_secret": [],
+              "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+              "max_allocated_storage": null,
+              "monitoring_interval": 0,
+              "monitoring_role_arn": "fake-monitoring_role_arn",
+              "multi_az": false,
+              "multi_tenant": false,
+              "nchar_character_set_name": "fake-nchar_character_set_name",
+              "network_type": "fake-network_type",
+              "option_group_name": "fake-option_group_name",
+              "parameter_group_name": "fake-parameter_group_name",
+              "password": null,
+              "password_wo": null,
+              "password_wo_version": null,
+              "performance_insights_enabled": false,
+              "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+              "performance_insights_retention_period": 0,
+              "port": 0,
+              "publicly_accessible": false,
+              "region": "eu-west-1",
+              "replica_mode": "fake-replica_mode",
+              "replicas": [],
+              "replicate_source_db": null,
+              "replicate_source_db_cluster": null,
+              "resource_id": "fake-resource_id",
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "skip_final_snapshot": true,
+              "snapshot_identifier": "fake-snapshot_identifier",
+              "status": "fake-status",
+              "storage_encrypted": false,
+              "storage_throughput": 0,
+              "storage_type": "fake-storage_type",
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "timezone": "fake-timezone",
+              "upgrade_rollout_order": "fake-upgrade_rollout_order",
+              "upgrade_storage_config": null,
+              "username": "app_admin",
+              "vpc_security_group_ids": [],
+              "warning_event_categories": null
+            }
+          },
+          {
+            "address": "aws_ebs_volume.data",
+            "mode": "managed",
+            "name": "data",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags_all": {}
+            },
+            "type": "aws_ebs_volume",
+            "values": {
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_ebs_volume/data/arn",
+              "availability_zone": "eu-west-1a",
+              "create_time": "fake-create_time",
+              "encrypted": false,
+              "final_snapshot": false,
+              "id": "fake-aws_ebs_volume-data",
+              "iops": 0,
+              "kms_key_id": "fake-kms_key_id",
+              "multi_attach_enabled": null,
+              "outpost_arn": null,
+              "region": "eu-west-1",
+              "size": 20,
+              "snapshot_id": "fake-snapshot_id",
+              "tags": null,
+              "tags_all": {},
+              "throughput": 0,
+              "timeouts": null,
+              "type": "fake-type",
+              "volume_initialization_rate": null
+            }
+          },
+          {
+            "address": "aws_iam_account_password_policy.main",
+            "mode": "managed",
+            "name": "main",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "aws_iam_account_password_policy",
+            "values": {
+              "allow_users_to_change_password": true,
+              "expire_passwords": false,
+              "hard_expiry": false,
+              "id": "fake-aws_iam_account_password_policy-main",
+              "max_password_age": 0,
+              "minimum_password_length": 8,
+              "password_reuse_prevention": 0,
+              "require_lowercase_characters": true,
+              "require_numbers": true,
+              "require_symbols": false,
+              "require_uppercase_characters": true
+            }
+          },
+          {
+            "address": "aws_instance.web",
+            "mode": "managed",
+            "name": "web",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 2,
+            "sensitive_values": {
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [],
+              "ebs_block_device": [],
+              "enclave_options": [],
+              "ephemeral_block_device": [],
+              "instance_market_options": [],
+              "ipv6_addresses": [],
+              "launch_template": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {}
+              ],
+              "network_interface": [],
+              "primary_network_interface": [],
+              "private_dns_name_options": [],
+              "root_block_device": [],
+              "secondary_network_interface": [],
+              "secondary_private_ips": [],
+              "security_groups": [],
+              "tags_all": {},
+              "vpc_security_group_ids": []
+            },
+            "type": "aws_instance",
+            "values": {
+              "ami": "ami-0123456789abcdef0",
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_instance/web/arn",
+              "associate_public_ip_address": false,
+              "availability_zone": "fake-availability_zone",
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [],
+              "disable_api_stop": false,
+              "disable_api_termination": false,
+              "ebs_block_device": [],
+              "ebs_optimized": false,
+              "enable_primary_ipv6": false,
+              "enclave_options": [],
+              "ephemeral_block_device": [],
+              "force_destroy": false,
+              "get_password_data": false,
+              "hibernation": null,
+              "host_id": "fake-host_id",
+              "host_resource_group_arn": "fake-host_resource_group_arn",
+              "iam_instance_profile": "fake-iam_instance_profile",
+              "id": "fake-aws_instance-web",
+              "instance_initiated_shutdown_behavior": "fake-instance_initiated_shutdown_behavior",
+              "instance_lifecycle": "fake-instance_lifecycle",
+              "instance_market_options": [],
+              "instance_state": "fake-instance_state",
+              "instance_type": "t3.micro",
+              "ipv6_address_count": 0,
+              "ipv6_addresses": [],
+              "key_name": "fake-key_name",
+              "launch_template": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {
+                  "http_endpoint": "enabled",
+                  "http_protocol_ipv6": "disabled",
+                  "http_put_response_hop_limit": 0,
+                  "http_tokens": "optional",
+                  "instance_metadata_tags": "fake-instance_metadata_tags"
+                }
+              ],
+              "monitoring": false,
+              "network_interface": [],
+              "outpost_arn": "fake-outpost_arn",
+              "password_data": "fake-password_data",
+              "placement_group": "fake-placement_group",
+              "placement_group_id": "fake-placement_group_id",
+              "placement_partition_number": 0,
+              "primary_network_interface": [],
+              "primary_network_interface_id": "fake-primary_network_interface_id",
+              "private_dns": "fake-private_dns",
+              "private_dns_name_options": [],
+              "private_ip": "fake-private_ip",
+              "public_dns": "fake-public_dns",
+              "public_ip": "fake-public_ip",
+              "region": "eu-west-1",
+              "root_block_device": [],
+              "secondary_network_interface": [],
+              "secondary_private_ips": [],
+              "security_groups": [],
+              "source_dest_check": true,
+              "spot_instance_request_id": "fake-spot_instance_request_id",
+              "subnet_id": "fake-subnet_id",
+              "tags": null,
+              "tags_all": {},
+              "tenancy": "fake-tenancy",
+              "timeouts": null,
+              "user_data": null,
+              "user_data_base64": "fake-user_data_base64",
+              "user_data_replace_on_change": false,
+              "volume_tags": null,
+              "vpc_security_group_ids": []
+            }
+          },
+          {
+            "address": "aws_kms_key.data",
+            "mode": "managed",
+            "name": "data",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags_all": {}
+            },
+            "type": "aws_kms_key",
+            "values": {
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_kms_key/data/arn",
+              "bypass_policy_lockout_safety_check": false,
+              "custom_key_store_id": null,
+              "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+              "deletion_window_in_days": 30,
+              "description": "Nimbus estate data key",
+              "enable_key_rotation": false,
+              "id": "fake-aws_kms_key-data",
+              "is_enabled": true,
+              "key_id": "fake-key_id",
+              "key_usage": "ENCRYPT_DECRYPT",
+              "multi_region": false,
+              "policy": "fake-policy",
+              "region": "eu-west-1",
+              "rotation_period_in_days": 0,
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "xks_key_id": null
+            }
+          },
+          {
+            "address": "aws_rds_cluster.analytics",
+            "mode": "managed",
+            "name": "analytics",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "sensitive_values": {
+              "availability_zones": [],
+              "cluster_members": [],
+              "iam_roles": [],
+              "master_password": true,
+              "master_password_wo": true,
+              "master_user_secret": [],
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "scaling_configuration": [],
+              "serverlessv2_scaling_configuration": [],
+              "tags_all": {},
+              "vpc_security_group_ids": []
+            },
+            "type": "aws_rds_cluster",
+            "values": {
+              "allocated_storage": 0,
+              "allow_major_version_upgrade": null,
+              "apply_immediately": false,
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster/analytics/arn",
+              "auto_minor_version_upgrade": false,
+              "availability_zones": [],
+              "backtrack_window": null,
+              "backup_retention_period": 0,
+              "ca_certificate_identifier": "fake-ca_certificate_identifier",
+              "ca_certificate_valid_till": "fake-ca_certificate_valid_till",
+              "cluster_identifier": "nimbus-estate-analytics",
+              "cluster_identifier_prefix": "fake-cluster_identifier_prefix",
+              "cluster_members": [],
+              "cluster_resource_id": "fake-cluster_resource_id",
+              "cluster_scalability_type": "fake-cluster_scalability_type",
+              "copy_tags_to_snapshot": false,
+              "database_insights_mode": "fake-database_insights_mode",
+              "database_name": "fake-database_name",
+              "db_cluster_instance_class": null,
+              "db_cluster_parameter_group_name": "fake-db_cluster_parameter_group_name",
+              "db_instance_parameter_group_name": null,
+              "db_subnet_group_name": "fake-db_subnet_group_name",
+              "db_system_id": "fake-db_system_id",
+              "delete_automated_backups": true,
+              "deletion_protection": null,
+              "domain": null,
+              "domain_iam_role_name": null,
+              "enable_global_write_forwarding": false,
+              "enable_http_endpoint": false,
+              "enable_local_write_forwarding": false,
+              "enabled_cloudwatch_logs_exports": null,
+              "endpoint": "fake-endpoint",
+              "engine": "aurora-postgresql",
+              "engine_lifecycle_support": "fake-engine_lifecycle_support",
+              "engine_mode": "provisioned",
+              "engine_version": "fake-engine_version",
+              "engine_version_actual": "fake-engine_version_actual",
+              "final_snapshot_identifier": null,
+              "global_cluster_identifier": null,
+              "hosted_zone_id": "fake-hosted_zone_id",
+              "iam_database_authentication_enabled": null,
+              "iam_roles": [],
+              "id": "fake-aws_rds_cluster-analytics",
+              "iops": null,
+              "kms_key_id": "fake-kms_key_id",
+              "manage_master_user_password": true,
+              "master_password": null,
+              "master_password_wo": null,
+              "master_password_wo_version": null,
+              "master_user_secret": [],
+              "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+              "master_username": "analytics_admin",
+              "monitoring_interval": 0,
+              "monitoring_role_arn": "fake-monitoring_role_arn",
+              "network_type": "fake-network_type",
+              "performance_insights_enabled": null,
+              "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+              "performance_insights_retention_period": 0,
+              "port": 0,
+              "preferred_backup_window": "fake-preferred_backup_window",
+              "preferred_maintenance_window": "fake-preferred_maintenance_window",
+              "publicly_accessible": false,
+              "reader_endpoint": "fake-reader_endpoint",
+              "region": "eu-west-1",
+              "replication_source_identifier": null,
+              "restore_to_point_in_time": [],
+              "s3_import": [],
+              "scaling_configuration": [],
+              "serverlessv2_scaling_configuration": [],
+              "skip_final_snapshot": true,
+              "snapshot_identifier": null,
+              "source_region": null,
+              "storage_encrypted": false,
+              "storage_type": "fake-storage_type",
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "upgrade_rollout_order": "fake-upgrade_rollout_order",
+              "vpc_security_group_ids": [],
+              "warning_event_categories": null
+            }
+          },
+          {
+            "address": "aws_rds_cluster_instance.analytics_1",
+            "depends_on": [
+              "aws_rds_cluster.analytics"
+            ],
+            "mode": "managed",
+            "name": "analytics_1",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "tags_all": {}
+            },
+            "type": "aws_rds_cluster_instance",
+            "values": {
+              "apply_immediately": false,
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster_instance/analytics_1/arn",
+              "auto_minor_version_upgrade": true,
+              "availability_zone": "fake-availability_zone",
+              "ca_cert_identifier": "fake-ca_cert_identifier",
+              "cluster_identifier": "fake-aws_rds_cluster-analytics",
+              "copy_tags_to_snapshot": false,
+              "custom_iam_instance_profile": null,
+              "db_parameter_group_name": "fake-db_parameter_group_name",
+              "db_subnet_group_name": "fake-db_subnet_group_name",
+              "dbi_resource_id": "fake-dbi_resource_id",
+              "endpoint": "fake-endpoint",
+              "engine": "aurora-postgresql",
+              "engine_version": "fake-engine_version",
+              "engine_version_actual": "fake-engine_version_actual",
+              "force_destroy": false,
+              "id": "fake-aws_rds_cluster_instance-analytics_1",
+              "identifier": "nimbus-estate-analytics-1",
+              "identifier_prefix": "fake-identifier_prefix",
+              "instance_class": "db.r6g.large",
+              "kms_key_id": "fake-kms_key_id",
+              "monitoring_interval": 0,
+              "monitoring_role_arn": "fake-monitoring_role_arn",
+              "network_type": "fake-network_type",
+              "performance_insights_enabled": false,
+              "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+              "performance_insights_retention_period": 0,
+              "port": 0,
+              "preferred_backup_window": "fake-preferred_backup_window",
+              "preferred_maintenance_window": "fake-preferred_maintenance_window",
+              "promotion_tier": 0,
+              "publicly_accessible": false,
+              "region": "eu-west-1",
+              "storage_encrypted": false,
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "warning_event_categories": null,
+              "writer": false
+            }
+          },
+          {
+            "address": "aws_s3_bucket.assets",
+            "mode": "managed",
+            "name": "assets",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "cors_rule": [],
+              "grant": [],
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "replication_configuration": [],
+              "server_side_encryption_configuration": [],
+              "tags_all": {},
+              "versioning": [],
+              "website": []
+            },
+            "type": "aws_s3_bucket",
+            "values": {
+              "acceleration_status": "fake-acceleration_status",
+              "acl": "fake-acl",
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn",
+              "bucket": "nimbus-estate-assets",
+              "bucket_domain_name": "fake-bucket_domain_name",
+              "bucket_namespace": "fake-bucket_namespace",
+              "bucket_prefix": "fake-bucket_prefix",
+              "bucket_region": "fake-bucket_region",
+              "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+              "cors_rule": [],
+              "force_destroy": false,
+              "grant": [],
+              "hosted_zone_id": "fake-hosted_zone_id",
+              "id": "fake-aws_s3_bucket-assets",
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "object_lock_enabled": false,
+              "policy": "fake-policy",
+              "region": "eu-west-1",
+              "replication_configuration": [],
+              "request_payer": "fake-request_payer",
+              "server_side_encryption_configuration": [],
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "versioning": [],
+              "website": [],
+              "website_domain": "fake-website_domain",
+              "website_endpoint": "fake-website_endpoint"
+            }
+          },
+          {
+            "address": "aws_s3_bucket.reports",
+            "mode": "managed",
+            "name": "reports",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "cors_rule": [],
+              "grant": [],
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "replication_configuration": [],
+              "server_side_encryption_configuration": [],
+              "tags_all": {},
+              "versioning": [],
+              "website": []
+            },
+            "type": "aws_s3_bucket",
+            "values": {
+              "acceleration_status": "fake-acceleration_status",
+              "acl": "fake-acl",
+              "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn",
+              "bucket": "nimbus-estate-reports",
+              "bucket_domain_name": "fake-bucket_domain_name",
+              "bucket_namespace": "fake-bucket_namespace",
+              "bucket_prefix": "fake-bucket_prefix",
+              "bucket_region": "fake-bucket_region",
+              "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+              "cors_rule": [],
+              "force_destroy": false,
+              "grant": [],
+              "hosted_zone_id": "fake-hosted_zone_id",
+              "id": "fake-aws_s3_bucket-reports",
+              "lifecycle_rule": [],
+              "logging": [],
+              "object_lock_configuration": [],
+              "object_lock_enabled": false,
+              "policy": "fake-policy",
+              "region": "eu-west-1",
+              "replication_configuration": [],
+              "request_payer": "fake-request_payer",
+              "server_side_encryption_configuration": [],
+              "tags": null,
+              "tags_all": {},
+              "timeouts": null,
+              "versioning": [],
+              "website": [],
+              "website_domain": "fake-website_domain",
+              "website_endpoint": "fake-website_endpoint"
+            }
+          },
+          {
+            "address": "aws_s3_bucket_policy.reports",
+            "depends_on": [
+              "aws_s3_bucket.reports"
+            ],
+            "mode": "managed",
+            "name": "reports",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "aws_s3_bucket_policy",
+            "values": {
+              "bucket": "fake-aws_s3_bucket-reports",
+              "id": "fake-aws_s3_bucket_policy-reports",
+              "policy": "{\"Statement\":[{\"Action\":\"s3:PutObject\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"cloudtrail.amazonaws.com\"},\"Resource\":\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn/*\",\"Sid\":\"AllowCloudTrailWrite\"}],\"Version\":\"2012-10-17\"}",
+              "region": "eu-west-1"
+            }
+          },
+          {
+            "address": "aws_s3_bucket_public_access_block.reports",
+            "depends_on": [
+              "aws_s3_bucket.reports"
+            ],
+            "mode": "managed",
+            "name": "reports",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "aws_s3_bucket_public_access_block",
+            "values": {
+              "block_public_acls": true,
+              "block_public_policy": true,
+              "bucket": "fake-aws_s3_bucket-reports",
+              "id": "fake-aws_s3_bucket_public_access_block-reports",
+              "ignore_public_acls": true,
+              "region": "eu-west-1",
+              "restrict_public_buckets": true,
+              "skip_destroy": null
+            }
+          },
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.reports",
+            "mode": "managed",
+            "name": "reports",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "rule": [
+                {
+                  "apply_server_side_encryption_by_default": [
+                    {}
+                  ],
+                  "blocked_encryption_types": []
+                }
+              ]
+            },
+            "type": "aws_s3_bucket_server_side_encryption_configuration",
+            "values": {
+              "bucket": "fake-aws_s3_bucket-reports",
+              "expected_bucket_owner": null,
+              "id": "fake-aws_s3_bucket_server_side_encryption_configuration-reports",
+              "region": "eu-west-1",
+              "rule": [
+                {
+                  "apply_server_side_encryption_by_default": [
+                    {
+                      "kms_master_key_id": "fake-kms_master_key_id",
+                      "sse_algorithm": "AES256"
+                    }
+                  ],
+                  "blocked_encryption_types": [],
+                  "bucket_key_enabled": false
+                }
+              ]
+            }
+          },
+          {
+            "address": "aws_s3_bucket_versioning.reports",
+            "mode": "managed",
+            "name": "reports",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {
+              "versioning_configuration": [
+                {}
+              ]
+            },
+            "type": "aws_s3_bucket_versioning",
+            "values": {
+              "bucket": "fake-aws_s3_bucket-reports",
+              "expected_bucket_owner": null,
+              "id": "fake-aws_s3_bucket_versioning-reports",
+              "mfa": null,
+              "region": "eu-west-1",
+              "versioning_configuration": [
+                {
+                  "mfa_delete": "fake-mfa_delete",
+                  "status": "Suspended"
+                }
+              ]
+            }
+          },
+          {
+            "address": "aws_volume_attachment.data",
+            "depends_on": [
+              "aws_ebs_volume.data",
+              "aws_instance.web"
+            ],
+            "mode": "managed",
+            "name": "data",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "sensitive_values": {},
+            "type": "aws_volume_attachment",
+            "values": {
+              "device_name": "/dev/sdf",
+              "force_detach": null,
+              "id": "fake-aws_volume_attachment-data",
+              "instance_id": "fake-aws_instance-web",
+              "region": "eu-west-1",
+              "skip_destroy": null,
+              "stop_instance_before_detaching": null,
+              "timeouts": null,
+              "volume_id": "fake-aws_ebs_volume-data"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "relevant_attributes": [
+    {
+      "attribute": [
+        "arn"
+      ],
+      "resource": "aws_s3_bucket.assets"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_s3_bucket.assets"
+    },
+    {
+      "attribute": [
+        "id"
+      ],
+      "resource": "aws_s3_bucket.reports"
+    }
+  ],
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.app",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "address": "fake-address",
+          "allocated_storage": 20,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_db_instance/app/arn",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "fake-availability_zone",
+          "backup_retention_period": 7,
+          "backup_target": "fake-backup_target",
+          "backup_window": "fake-backup_window",
+          "blue_green_update": [],
+          "ca_cert_identifier": "fake-ca_cert_identifier",
+          "character_set_name": "fake-character_set_name",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": null,
+          "customer_owned_ip_enabled": null,
+          "database_insights_mode": "fake-database_insights_mode",
+          "db_name": "fake-db_name",
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "dedicated_log_volume": false,
+          "delete_automated_backups": true,
+          "deletion_protection": true,
+          "domain": null,
+          "domain_auth_secret_arn": null,
+          "domain_dns_ips": null,
+          "domain_fqdn": "fake-domain_fqdn",
+          "domain_iam_role_name": null,
+          "domain_ou": null,
+          "enabled_cloudwatch_logs_exports": null,
+          "endpoint": "fake-endpoint",
+          "engine": "postgres",
+          "engine_lifecycle_support": "fake-engine_lifecycle_support",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "final_snapshot_identifier": null,
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "iam_database_authentication_enabled": null,
+          "id": "fake-aws_db_instance-app",
+          "identifier": "nimbus-estate-app",
+          "identifier_prefix": "fake-identifier_prefix",
+          "instance_class": "db.t4g.micro",
+          "iops": 0,
+          "kms_key_id": "fake-kms_key_id",
+          "latest_restorable_time": "fake-latest_restorable_time",
+          "license_model": "fake-license_model",
+          "listener_endpoint": [],
+          "maintenance_window": "fake-maintenance_window",
+          "manage_master_user_password": true,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+          "max_allocated_storage": null,
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "multi_az": false,
+          "multi_tenant": false,
+          "nchar_character_set_name": "fake-nchar_character_set_name",
+          "network_type": "fake-network_type",
+          "option_group_name": "fake-option_group_name",
+          "parameter_group_name": "fake-parameter_group_name",
+          "password": null,
+          "password_wo": null,
+          "password_wo_version": null,
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "publicly_accessible": false,
+          "region": "eu-west-1",
+          "replica_mode": "fake-replica_mode",
+          "replicas": [],
+          "replicate_source_db": null,
+          "replicate_source_db_cluster": null,
+          "resource_id": "fake-resource_id",
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": "fake-snapshot_identifier",
+          "status": "fake-status",
+          "storage_encrypted": false,
+          "storage_throughput": 0,
+          "storage_type": "fake-storage_type",
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "timezone": "fake-timezone",
+          "upgrade_rollout_order": "fake-upgrade_rollout_order",
+          "upgrade_storage_config": null,
+          "username": "app_admin",
+          "vpc_security_group_ids": [],
+          "warning_event_categories": null
+        },
+        "after_identity": {
+          "account_id": null,
+          "identifier": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "blue_green_update": [],
+          "listener_endpoint": [],
+          "master_user_secret": [],
+          "password": true,
+          "password_wo": true,
+          "replicas": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        },
+        "after_unknown": {},
+        "before": {
+          "address": "fake-address",
+          "allocated_storage": 20,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_db_instance/app/arn",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "fake-availability_zone",
+          "backup_retention_period": 0,
+          "backup_target": "fake-backup_target",
+          "backup_window": "fake-backup_window",
+          "blue_green_update": [],
+          "ca_cert_identifier": "fake-ca_cert_identifier",
+          "character_set_name": "fake-character_set_name",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": null,
+          "customer_owned_ip_enabled": null,
+          "database_insights_mode": "fake-database_insights_mode",
+          "db_name": "fake-db_name",
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "dedicated_log_volume": false,
+          "delete_automated_backups": true,
+          "deletion_protection": false,
+          "domain": null,
+          "domain_auth_secret_arn": null,
+          "domain_dns_ips": null,
+          "domain_fqdn": "fake-domain_fqdn",
+          "domain_iam_role_name": null,
+          "domain_ou": null,
+          "enabled_cloudwatch_logs_exports": null,
+          "endpoint": "fake-endpoint",
+          "engine": "postgres",
+          "engine_lifecycle_support": "fake-engine_lifecycle_support",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "final_snapshot_identifier": null,
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "iam_database_authentication_enabled": null,
+          "id": "fake-aws_db_instance-app",
+          "identifier": "nimbus-estate-app",
+          "identifier_prefix": "fake-identifier_prefix",
+          "instance_class": "db.t4g.micro",
+          "iops": 0,
+          "kms_key_id": "fake-kms_key_id",
+          "latest_restorable_time": "fake-latest_restorable_time",
+          "license_model": "fake-license_model",
+          "listener_endpoint": [],
+          "maintenance_window": "fake-maintenance_window",
+          "manage_master_user_password": true,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+          "max_allocated_storage": null,
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "multi_az": false,
+          "multi_tenant": false,
+          "nchar_character_set_name": "fake-nchar_character_set_name",
+          "network_type": "fake-network_type",
+          "option_group_name": "fake-option_group_name",
+          "parameter_group_name": "fake-parameter_group_name",
+          "password": null,
+          "password_wo": null,
+          "password_wo_version": null,
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "publicly_accessible": false,
+          "region": "eu-west-1",
+          "replica_mode": "fake-replica_mode",
+          "replicas": [],
+          "replicate_source_db": null,
+          "replicate_source_db_cluster": null,
+          "resource_id": "fake-resource_id",
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": "fake-snapshot_identifier",
+          "status": "fake-status",
+          "storage_encrypted": false,
+          "storage_throughput": 0,
+          "storage_type": "fake-storage_type",
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "timezone": "fake-timezone",
+          "upgrade_rollout_order": "fake-upgrade_rollout_order",
+          "upgrade_storage_config": null,
+          "username": "app_admin",
+          "vpc_security_group_ids": [],
+          "warning_event_categories": null
+        },
+        "before_sensitive": {
+          "blue_green_update": [],
+          "listener_endpoint": [],
+          "master_user_secret": [],
+          "password": true,
+          "password_wo": true,
+          "replicas": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        }
+      },
+      "mode": "managed",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_db_instance"
+    },
+    {
+      "address": "aws_ebs_encryption_by_default.nimbus",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "enabled": true,
+          "region": "eu-west-1"
+        },
+        "after_sensitive": {},
+        "after_unknown": {
+          "id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "nimbus",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ebs_encryption_by_default"
+    },
+    {
+      "address": "aws_ebs_volume.data",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_ebs_volume/data/arn",
+          "availability_zone": "eu-west-1a",
+          "create_time": "fake-create_time",
+          "encrypted": false,
+          "final_snapshot": false,
+          "id": "fake-aws_ebs_volume-data",
+          "iops": 0,
+          "kms_key_id": "fake-kms_key_id",
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-west-1",
+          "size": 20,
+          "snapshot_id": "fake-snapshot_id",
+          "tags": null,
+          "tags_all": {},
+          "throughput": 0,
+          "timeouts": null,
+          "type": "fake-type",
+          "volume_initialization_rate": null
+        },
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_ebs_volume/data/arn",
+          "availability_zone": "eu-west-1a",
+          "create_time": "fake-create_time",
+          "encrypted": false,
+          "final_snapshot": false,
+          "id": "fake-aws_ebs_volume-data",
+          "iops": 0,
+          "kms_key_id": "fake-kms_key_id",
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-west-1",
+          "size": 20,
+          "snapshot_id": "fake-snapshot_id",
+          "tags": null,
+          "tags_all": {},
+          "throughput": 0,
+          "timeouts": null,
+          "type": "fake-type",
+          "volume_initialization_rate": null
+        },
+        "before_sensitive": {
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_ebs_volume"
+    },
+    {
+      "address": "aws_iam_account_password_policy.main",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allow_users_to_change_password": true,
+          "expire_passwords": false,
+          "hard_expiry": false,
+          "id": "fake-aws_iam_account_password_policy-main",
+          "max_password_age": 90,
+          "minimum_password_length": 14,
+          "password_reuse_prevention": 24,
+          "require_lowercase_characters": true,
+          "require_numbers": true,
+          "require_symbols": true,
+          "require_uppercase_characters": true
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "allow_users_to_change_password": true,
+          "expire_passwords": false,
+          "hard_expiry": false,
+          "id": "fake-aws_iam_account_password_policy-main",
+          "max_password_age": 0,
+          "minimum_password_length": 8,
+          "password_reuse_prevention": 0,
+          "require_lowercase_characters": true,
+          "require_numbers": true,
+          "require_symbols": false,
+          "require_uppercase_characters": true
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_iam_account_password_policy"
+    },
+    {
+      "address": "aws_instance.web",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "ami": "ami-0123456789abcdef0",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_instance/web/arn",
+          "associate_public_ip_address": false,
+          "availability_zone": "fake-availability_zone",
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "disable_api_stop": false,
+          "disable_api_termination": false,
+          "ebs_block_device": [],
+          "ebs_optimized": false,
+          "enable_primary_ipv6": false,
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "force_destroy": false,
+          "get_password_data": false,
+          "hibernation": null,
+          "host_id": "fake-host_id",
+          "host_resource_group_arn": "fake-host_resource_group_arn",
+          "iam_instance_profile": "fake-iam_instance_profile",
+          "id": "fake-aws_instance-web",
+          "instance_initiated_shutdown_behavior": "fake-instance_initiated_shutdown_behavior",
+          "instance_lifecycle": "fake-instance_lifecycle",
+          "instance_market_options": [],
+          "instance_state": "fake-instance_state",
+          "instance_type": "t3.micro",
+          "ipv6_address_count": 0,
+          "ipv6_addresses": [],
+          "key_name": "fake-key_name",
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "disabled",
+              "http_put_response_hop_limit": 0,
+              "http_tokens": "required",
+              "instance_metadata_tags": "fake-instance_metadata_tags"
+            }
+          ],
+          "monitoring": false,
+          "network_interface": [],
+          "outpost_arn": "fake-outpost_arn",
+          "password_data": "fake-password_data",
+          "placement_group": "fake-placement_group",
+          "placement_group_id": "fake-placement_group_id",
+          "placement_partition_number": 0,
+          "primary_network_interface": [],
+          "primary_network_interface_id": "fake-primary_network_interface_id",
+          "private_dns": "fake-private_dns",
+          "private_dns_name_options": [],
+          "private_ip": "fake-private_ip",
+          "public_dns": "fake-public_dns",
+          "public_ip": "fake-public_ip",
+          "region": "eu-west-1",
+          "root_block_device": [],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "source_dest_check": true,
+          "spot_instance_request_id": "fake-spot_instance_request_id",
+          "subnet_id": "fake-subnet_id",
+          "tags": null,
+          "tags_all": {},
+          "tenancy": "fake-tenancy",
+          "timeouts": null,
+          "user_data": null,
+          "user_data_base64": "fake-user_data_base64",
+          "user_data_replace_on_change": false,
+          "volume_tags": null,
+          "vpc_security_group_ids": []
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "ebs_block_device": [],
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "instance_market_options": [],
+          "ipv6_addresses": [],
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "network_interface": [],
+          "primary_network_interface": [],
+          "private_dns_name_options": [],
+          "root_block_device": [],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        },
+        "after_unknown": {},
+        "before": {
+          "ami": "ami-0123456789abcdef0",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_instance/web/arn",
+          "associate_public_ip_address": false,
+          "availability_zone": "fake-availability_zone",
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "disable_api_stop": false,
+          "disable_api_termination": false,
+          "ebs_block_device": [],
+          "ebs_optimized": false,
+          "enable_primary_ipv6": false,
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "force_destroy": false,
+          "get_password_data": false,
+          "hibernation": null,
+          "host_id": "fake-host_id",
+          "host_resource_group_arn": "fake-host_resource_group_arn",
+          "iam_instance_profile": "fake-iam_instance_profile",
+          "id": "fake-aws_instance-web",
+          "instance_initiated_shutdown_behavior": "fake-instance_initiated_shutdown_behavior",
+          "instance_lifecycle": "fake-instance_lifecycle",
+          "instance_market_options": [],
+          "instance_state": "fake-instance_state",
+          "instance_type": "t3.micro",
+          "ipv6_address_count": 0,
+          "ipv6_addresses": [],
+          "key_name": "fake-key_name",
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "disabled",
+              "http_put_response_hop_limit": 0,
+              "http_tokens": "optional",
+              "instance_metadata_tags": "fake-instance_metadata_tags"
+            }
+          ],
+          "monitoring": false,
+          "network_interface": [],
+          "outpost_arn": "fake-outpost_arn",
+          "password_data": "fake-password_data",
+          "placement_group": "fake-placement_group",
+          "placement_group_id": "fake-placement_group_id",
+          "placement_partition_number": 0,
+          "primary_network_interface": [],
+          "primary_network_interface_id": "fake-primary_network_interface_id",
+          "private_dns": "fake-private_dns",
+          "private_dns_name_options": [],
+          "private_ip": "fake-private_ip",
+          "public_dns": "fake-public_dns",
+          "public_ip": "fake-public_ip",
+          "region": "eu-west-1",
+          "root_block_device": [],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "source_dest_check": true,
+          "spot_instance_request_id": "fake-spot_instance_request_id",
+          "subnet_id": "fake-subnet_id",
+          "tags": null,
+          "tags_all": {},
+          "tenancy": "fake-tenancy",
+          "timeouts": null,
+          "user_data": null,
+          "user_data_base64": "fake-user_data_base64",
+          "user_data_replace_on_change": false,
+          "volume_tags": null,
+          "vpc_security_group_ids": []
+        },
+        "before_sensitive": {
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "ebs_block_device": [],
+          "enclave_options": [],
+          "ephemeral_block_device": [],
+          "instance_market_options": [],
+          "ipv6_addresses": [],
+          "launch_template": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "network_interface": [],
+          "primary_network_interface": [],
+          "private_dns_name_options": [],
+          "root_block_device": [],
+          "secondary_network_interface": [],
+          "secondary_private_ips": [],
+          "security_groups": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        }
+      },
+      "mode": "managed",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_instance"
+    },
+    {
+      "address": "aws_kms_key.data",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_kms_key/data/arn",
+          "bypass_policy_lockout_safety_check": false,
+          "custom_key_store_id": null,
+          "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+          "deletion_window_in_days": 30,
+          "description": "Nimbus estate data key",
+          "enable_key_rotation": true,
+          "id": "fake-aws_kms_key-data",
+          "is_enabled": true,
+          "key_id": "fake-key_id",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "multi_region": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "rotation_period_in_days": 0,
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "xks_key_id": null
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_kms_key/data/arn",
+          "bypass_policy_lockout_safety_check": false,
+          "custom_key_store_id": null,
+          "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+          "deletion_window_in_days": 30,
+          "description": "Nimbus estate data key",
+          "enable_key_rotation": false,
+          "id": "fake-aws_kms_key-data",
+          "is_enabled": true,
+          "key_id": "fake-key_id",
+          "key_usage": "ENCRYPT_DECRYPT",
+          "multi_region": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "rotation_period_in_days": 0,
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "xks_key_id": null
+        },
+        "before_sensitive": {
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_kms_key"
+    },
+    {
+      "address": "aws_rds_cluster.analytics",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "allocated_storage": 0,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster/analytics/arn",
+          "auto_minor_version_upgrade": false,
+          "availability_zones": [],
+          "backtrack_window": null,
+          "backup_retention_period": 0,
+          "ca_certificate_identifier": "fake-ca_certificate_identifier",
+          "ca_certificate_valid_till": "fake-ca_certificate_valid_till",
+          "cluster_identifier": "nimbus-estate-analytics",
+          "cluster_identifier_prefix": "fake-cluster_identifier_prefix",
+          "cluster_members": [],
+          "cluster_resource_id": "fake-cluster_resource_id",
+          "cluster_scalability_type": "fake-cluster_scalability_type",
+          "copy_tags_to_snapshot": false,
+          "database_insights_mode": "fake-database_insights_mode",
+          "database_name": "fake-database_name",
+          "db_cluster_instance_class": null,
+          "db_cluster_parameter_group_name": "fake-db_cluster_parameter_group_name",
+          "db_instance_parameter_group_name": null,
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "db_system_id": "fake-db_system_id",
+          "delete_automated_backups": true,
+          "deletion_protection": true,
+          "domain": null,
+          "domain_iam_role_name": null,
+          "enable_global_write_forwarding": false,
+          "enable_http_endpoint": false,
+          "enable_local_write_forwarding": false,
+          "enabled_cloudwatch_logs_exports": null,
+          "endpoint": "fake-endpoint",
+          "engine": "aurora-postgresql",
+          "engine_lifecycle_support": "fake-engine_lifecycle_support",
+          "engine_mode": "provisioned",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "final_snapshot_identifier": null,
+          "global_cluster_identifier": null,
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "iam_database_authentication_enabled": null,
+          "iam_roles": [],
+          "id": "fake-aws_rds_cluster-analytics",
+          "iops": null,
+          "kms_key_id": "fake-kms_key_id",
+          "manage_master_user_password": true,
+          "master_password": null,
+          "master_password_wo": null,
+          "master_password_wo_version": null,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+          "master_username": "analytics_admin",
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "network_type": "fake-network_type",
+          "performance_insights_enabled": null,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "preferred_backup_window": "fake-preferred_backup_window",
+          "preferred_maintenance_window": "fake-preferred_maintenance_window",
+          "publicly_accessible": false,
+          "reader_endpoint": "fake-reader_endpoint",
+          "region": "eu-west-1",
+          "replication_source_identifier": null,
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "scaling_configuration": [],
+          "serverlessv2_scaling_configuration": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": null,
+          "source_region": null,
+          "storage_encrypted": false,
+          "storage_type": "fake-storage_type",
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "upgrade_rollout_order": "fake-upgrade_rollout_order",
+          "vpc_security_group_ids": [],
+          "warning_event_categories": null
+        },
+        "after_identity": {
+          "account_id": null,
+          "cluster_identifier": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "availability_zones": [],
+          "cluster_members": [],
+          "iam_roles": [],
+          "master_password": true,
+          "master_password_wo": true,
+          "master_user_secret": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "scaling_configuration": [],
+          "serverlessv2_scaling_configuration": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        },
+        "after_unknown": {},
+        "before": {
+          "allocated_storage": 0,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster/analytics/arn",
+          "auto_minor_version_upgrade": false,
+          "availability_zones": [],
+          "backtrack_window": null,
+          "backup_retention_period": 0,
+          "ca_certificate_identifier": "fake-ca_certificate_identifier",
+          "ca_certificate_valid_till": "fake-ca_certificate_valid_till",
+          "cluster_identifier": "nimbus-estate-analytics",
+          "cluster_identifier_prefix": "fake-cluster_identifier_prefix",
+          "cluster_members": [],
+          "cluster_resource_id": "fake-cluster_resource_id",
+          "cluster_scalability_type": "fake-cluster_scalability_type",
+          "copy_tags_to_snapshot": false,
+          "database_insights_mode": "fake-database_insights_mode",
+          "database_name": "fake-database_name",
+          "db_cluster_instance_class": null,
+          "db_cluster_parameter_group_name": "fake-db_cluster_parameter_group_name",
+          "db_instance_parameter_group_name": null,
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "db_system_id": "fake-db_system_id",
+          "delete_automated_backups": true,
+          "deletion_protection": null,
+          "domain": null,
+          "domain_iam_role_name": null,
+          "enable_global_write_forwarding": false,
+          "enable_http_endpoint": false,
+          "enable_local_write_forwarding": false,
+          "enabled_cloudwatch_logs_exports": null,
+          "endpoint": "fake-endpoint",
+          "engine": "aurora-postgresql",
+          "engine_lifecycle_support": "fake-engine_lifecycle_support",
+          "engine_mode": "provisioned",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "final_snapshot_identifier": null,
+          "global_cluster_identifier": null,
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "iam_database_authentication_enabled": null,
+          "iam_roles": [],
+          "id": "fake-aws_rds_cluster-analytics",
+          "iops": null,
+          "kms_key_id": "fake-kms_key_id",
+          "manage_master_user_password": true,
+          "master_password": null,
+          "master_password_wo": null,
+          "master_password_wo_version": null,
+          "master_user_secret": [],
+          "master_user_secret_kms_key_id": "fake-master_user_secret_kms_key_id",
+          "master_username": "analytics_admin",
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "network_type": "fake-network_type",
+          "performance_insights_enabled": null,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "preferred_backup_window": "fake-preferred_backup_window",
+          "preferred_maintenance_window": "fake-preferred_maintenance_window",
+          "publicly_accessible": false,
+          "reader_endpoint": "fake-reader_endpoint",
+          "region": "eu-west-1",
+          "replication_source_identifier": null,
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "scaling_configuration": [],
+          "serverlessv2_scaling_configuration": [],
+          "skip_final_snapshot": true,
+          "snapshot_identifier": null,
+          "source_region": null,
+          "storage_encrypted": false,
+          "storage_type": "fake-storage_type",
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "upgrade_rollout_order": "fake-upgrade_rollout_order",
+          "vpc_security_group_ids": [],
+          "warning_event_categories": null
+        },
+        "before_sensitive": {
+          "availability_zones": [],
+          "cluster_members": [],
+          "iam_roles": [],
+          "master_password": true,
+          "master_password_wo": true,
+          "master_user_secret": [],
+          "restore_to_point_in_time": [],
+          "s3_import": [],
+          "scaling_configuration": [],
+          "serverlessv2_scaling_configuration": [],
+          "tags_all": {},
+          "vpc_security_group_ids": []
+        }
+      },
+      "mode": "managed",
+      "name": "analytics",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_rds_cluster"
+    },
+    {
+      "address": "aws_rds_cluster_instance.analytics_1",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster_instance/analytics_1/arn",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "fake-availability_zone",
+          "ca_cert_identifier": "fake-ca_cert_identifier",
+          "cluster_identifier": "fake-aws_rds_cluster-analytics",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": null,
+          "db_parameter_group_name": "fake-db_parameter_group_name",
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "dbi_resource_id": "fake-dbi_resource_id",
+          "endpoint": "fake-endpoint",
+          "engine": "aurora-postgresql",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "force_destroy": false,
+          "id": "fake-aws_rds_cluster_instance-analytics_1",
+          "identifier": "nimbus-estate-analytics-1",
+          "identifier_prefix": "fake-identifier_prefix",
+          "instance_class": "db.r6g.large",
+          "kms_key_id": "fake-kms_key_id",
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "network_type": "fake-network_type",
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "preferred_backup_window": "fake-preferred_backup_window",
+          "preferred_maintenance_window": "fake-preferred_maintenance_window",
+          "promotion_tier": 0,
+          "publicly_accessible": false,
+          "region": "eu-west-1",
+          "storage_encrypted": false,
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "warning_event_categories": null,
+          "writer": false
+        },
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "apply_immediately": false,
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_rds_cluster_instance/analytics_1/arn",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "fake-availability_zone",
+          "ca_cert_identifier": "fake-ca_cert_identifier",
+          "cluster_identifier": "fake-aws_rds_cluster-analytics",
+          "copy_tags_to_snapshot": false,
+          "custom_iam_instance_profile": null,
+          "db_parameter_group_name": "fake-db_parameter_group_name",
+          "db_subnet_group_name": "fake-db_subnet_group_name",
+          "dbi_resource_id": "fake-dbi_resource_id",
+          "endpoint": "fake-endpoint",
+          "engine": "aurora-postgresql",
+          "engine_version": "fake-engine_version",
+          "engine_version_actual": "fake-engine_version_actual",
+          "force_destroy": false,
+          "id": "fake-aws_rds_cluster_instance-analytics_1",
+          "identifier": "nimbus-estate-analytics-1",
+          "identifier_prefix": "fake-identifier_prefix",
+          "instance_class": "db.r6g.large",
+          "kms_key_id": "fake-kms_key_id",
+          "monitoring_interval": 0,
+          "monitoring_role_arn": "fake-monitoring_role_arn",
+          "network_type": "fake-network_type",
+          "performance_insights_enabled": false,
+          "performance_insights_kms_key_id": "fake-performance_insights_kms_key_id",
+          "performance_insights_retention_period": 0,
+          "port": 0,
+          "preferred_backup_window": "fake-preferred_backup_window",
+          "preferred_maintenance_window": "fake-preferred_maintenance_window",
+          "promotion_tier": 0,
+          "publicly_accessible": false,
+          "region": "eu-west-1",
+          "storage_encrypted": false,
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "warning_event_categories": null,
+          "writer": false
+        },
+        "before_sensitive": {
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "name": "analytics_1",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_rds_cluster_instance"
+    },
+    {
+      "address": "aws_s3_bucket.assets",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "acceleration_status": "fake-acceleration_status",
+          "acl": "fake-acl",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn",
+          "bucket": "nimbus-estate-assets",
+          "bucket_domain_name": "fake-bucket_domain_name",
+          "bucket_namespace": "fake-bucket_namespace",
+          "bucket_prefix": "fake-bucket_prefix",
+          "bucket_region": "fake-bucket_region",
+          "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [],
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "id": "fake-aws_s3_bucket-assets",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "replication_configuration": [],
+          "request_payer": "fake-request_payer",
+          "server_side_encryption_configuration": [],
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [],
+          "website": [],
+          "website_domain": "fake-website_domain",
+          "website_endpoint": "fake-website_endpoint"
+        },
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        },
+        "after_unknown": {},
+        "before": {
+          "acceleration_status": "fake-acceleration_status",
+          "acl": "fake-acl",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn",
+          "bucket": "nimbus-estate-assets",
+          "bucket_domain_name": "fake-bucket_domain_name",
+          "bucket_namespace": "fake-bucket_namespace",
+          "bucket_prefix": "fake-bucket_prefix",
+          "bucket_region": "fake-bucket_region",
+          "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [],
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "id": "fake-aws_s3_bucket-assets",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "replication_configuration": [],
+          "request_payer": "fake-request_payer",
+          "server_side_encryption_configuration": [],
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [],
+          "website": [],
+          "website_domain": "fake-website_domain",
+          "website_endpoint": "fake-website_endpoint"
+        },
+        "before_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        }
+      },
+      "mode": "managed",
+      "name": "assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket"
+    },
+    {
+      "address": "aws_s3_bucket.reports",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "acceleration_status": "fake-acceleration_status",
+          "acl": "fake-acl",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn",
+          "bucket": "nimbus-estate-reports",
+          "bucket_domain_name": "fake-bucket_domain_name",
+          "bucket_namespace": "fake-bucket_namespace",
+          "bucket_prefix": "fake-bucket_prefix",
+          "bucket_region": "fake-bucket_region",
+          "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [],
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "id": "fake-aws_s3_bucket-reports",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "replication_configuration": [],
+          "request_payer": "fake-request_payer",
+          "server_side_encryption_configuration": [],
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [],
+          "website": [],
+          "website_domain": "fake-website_domain",
+          "website_endpoint": "fake-website_endpoint"
+        },
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        },
+        "after_unknown": {},
+        "before": {
+          "acceleration_status": "fake-acceleration_status",
+          "acl": "fake-acl",
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn",
+          "bucket": "nimbus-estate-reports",
+          "bucket_domain_name": "fake-bucket_domain_name",
+          "bucket_namespace": "fake-bucket_namespace",
+          "bucket_prefix": "fake-bucket_prefix",
+          "bucket_region": "fake-bucket_region",
+          "bucket_regional_domain_name": "fake-bucket_regional_domain_name",
+          "cors_rule": [],
+          "force_destroy": false,
+          "grant": [],
+          "hosted_zone_id": "fake-hosted_zone_id",
+          "id": "fake-aws_s3_bucket-reports",
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "object_lock_enabled": false,
+          "policy": "fake-policy",
+          "region": "eu-west-1",
+          "replication_configuration": [],
+          "request_payer": "fake-request_payer",
+          "server_side_encryption_configuration": [],
+          "tags": null,
+          "tags_all": {},
+          "timeouts": null,
+          "versioning": [],
+          "website": [],
+          "website_domain": "fake-website_domain",
+          "website_endpoint": "fake-website_endpoint"
+        },
+        "before_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        }
+      },
+      "mode": "managed",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket"
+    },
+    {
+      "address": "aws_s3_bucket_policy.nimbus_assets",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-assets",
+          "policy": "{\"Statement\":[{\"Action\":\"s3:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":[\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn\",\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/assets/arn/*\"],\"Sid\":\"NimbusDenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+          "region": "eu-west-1"
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {},
+        "after_unknown": {
+          "id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "nimbus_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_policy"
+    },
+    {
+      "address": "aws_s3_bucket_policy.reports",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "id": "fake-aws_s3_bucket_policy-reports",
+          "policy": "{\"Statement\":[{\"Action\":\"s3:PutObject\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"cloudtrail.amazonaws.com\"},\"Resource\":\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn/*\",\"Sid\":\"AllowCloudTrailWrite\"}],\"Version\":\"2012-10-17\"}",
+          "region": "eu-west-1"
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "id": "fake-aws_s3_bucket_policy-reports",
+          "policy": "{\"Statement\":[{\"Action\":\"s3:PutObject\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"cloudtrail.amazonaws.com\"},\"Resource\":\"arn:aws:fake:eu-west-1:123456789012:aws_s3_bucket/reports/arn/*\",\"Sid\":\"AllowCloudTrailWrite\"}],\"Version\":\"2012-10-17\"}",
+          "region": "eu-west-1"
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_policy"
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.nimbus_assets",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "bucket": "fake-aws_s3_bucket-assets",
+          "ignore_public_acls": true,
+          "region": "eu-west-1",
+          "restrict_public_buckets": true,
+          "skip_destroy": null
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {},
+        "after_unknown": {
+          "id": true
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "nimbus_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_public_access_block"
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.reports",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "bucket": "fake-aws_s3_bucket-reports",
+          "id": "fake-aws_s3_bucket_public_access_block-reports",
+          "ignore_public_acls": true,
+          "region": "eu-west-1",
+          "restrict_public_buckets": true,
+          "skip_destroy": null
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "bucket": "fake-aws_s3_bucket-reports",
+          "id": "fake-aws_s3_bucket_public_access_block-reports",
+          "ignore_public_acls": true,
+          "region": "eu-west-1",
+          "restrict_public_buckets": true,
+          "skip_destroy": null
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_public_access_block"
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.nimbus_assets",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-assets",
+          "expected_bucket_owner": null,
+          "region": "eu-west-1",
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms"
+                }
+              ],
+              "bucket_key_enabled": true
+            }
+          ]
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ],
+              "blocked_encryption_types": []
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": true
+                }
+              ],
+              "blocked_encryption_types": true
+            }
+          ]
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "nimbus_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_server_side_encryption_configuration"
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.reports",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "expected_bucket_owner": null,
+          "id": "fake-aws_s3_bucket_server_side_encryption_configuration-reports",
+          "region": "eu-west-1",
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms"
+                }
+              ],
+              "bucket_key_enabled": true
+            }
+          ]
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ],
+              "blocked_encryption_types": []
+            }
+          ]
+        },
+        "after_unknown": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": true
+                }
+              ],
+              "blocked_encryption_types": true
+            }
+          ]
+        },
+        "before": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "expected_bucket_owner": null,
+          "id": "fake-aws_s3_bucket_server_side_encryption_configuration-reports",
+          "region": "eu-west-1",
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": "fake-kms_master_key_id",
+                  "sse_algorithm": "AES256"
+                }
+              ],
+              "blocked_encryption_types": [],
+              "bucket_key_enabled": false
+            }
+          ]
+        },
+        "before_sensitive": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ],
+              "blocked_encryption_types": []
+            }
+          ]
+        }
+      },
+      "mode": "managed",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_server_side_encryption_configuration"
+    },
+    {
+      "address": "aws_s3_bucket_versioning.nimbus_assets",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-assets",
+          "expected_bucket_owner": null,
+          "mfa": null,
+          "region": "eu-west-1",
+          "versioning_configuration": [
+            {
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "versioning_configuration": [
+            {}
+          ]
+        },
+        "after_unknown": {
+          "id": true,
+          "versioning_configuration": [
+            {
+              "mfa_delete": true
+            }
+          ]
+        },
+        "before": null,
+        "before_sensitive": false
+      },
+      "mode": "managed",
+      "name": "nimbus_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_versioning"
+    },
+    {
+      "address": "aws_s3_bucket_versioning.reports",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "expected_bucket_owner": null,
+          "id": "fake-aws_s3_bucket_versioning-reports",
+          "mfa": null,
+          "region": "eu-west-1",
+          "versioning_configuration": [
+            {
+              "mfa_delete": "fake-mfa_delete",
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after_identity": {
+          "account_id": null,
+          "bucket": null,
+          "region": null
+        },
+        "after_sensitive": {
+          "versioning_configuration": [
+            {}
+          ]
+        },
+        "after_unknown": {},
+        "before": {
+          "bucket": "fake-aws_s3_bucket-reports",
+          "expected_bucket_owner": null,
+          "id": "fake-aws_s3_bucket_versioning-reports",
+          "mfa": null,
+          "region": "eu-west-1",
+          "versioning_configuration": [
+            {
+              "mfa_delete": "fake-mfa_delete",
+              "status": "Suspended"
+            }
+          ]
+        },
+        "before_sensitive": {
+          "versioning_configuration": [
+            {}
+          ]
+        }
+      },
+      "mode": "managed",
+      "name": "reports",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_s3_bucket_versioning"
+    },
+    {
+      "address": "aws_volume_attachment.data",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "device_name": "/dev/sdf",
+          "force_detach": null,
+          "id": "fake-aws_volume_attachment-data",
+          "instance_id": "fake-aws_instance-web",
+          "region": "eu-west-1",
+          "skip_destroy": null,
+          "stop_instance_before_detaching": null,
+          "timeouts": null,
+          "volume_id": "fake-aws_ebs_volume-data"
+        },
+        "after_sensitive": {},
+        "after_unknown": {},
+        "before": {
+          "device_name": "/dev/sdf",
+          "force_detach": null,
+          "id": "fake-aws_volume_attachment-data",
+          "instance_id": "fake-aws_instance-web",
+          "region": "eu-west-1",
+          "skip_destroy": null,
+          "stop_instance_before_detaching": null,
+          "timeouts": null,
+          "volume_id": "fake-aws_ebs_volume-data"
+        },
+        "before_sensitive": {}
+      },
+      "mode": "managed",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_volume_attachment"
+    },
+    {
+      "address": "module.trail.aws_cloudtrail.this",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "advanced_event_selector": [],
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_cloudtrail/this/arn",
+          "cloud_watch_logs_group_arn": null,
+          "cloud_watch_logs_role_arn": null,
+          "enable_log_file_validation": true,
+          "enable_logging": true,
+          "event_selector": [],
+          "home_region": "fake-home_region",
+          "id": "fake-aws_cloudtrail-this",
+          "include_global_service_events": true,
+          "insight_selector": [],
+          "is_multi_region_trail": false,
+          "is_organization_trail": false,
+          "kms_key_id": null,
+          "name": "nimbus-estate-trail",
+          "recursive_logging": false,
+          "region": "eu-west-1",
+          "s3_bucket_name": "fake-aws_s3_bucket-reports",
+          "s3_key_prefix": null,
+          "sns_topic_arn": "fake-sns_topic_arn",
+          "sns_topic_name": null,
+          "tags": null,
+          "tags_all": {}
+        },
+        "after_identity": {
+          "arn": null
+        },
+        "after_sensitive": {
+          "advanced_event_selector": [],
+          "event_selector": [],
+          "insight_selector": [],
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before": {
+          "advanced_event_selector": [],
+          "arn": "arn:aws:fake:eu-west-1:123456789012:aws_cloudtrail/this/arn",
+          "cloud_watch_logs_group_arn": null,
+          "cloud_watch_logs_role_arn": null,
+          "enable_log_file_validation": false,
+          "enable_logging": true,
+          "event_selector": [],
+          "home_region": "fake-home_region",
+          "id": "fake-aws_cloudtrail-this",
+          "include_global_service_events": true,
+          "insight_selector": [],
+          "is_multi_region_trail": false,
+          "is_organization_trail": false,
+          "kms_key_id": null,
+          "name": "nimbus-estate-trail",
+          "recursive_logging": false,
+          "region": "eu-west-1",
+          "s3_bucket_name": "fake-aws_s3_bucket-reports",
+          "s3_key_prefix": null,
+          "sns_topic_arn": "fake-sns_topic_arn",
+          "sns_topic_name": null,
+          "tags": null,
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "advanced_event_selector": [],
+          "event_selector": [],
+          "insight_selector": [],
+          "tags_all": {}
+        }
+      },
+      "mode": "managed",
+      "module_address": "module.trail",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "type": "aws_cloudtrail"
+    }
+  ],
+  "terraform_version": "1.15.9",
+  "timestamp": "2026-11-27T07:16:13Z"
+}

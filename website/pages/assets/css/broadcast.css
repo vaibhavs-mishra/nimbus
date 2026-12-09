@@ -1,0 +1,174 @@
+/* Nimbus "weather bulletin" components: CRT panels, bars, chips, ticker. Needs tokens.css. */
+
+.crt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--nb-white);
+  background: linear-gradient(180deg, var(--nb-deep), var(--nb-band));
+  border: 2px solid var(--nb-edge);
+  border-radius: 6px;
+  box-shadow: inset 0 0 80px rgb(0 0 0 / 0.45);
+}
+
+/* Scanlines. They sit under text (z-index -1 inside the isolated panel) so paragraphs stay crisp. */
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+}
+
+/* One faint roll band that crosses the panel every 8 s. */
+.crt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.05), transparent);
+  animation: nb-roll 8s linear infinite;
+}
+
+@keyframes nb-roll {
+  to {
+    transform: translateY(430%);
+  }
+}
+
+/* Video containers: keep the bar and border, draw nothing over or around the picture. */
+.crt--plain {
+  box-shadow: none;
+}
+
+.crt--plain::before,
+.crt--plain::after {
+  content: none;
+}
+
+.crt__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0.9rem;
+  color: var(--nb-bar-ink);
+  background: linear-gradient(180deg, #ffd35e, var(--nb-gold));
+  font-family: var(--nb-font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+}
+
+.crt__body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* Glow only on display text of 24px and above. */
+.glow {
+  text-shadow: 0 0 6px rgb(120 190 255 / 0.35);
+}
+
+.tele {
+  font-family: var(--nb-font-mono);
+  letter-spacing: 0.02em;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  background: var(--nb-night);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--nb-font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chip--clear { color: var(--nb-green); }
+.chip--showers { color: var(--nb-sky); }
+.chip--storm { color: var(--nb-amber); }
+.chip--front { color: var(--nb-violet); }
+.chip--noforecast { color: var(--nb-red); }
+.chip--calm { color: var(--nb-calm); }
+
+/* Ticker crawl: the visible crawl is aria-hidden, a static .sr-only copy is the accessible text. */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--nb-night);
+  color: var(--nb-gold);
+  border-block: 1px solid var(--nb-edge);
+  font-family: var(--nb-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.ticker__track {
+  display: inline-block;
+  padding: 0.3rem 0;
+  padding-left: 100%;
+  animation: nb-crawl 60s linear infinite;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+@keyframes nb-crawl {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::before {
+    animation: none;
+    display: none;
+  }
+
+  .ticker__track {
+    animation: none;
+    padding-left: 0;
+    white-space: normal;
+  }
+}
+
+@media print {
+  .crt::before,
+  .crt::after {
+    content: none;
+  }
+
+  .crt {
+    box-shadow: none;
+  }
+
+  .glow {
+    text-shadow: none;
+  }
+
+  .ticker {
+    display: none;
+  }
+}

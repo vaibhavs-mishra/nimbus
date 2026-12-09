@@ -1,0 +1,30 @@
+name: Rule request
+description: Ask for a remediation rule for a Prowler check
+labels: [rule]
+body:
+  - type: input
+    id: check
+    attributes:
+      label: Prowler check id
+      placeholder: e.g. cloudwatch_log_group_retention_policy_specific_days_enabled
+    validations:
+      required: true
+  - type: textarea
+    id: terraform
+    attributes:
+      label: Terraform snippet
+      description: A non-compliant resource and what the compliant one looks like.
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider attribute link
+      description: Link to the terraform-provider-aws source or docs for the attribute, showing whether changing it is in-place.
+    validations:
+      required: true
+  - type: textarea
+    id: choice
+    attributes:
+      label: Does the fix need a user choice?
+      description: For example a KMS key or retention period. See CONTRIBUTING.md (D33/D44).
