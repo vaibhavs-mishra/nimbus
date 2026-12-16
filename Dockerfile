@@ -3,7 +3,7 @@
 # The paths you pass must be inside the mounted directory (the workspace rule); nothing else is read or written.
 # The base image is pinned by digest and the dependencies by hash (requirements/*.txt); Dependabot updates both.
 
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS build
 
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 
@@ -17,7 +17,7 @@ COPY src ./src
 RUN /opt/nimbus/bin/pip install --no-deps --no-build-isolation . \
     && /opt/nimbus/bin/pip uninstall --yes setuptools
 
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 ARG NIMBUS_VERSION=unknown
 LABEL org.opencontainers.image.title="Nimbus" \
