@@ -176,9 +176,9 @@ pygments==2.21.0 \
     --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9 \
     --hash=sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
     # via rich
-python-hcl2==8.2.0 \
-    --hash=sha256:00a213df1b33e4d69b607b2f0a6a0a21f2c0df2d69ad6a2cb3d5af468f17a087 \
-    --hash=sha256:88b615c2cea920090e4a8d869d8aa7ccb3658a9bd48e75a4b76fa6685e2ce657
+python-hcl2==8.3.0 \
+    --hash=sha256:082324756bd758880d95fc57ffd53e1d03b68668301d4ed069e05cafc1097392 \
+    --hash=sha256:486447baa7ac0a4c81b12f101e6770051fe787d06e139b54f0687de3d7fb422b
     # via nimbus-iac (pyproject.toml)
 regex==2026.12.6 \
     --hash=sha256:012ebe27f417763c8ab69c2cf74bf0c5c28b830179bca2d199eb89c8a8296a6a \
